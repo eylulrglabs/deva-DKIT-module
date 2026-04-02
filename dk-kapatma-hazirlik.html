@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT - Kapatma Hazirlik</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .info-strip { display: flex; gap: 20px; flex-wrap: wrap; background: #1a5276; color: #fff; padding: 12px 20px; border-radius: 6px; font-size: 13px; margin-bottom: 20px; }
+        .info-strip .is-label { opacity: 0.7; }
+        .progress-bar-wrap { background: #e9ecef; border-radius: 4px; height: 8px; flex: 1; }
+        .progress-bar-fill { height: 100%; border-radius: 4px; background: #27ae60; }
+        .progress-info { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 13px; }
+        .fields-readonly .form-control, .fields-readonly select, .fields-readonly textarea { pointer-events: none; background: #f8f9fa; color: #495057; }
+        .form-control.invalid { border-color: #e74c3c !important; box-shadow: 0 0 0 2px rgba(231,76,60,0.15); }
+        .error-banner { display: none; padding: 12px 16px; background: #fde8e8; border: 1px solid #f5c6cb; color: #c0392b; border-radius: 6px; margin-bottom: 16px; font-size: 13px; align-items: center; gap: 8px; }
+        .error-banner.show { display: flex; }
+        .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+        .toast-msg { padding: 12px 20px; border-radius: 6px; font-size: 13px; font-weight: 500; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: toastIn 0.3s ease; }
+        .toast-msg.success { background: #27ae60; } .toast-msg.error { background: #e74c3c; }
+        .toast-msg.warning { background: #f39c12; } .toast-msg.info { background: #3498db; }
+        @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(10px); } }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 9998; }
+        .modal-box { background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); width: 520px; max-width: 90vw; padding: 24px; }
+        .modal-box h3 { font-size: 18px; margin-bottom: 12px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+        .devreye-alma-section { border: 2px solid #1a5276; border-radius: 8px; padding: 20px; background: #f8fbff; }
+        .devreye-alma-section h3 { color: #1a5276; font-size: 16px; margin-bottom: 16px; border-bottom: 2px solid #1a5276; padding-bottom: 8px; }
+        .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; }
+        .drawer-overlay.open { display: block; }
+        .drawer { position: fixed; top: 0; right: -420px; width: 400px; height: 100vh; background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,0.15); z-index: 1000; transition: right 0.3s ease; padding: 24px; overflow-y: auto; }
+        .drawer.open { right: 0; }
+        .drawer h3 { font-size: 18px; margin-bottom: 16px; }
+        .drawer .close-btn { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; color: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>DEVA DK-IT</h2><div class="subtitle">IT Degisiklik Kontrol Modulu</div></div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">Ana Menu</div>
+                <a href="index.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9776; Sizden Beklenen Isler</a>
+
+                <div class="nav-section" data-hide-role="manager,euyum">Surec Adimlari</div>
+                <a href="dk-it-baslat.html" class="nav-item" data-role="user,admin">&#10010; DK-IT Baslat</a>
+                <a href="yonetici-onay.html" class="nav-item" data-role="admin" data-hide-role="manager,euyum">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; DK Formlari</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="admin" data-hide-role="manager,euyum">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="csv,admin" data-hide-role="manager,euyum">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item active" data-role="admin">&#128274; Kapanis</a>
+
+                <div class="nav-section" data-role="manager">Talepler</div>
+                <a href="onay-bekleyen-talepler.html" class="nav-item" data-role="manager">&#9993; Onay Bekleyen Talepler <span class="badge">5</span></a>
+                <div class="nav-section" data-role="manager">Aksiyonlar</div>
+                <a href="aksiyon-onaylari.html" class="nav-item" data-role="manager">&#10004; Aksiyon Onaylari <span class="badge">2</span></a>
+                <a href="aksiyon-onerileri.html" class="nav-item" data-role="manager">&#128172; Aksiyon Onerileri <span class="badge">3</span></a>
+
+                <div class="nav-section" data-hide-role="manager,euyum">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,csv,euyum,admin" data-hide-role="manager,euyum">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
+
+                <div class="nav-section">Raporlar</div>
+                <a href="raporlar-dk.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#128196; DK Formlari</a>
+                <a href="raporlar-aksiyon.html" class="nav-item" data-role="manager,csv,euyum,admin">&#128203; Aksiyon Formlari</a>
+
+                <div class="nav-section">Yonetim</div>
+                <a href="#admin" class="nav-item" data-role="admin">&#9881; Admin Tanimlamalari</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">MD</div>
+                    <div>
+                        <div style="font-weight:600; font-size:13px;">Mehmet Demir</div>
+                        <div style="font-size:11px; opacity:0.6;">CSV Sorumlusu</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <a href="index.html">DK-IT Modulu</a>
+                    <span class="separator">/</span>
+                    <a href="csv-degerlendirme.html">CSV Havuzu</a>
+                    <span class="separator">/</span>
+                    <span>DK-IT-DH-2026-0005</span>
+                    <span class="separator">/</span>
+                    <span class="current">Kapatma Hazirligi</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn btn-outline btn-sm" onclick="openDurum()">&#128340; Durum</button>
+                    <button class="btn btn-outline btn-sm" onclick="window.print()">&#128424; Yazdir</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>DK-IT Kapatma Hazirligi</h1>
+                    <p>Tum aksiyonlar tamamlanmistir. Devreye alma bilgilerini doldurun ve degisikligin kapatilmasi onayina gonderin.</p>
+                </div>
+
+                <!-- Ust Bilgi Seridi -->
+                <div class="info-strip">
+                    <div><span class="is-label">Form No:</span> <strong>DK-IT-DH-2026-0005</strong></div>
+                    <div><span class="is-label">Baslik:</span> Depo Yonetim Sistemi Entegrasyonu</div>
+                    <div><span class="is-label">Sinif:</span> Major</div>
+                    <div><span class="is-label">CSV Sorumlusu:</span> Mehmet Demir</div>
+                    <div><span class="is-label">Olusturan:</span> Simay Yilmaz</div>
+                </div>
+
+                <!-- Talep Detay Bilgileri -->
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header" style="cursor:pointer;" onclick="var b=document.getElementById('talepDetayBody');var a=this.querySelector('.arrow');if(b.style.display==='none'){b.style.display='block';a.style.transform='rotate(90deg)';}else{b.style.display='none';a.style.transform='';}">
+                        <h3>&#128196; Talep Detay Bilgileri</h3>
+                        <span class="arrow" style="transition:transform 0.2s; display:inline-block;">&#9654;</span>
+                    </div>
+                    <div class="card-body" id="talepDetayBody">
+                        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">Rapor No</div>
+                                <div style="font-size:14px; font-weight:600; color:#1a5276;">DK-IT-DH-2026-0005</div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">Degisiklik Basligi</div>
+                                <div style="font-size:14px; font-weight:600;">Depo Yonetim Sistemi Entegrasyonu</div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">Degisiklik Sinifi</div>
+                                <div><span style="background:#e74c3c;color:#fff;padding:3px 10px;border-radius:10px;font-size:12px;">Major</span></div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">Degisiklik Turu</div>
+                                <div style="font-size:13px;">Sistem</div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">Degisiklik Kaynagi</div>
+                                <div style="font-size:13px;">Proje</div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">Acilis Tarihi</div>
+                                <div style="font-size:13px;">10.02.2026</div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">DK Acan Kisi</div>
+                                <div style="font-size:13px;">Simay Yilmaz — IT Departmani</div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">Bolum Yoneticisi</div>
+                                <div style="font-size:13px;">Can Aksoy</div>
+                            </div>
+                            <div>
+                                <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:4px;">CSV Sorumlusu</div>
+                                <div style="font-size:13px;">Mehmet Demir</div>
+                            </div>
+                        </div>
+                        <div style="margin-top:16px; border-top:1px solid #e9ecef; padding-top:14px;">
+                            <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:6px;">Mevcut Durum</div>
+                            <div style="font-size:13px; line-height:1.6; color:#495057;">
+                                Depo yonetimi sureclerinde envanter takibi manuel olarak yurutulmektedir. Barkod sistemi bulunmamakta, stok sayimlari ve giris/cikis islemleri kagit uzerinde takip edilmektedir.
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; border-top:1px solid #e9ecef; padding-top:14px;">
+                            <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:6px;">Onerilen Durum</div>
+                            <div style="font-size:13px; line-height:1.6; color:#495057;">
+                                WMS (Warehouse Management System) yaziliminin ERP sistemine entegre edilmesi, barkod okuyucu donanim altyapisinin kurulmasi ve depo operasyonlarinin tamamen dijital ortama tasanmasi planlanmaktadir.
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; border-top:1px solid #e9ecef; padding-top:14px;">
+                            <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:6px;">Degisiklik Nedeni</div>
+                            <div style="font-size:13px; line-height:1.6; color:#495057;">
+                                Manuel envanter takibinden kaynaklanan stok farklari, sevkiyat hatalari ve denetim bulgularindaki uyumsuzluklar artmistir. Regulasyon gereksinimleri nedeniyle izlenebilirlik zorunlulugu bulunmaktadir.
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; border-top:1px solid #e9ecef; padding-top:14px;">
+                            <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:6px;">Degisikligin Amaci</div>
+                            <div style="font-size:13px; line-height:1.6; color:#495057;">
+                                Stok dogrulugunun %99 seviyesine cikarilmasi, sevkiyat hatalarinin sifira indirilmesi, gercek zamanli envanter gorunurlugu saglanmasi ve denetim uyumlulugunun tesis edilmesi.
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; border-top:1px solid #e9ecef; padding-top:14px;">
+                            <div style="font-size:11px; color:#6c757d; text-transform:uppercase; margin-bottom:6px;">Etkilenen Sistemler / Moduller</div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <span style="background:#eef4f9; border:1px solid #bcd4e6; padding:4px 10px; border-radius:14px; font-size:12px; color:#1a5276;">ERP - Stok Modulu</span>
+                                <span style="background:#eef4f9; border:1px solid #bcd4e6; padding:4px 10px; border-radius:14px; font-size:12px; color:#1a5276;">WMS Yazilimi</span>
+                                <span style="background:#eef4f9; border:1px solid #bcd4e6; padding:4px 10px; border-radius:14px; font-size:12px; color:#1a5276;">Barkod Altyapisi</span>
+                                <span style="background:#eef4f9; border:1px solid #bcd4e6; padding:4px 10px; border-radius:14px; font-size:12px; color:#1a5276;">Depo Operasyonlari</span>
+                                <span style="background:#eef4f9; border:1px solid #bcd4e6; padding:4px 10px; border-radius:14px; font-size:12px; color:#1a5276;">Sevkiyat Modulu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basari Bildirimi -->
+                <div class="alert alert-success">
+                    <span>&#10004;</span>
+                    <div><strong>Tum aksiyonlar basariyla tamamlandi!</strong> Devreye alma bilgilerini doldurup degisikligin kapatilmasi onayina gonderebilirsiniz.</div>
+                </div>
+
+                <!-- Ilerleme -->
+                <div class="progress-info">
+                    <span>Aksiyon Ilerleme:</span>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%;"></div></div>
+                    <strong style="color:#27ae60;">3/3 Tamamlandi</strong>
+                </div>
+
+                <!-- Error Banner -->
+                <div class="error-banner" id="errorBanner">
+                    <span>&#9888;</span><div id="errorText"></div>
+                </div>
+
+                <!-- Tamamlanan Aksiyonlar -->
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header">
+                        <h3>Tamamlanan Aksiyonlar</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Aksiyon ID</th><th>Bolum</th><th>Sorumlu</th><th>Faaliyet</th><th>Hedef Tarih</th><th>Durum</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>AKS-DH05-001</td>
+                                    <td>IT</td>
+                                    <td>Ali Korkmaz</td>
+                                    <td>WMS yazilimi kurulumu ve ERP entegrasyonu</td>
+                                    <td>2026-03-15</td>
+                                    <td><span class="status status-csv-havuzunda">Tamamlandi</span></td>
+                                </tr>
+                                <tr>
+                                    <td>AKS-DH05-002</td>
+                                    <td>IT</td>
+                                    <td>Hakan Celik</td>
+                                    <td>Barkod okuyucu donanim kurulumu ve konfigurasyonu</td>
+                                    <td>2026-03-20</td>
+                                    <td><span class="status status-csv-havuzunda">Tamamlandi</span></td>
+                                </tr>
+                                <tr>
+                                    <td>AKS-DH05-003</td>
+                                    <td>Kalite</td>
+                                    <td>Fatma Celik</td>
+                                    <td>IQ/OQ/PQ validasyon testlerinin tamamlanmasi</td>
+                                    <td>2026-03-25</td>
+                                    <td><span class="status status-csv-havuzunda">Tamamlandi</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- DEVREYE ALMA BILGILERI -->
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header">
+                        <h3>&#9881; Devreye Alma Bilgileri</h3>
+                        <button class="btn btn-info btn-sm" id="guncelleBtn" onclick="toggleEdit()">&#128260; Guncelle</button>
+                    </div>
+                    <div class="card-body" id="devreAlmaForm">
+                        <div class="devreye-alma-section fields-readonly" id="devreAlmaFields">
+                            <h3>&#128205; Devreye Alma Bilgileri</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Uygulamaya Gecis Tarihi <span class="required">*</span></label>
+                                    <input type="date" class="form-control" id="gecisTarihi">
+                                </div>
+                                <div class="form-group">
+                                    <label>Modul Adi <span class="required">*</span></label>
+                                    <input type="text" class="form-control" id="modulAdi" placeholder="Orn: WMS - Depo Yonetim Modulu">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Devreye Alan Kisi</label>
+                                    <input type="text" class="form-control" id="devreAlanKisi" placeholder="Adi Soyadi">
+                                </div>
+                                <div class="form-group">
+                                    <label>Devreye Alma Sekli</label>
+                                    <select class="form-control" id="devreAlmaSekli">
+                                        <option value="">Seciniz</option>
+                                        <option>Canli Ortama Aktarim</option>
+                                        <option>Pilot Uygulama</option>
+                                        <option>Asamali Gecis</option>
+                                        <option>Big Bang</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Devreye Alma Notlari</label>
+                                <textarea class="form-control" id="devreAlmaNotlari" rows="3" placeholder="Devreye alma surecine iliskin ek aciklamalar..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aksiyon Bari: Ilk gorunum (readonly) -->
+                    <div class="action-bar" id="barInitial">
+                        <button class="btn btn-outline" onclick="window.location.href='csv-degerlendirme.html'">&#10006; Kapat</button>
+                        <button class="btn btn-outline" onclick="window.print()">&#128424; Yazdir</button>
+                    </div>
+
+                    <!-- Aksiyon Bari: Guncelle sonrasi -->
+                    <div class="action-bar" id="barEdit" style="display:none;">
+                        <button class="btn btn-outline" onclick="kapat()">&#10006; Kapat</button>
+                        <button class="btn btn-warning" onclick="kaydetKapat()">&#128190; Kaydet ve Kapat</button>
+                        <button class="btn btn-info" onclick="aksiyonOnerisiIste()">&#128172; Aksiyon Onerisi Iste</button>
+                        <button class="btn btn-success btn-lg" onclick="kapatmaOnayinaGonder()" style="margin-left:auto;">&#9993; Degisikligin Kapatilmasi Onayina Gonder</button>
+                        <button class="btn btn-danger" onclick="yururlugeAlinmayacak()">&#10060; Yururluge Alinmayacak</button>
+                        <button class="btn btn-outline" onclick="openDurum()">&#128340; Durum</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Durum Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDurum()"></div>
+    <div class="drawer" id="drawer">
+        <button class="close-btn" onclick="closeDurum()">&#10005;</button>
+        <h3>DK-IT Durum Gecmisi</h3>
+        <div style="font-size:13px; line-height:2.2;">
+            <div>&#10004; <strong>10.02.2026</strong> — Form olusturuldu <span style="color:#6c757d;">(Simay Yilmaz)</span></div>
+            <div>&#10004; <strong>11.02.2026</strong> — Bolum Yoneticisi onayladi <span style="color:#6c757d;">(Can Aksoy)</span></div>
+            <div>&#10004; <strong>12.02.2026</strong> — e-Uyum Muduru acilis onayi verdi <span style="color:#6c757d;">(Zeynep Arslan)</span></div>
+            <div>&#10004; <strong>13.02.2026</strong> — CSV Havuzuna alindi <span style="color:#6c757d;">(Mehmet Demir)</span></div>
+            <div>&#10004; <strong>14.02.2026</strong> — Aksiyon onerileri gonderildi <span style="color:#6c757d;">(3 bolume)</span></div>
+            <div>&#10004; <strong>20.02.2026</strong> — Tum aksiyon onerileri yanitlandi</div>
+            <div>&#10004; <strong>25.02.2026</strong> — Aksiyonlar tanimlandi <span style="color:#6c757d;">(3 aksiyon)</span></div>
+            <div>&#10004; <strong>25.03.2026</strong> — Tum aksiyonlar tamamlandi ve onaylandi</div>
+            <div>&#9654; <strong style="color:#1a5276;">Simdi</strong> — Kapatma hazirligi bekleniyor</div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="auth.js"></script>
+    <script>
+    // ========================================
+    // UTILITIES
+    // ========================================
+    function showToast(m,t){t=t||'success';var c=document.getElementById('toastContainer');var el=document.createElement('div');el.className='toast-msg '+t;el.textContent=m;c.appendChild(el);setTimeout(function(){el.style.animation='toastOut 0.3s ease forwards';setTimeout(function(){el.remove();},300);},3000);}
+
+    function showModal(baslik, icerikHtml, butonlar) {
+        var ov = document.createElement('div'); ov.className = 'modal-overlay';
+        var btns = '';
+        butonlar.forEach(function(b) { btns += '<button class="btn ' + (b.cls||'btn-outline') + '" id="modal_' + b.id + '">' + b.label + '</button>'; });
+        ov.innerHTML = '<div class="modal-box"><h3>' + baslik + '</h3><div>' + icerikHtml + '</div><div class="modal-actions">' + btns + '</div></div>';
+        document.body.appendChild(ov);
+        butonlar.forEach(function(b) { ov.querySelector('#modal_'+b.id).onclick = function() { ov.remove(); if(b.onClick) b.onClick(); }; });
+        ov.addEventListener('click', function(e) { if(e.target===ov) ov.remove(); });
+        return ov;
+    }
+
+    function simulateMail(a,k,i){console.log('[MAIL] '+a+' | '+k);showToast('Mail gonderildi: '+a,'info');}
+
+    // ========================================
+    // DURUM DRAWER
+    // ========================================
+    function openDurum() {
+        document.getElementById('drawer').classList.add('open');
+        document.getElementById('drawerOverlay').classList.add('open');
+    }
+    function closeDurum() {
+        document.getElementById('drawer').classList.remove('open');
+        document.getElementById('drawerOverlay').classList.remove('open');
+    }
+
+    // ========================================
+    // GUNCELLE TOGGLE
+    // ========================================
+    var _editMode = false;
+
+    function toggleEdit() {
+        _editMode = !_editMode;
+        var btn = document.getElementById('guncelleBtn');
+        var fields = document.getElementById('devreAlmaFields');
+        var barInit = document.getElementById('barInitial');
+        var barEdit = document.getElementById('barEdit');
+
+        if (_editMode) {
+            fields.classList.remove('fields-readonly');
+            barInit.style.display = 'none';
+            barEdit.style.display = 'flex';
+            btn.innerHTML = '&#128274; Kilitle'; btn.classList.remove('btn-info'); btn.classList.add('btn-warning');
+        } else {
+            fields.classList.add('fields-readonly');
+            barInit.style.display = 'flex';
+            barEdit.style.display = 'none';
+            btn.innerHTML = '&#128260; Guncelle'; btn.classList.remove('btn-warning'); btn.classList.add('btn-info');
+        }
+    }
+
+    // ========================================
+    // BUTON AKSIYONLARI
+    // ========================================
+    function kapat() {
+        window.location.href = 'csv-degerlendirme.html';
+    }
+
+    function kaydetKapat() {
+        showToast('Kaydedildi', 'success');
+        setTimeout(function() { window.location.href = 'csv-degerlendirme.html'; }, 1200);
+    }
+
+    function aksiyonOnerisiIste() {
+        showModal('Aksiyon Onerisi Iste', '<p>Ek aksiyon onerisi istemek istediginiz bolumu secin:</p>' +
+            '<select class="form-control" id="aoIstek_bolum" style="margin-bottom:12px;">' +
+            '<option value="">Bolum Seciniz</option><option>IT</option><option>Kalite</option><option>AR-GE</option><option>Uretim</option><option>Lojistik</option><option>Finans</option><option>e-Uyum</option></select>' +
+            '<textarea class="form-control" id="aoIstek_aciklama" rows="3" placeholder="Aksiyon onerisi istegi aciklamaniz..." style="width:100%;"></textarea>', [
+            { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
+            { id: 'gonder', label: 'Gonder', cls: 'btn-primary', onClick: function() {
+                var bolum = document.getElementById('aoIstek_bolum') ? document.getElementById('aoIstek_bolum').value : '';
+                if (!bolum) { showToast('Lutfen bolum seciniz.', 'error'); return; }
+                simulateMail(bolum + ' Bolum Yoneticisi', 'Yeni Aksiyon Onerisi Istegi — DK-IT-DH-2026-0005', '');
+                showToast('Aksiyon onerisi istegi gonderildi', 'success');
+            }}
+        ]);
+    }
+
+    // === DEGISIKLIGIN KAPATILMASI ONAYINA GONDER ===
+    function kapatmaOnayinaGonder() {
+        // Devreye Alma Bilgileri validasyonu
+        var gecis = document.getElementById('gecisTarihi');
+        var modul = document.getElementById('modulAdi');
+        var hatalar = [];
+
+        // Temizle
+        document.querySelectorAll('.form-control.invalid').forEach(function(el) { el.classList.remove('invalid'); });
+        document.getElementById('errorBanner').classList.remove('show');
+
+        if (!gecis.value) {
+            gecis.classList.add('invalid');
+            hatalar.push('Uygulamaya Gecis Tarihi');
+        }
+        if (!modul.value.trim()) {
+            modul.classList.add('invalid');
+            hatalar.push('Modul Adi');
+        }
+
+        if (hatalar.length > 0) {
+            document.getElementById('errorText').textContent = 'Devreye Alma Bilgileri eksik: ' + hatalar.join(', ') + ' alanlarini doldurunuz.';
+            document.getElementById('errorBanner').classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        showModal('Degisikligin Kapatilmasi Onayina Gonder',
+            '<p>Bu DK-IT formu <strong>e-Uyum Mudurune</strong> degisikligin kapatilmasi onayina gonderilecektir.</p>' +
+            '<div style="background:#f8f9fa; padding:12px; border-radius:6px; font-size:13px; margin-top:12px;">' +
+            '<div><strong>Uygulamaya Gecis Tarihi:</strong> ' + gecis.value + '</div>' +
+            '<div><strong>Modul Adi:</strong> ' + modul.value + '</div></div>' +
+            '<p style="margin-top:12px;">Devam etmek istiyor musunuz?</p>', [
+            { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
+            { id: 'gonder', label: 'Onaya Gonder', cls: 'btn-success', onClick: function() {
+                simulateMail('Zeynep Arslan (e-Uyum Muduru)', 'DK-IT-DH-2026-0005 Degisikligin Kapatilmasi Onayina Gonderildi', 'Gecis Tarihi: ' + gecis.value + ', Modul: ' + modul.value);
+                showToast('Form e-Uyum Mudurune gonderildi — degisikligin kapatilmasi onayi bekleniyor', 'success');
+                setTimeout(function() { window.location.href = 'euyum-onay.html'; }, 2000);
+            }}
+        ]);
+    }
+
+    // === YURURLUGE ALINMAYACAK ===
+    function yururlugeAlinmayacak() {
+        showModal('Yururluge Alinmayacak',
+            '<p style="color:#e74c3c; font-weight:600;">Bu islem degisikligi iptal edecektir.</p>' +
+            '<p>Gerekcenizi yaziniz:</p>' +
+            '<textarea class="form-control" id="yururlukGerekce" rows="3" placeholder="Yururluge alinmama gerekcesi..." style="width:100%;"></textarea>', [
+            { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
+            { id: 'onayla', label: 'Evet, Yururluge Alinmayacak', cls: 'btn-danger', onClick: function() {
+                var g = document.getElementById('yururlukGerekce') ? document.getElementById('yururlukGerekce').value.trim() : '';
+                if (!g) { showToast('Gerekce zorunludur.', 'error'); return; }
+                simulateMail('Zeynep Arslan (e-Uyum Muduru)', 'DK-IT-DH-2026-0005 Yururluge Alinmayacak', g);
+                simulateMail('Simay Yilmaz (Form Sahibi)', 'DK-IT-DH-2026-0005 Yururluge Alinmayacak', g);
+                showToast('Degisiklik yururluge alinmayacak olarak isaretlendi', 'warning');
+                setTimeout(function() { window.location.href = 'index.html'; }, 2000);
+            }}
+        ]);
+    }
+
+    </script>
+</body>
+</html>

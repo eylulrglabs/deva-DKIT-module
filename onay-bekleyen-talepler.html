@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT - Onay Bekleyen Talepler</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>DEVA DK-IT</h2>
+                <div class="subtitle">IT Degisiklik Kontrol Modulu</div>
+            </div>
+                        <nav class="sidebar-nav">
+                <div class="nav-section">Ana Menu</div>
+                <a href="index.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9776; Sizden Beklenen Isler</a>
+
+                <div class="nav-section" data-hide-role="manager,euyum">Surec Adimlari</div>
+                <a href="dk-it-baslat.html" class="nav-item" data-role="user,admin">&#10010; DK-IT Baslat</a>
+                <a href="yonetici-onay.html" class="nav-item" data-role="admin" data-hide-role="manager,euyum">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; DK Formlari</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="admin" data-hide-role="manager,euyum">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="csv,admin" data-hide-role="manager,euyum">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item" data-role="admin">&#128274; Kapanis</a>
+
+                <div class="nav-section" data-role="manager">Talepler</div>
+                <a href="onay-bekleyen-talepler.html" class="nav-item active" data-role="manager">&#9993; Onay Bekleyen Talepler <span class="badge">5</span></a>
+                <div class="nav-section" data-role="manager">Aksiyonlar</div>
+                <a href="aksiyon-onaylari.html" class="nav-item" data-role="manager">&#10004; Aksiyon Onaylari <span class="badge">2</span></a>
+                <a href="aksiyon-onerileri.html" class="nav-item" data-role="manager">&#128172; Aksiyon Onerileri <span class="badge">3</span></a>
+
+                <div class="nav-section" data-hide-role="manager,euyum">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,csv,euyum,admin" data-hide-role="manager,euyum">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
+
+                <div class="nav-section">Raporlar</div>
+                <a href="raporlar-dk.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#128196; DK Formlari</a>
+                <a href="raporlar-aksiyon.html" class="nav-item" data-role="manager,csv,euyum,admin">&#128203; Aksiyon Formlari</a>
+
+                <div class="nav-section">Yonetim</div>
+                <a href="#admin" class="nav-item" data-role="admin">&#9881; Admin Tanimlamalari</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">CA</div>
+                    <div>
+                        <div style="font-weight:600; font-size:13px;">Can Aksoy</div>
+                        <div style="font-size:11px; opacity:0.6;">IT Bolum Yoneticisi</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <a href="index.html">DK-IT Modulu</a>
+                    <span class="separator">/</span>
+                    <span class="current">Onay Bekleyen Talepler</span>
+                </div>
+                <div class="top-bar-actions">
+                    <input type="text" class="form-control" placeholder="Arama... (Full-text)" style="width:240px;">
+                    <button class="btn btn-outline btn-sm">&#128276; Bildirimler <span class="badge" style="background:#e74c3c;color:#fff;font-size:10px;padding:1px 5px;border-radius:8px;margin-left:4px;">3</span></button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Onay Bekleyen Talepler</h1>
+                    <p>Bolum yoneticisi olarak onayinizi bekleyen DK-IT formlari asagida listelenmektedir.</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-row">
+                    <div class="stat-card orange">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Form Onayi Bekleyen</div>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <input type="text" class="form-control" placeholder="Rapor No" style="width:150px;">
+                    <select class="form-control" style="width:170px;">
+                        <option value="">Oncelik Secin</option>
+                        <option>Yuksek</option>
+                        <option>Orta</option>
+                        <option>Dusuk</option>
+                    </select>
+                    <input type="date" class="form-control" style="width:160px;">
+                    <button class="btn btn-primary btn-sm">Filtrele</button>
+                    <button class="btn btn-outline btn-sm">Temizle</button>
+                </div>
+
+                <!-- Form Onaylari Tablosu -->
+                <div class="card" id="formOnayTable">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rapor No</th>
+                                    <th>Acilis Tarihi</th>
+                                    <th>Degisiklik Turu</th>
+                                    <th>Degisiklik Kaynagi</th>
+                                    <th>Hazirlayan Bolum</th>
+                                    <th>DK Acan</th>
+                                    <th>Durum</th>
+                                    <th>Islem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><a href="yonetici-onay.html">DK-IT-DH-2026-0003</a></td>
+                                    <td>01.02.2026</td>
+                                    <td>Diger</td>
+                                    <td>Degisiklik Kontrolu</td>
+                                    <td>IT</td>
+                                    <td>Fatma Ozturk</td>
+                                    <td><span class="status status-onayda">Bolum Yon. Onayinda</span></td>
+                                    <td><a href="yonetici-onay.html" class="btn btn-sm btn-warning">Onayla</a></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="yonetici-onay.html">DK-IT-DH-2026-0010</a></td>
+                                    <td>12.03.2026</td>
+                                    <td>Diger</td>
+                                    <td>Proje</td>
+                                    <td>IT</td>
+                                    <td>Can Aksoy</td>
+                                    <td><span class="status status-onayda">Bolum Yon. Onayinda</span></td>
+                                    <td><a href="yonetici-onay.html" class="btn btn-sm btn-warning">Onayla</a></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="yonetici-onay.html">DK-IT-DH-2026-0013</a></td>
+                                    <td>18.03.2026</td>
+                                    <td>Sistem</td>
+                                    <td>Proje</td>
+                                    <td>IT</td>
+                                    <td>Emre Sahin</td>
+                                    <td><span class="status status-onayda">Bolum Yon. Onayinda</span></td>
+                                    <td><a href="yonetici-onay.html" class="btn btn-sm btn-warning">Onayla</a></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="yonetici-onay.html">DK-IT-DH-2026-0015</a></td>
+                                    <td>22.03.2026</td>
+                                    <td>Sistem</td>
+                                    <td>Audit Bulgulari</td>
+                                    <td>IT</td>
+                                    <td>Ali Korkmaz</td>
+                                    <td><span class="status status-onayda">Bolum Yon. Onayinda</span></td>
+                                    <td><a href="yonetici-onay.html" class="btn btn-sm btn-warning">Onayla</a></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="yonetici-onay.html">DK-IT-DH-2026-0016</a></td>
+                                    <td>25.03.2026</td>
+                                    <td>Sistem</td>
+                                    <td>Regulasyon Degisikligi</td>
+                                    <td>IT</td>
+                                    <td>Simay Yilmaz</td>
+                                    <td><span class="status status-onayda">Bolum Yon. Onayinda</span></td>
+                                    <td><a href="yonetici-onay.html" class="btn btn-sm btn-warning">Onayla</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" style="padding: 12px 20px;">
+                        <span>Toplam 5 kayit (1-5 arasi gosteriliyor)</span>
+                        <div class="pagination-buttons">
+                            <button>&#8592;</button>
+                            <button class="active">1</button>
+                            <button>&#8594;</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -93,19 +93,25 @@
             </div>
                         <nav class="sidebar-nav">
                 <div class="nav-section">Ana Menu</div>
-                <a href="index.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9776; Ana Sayfa</a>
+                <a href="index.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9776; Sizden Beklenen Isler</a>
 
-                <div class="nav-section">Surec Adimlari</div>
+                <div class="nav-section" data-hide-role="manager,euyum">Surec Adimlari</div>
                 <a href="dk-it-baslat.html" class="nav-item" data-role="user,admin">&#10010; DK-IT Baslat</a>
-                <a href="yonetici-onay.html" class="nav-item active" data-role="manager,admin">&#10004; Yonetici Onayi</a>
-                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; CSV Havuzu</a>
-                <a href="aksiyon-onerisi.html" class="nav-item" data-role="manager,admin">&#128172; Aksiyon Onerisi</a>
-                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="manager,csv,admin">&#9881; Aksiyon Yonetimi</a>
-                <a href="euyum-onay.html" class="nav-item" data-role="csv,euyum,admin">&#128737; e-Uyum Onayi</a>
-                <a href="kapanis.html" class="nav-item" data-role="csv,admin">&#128274; Kapanis</a>
+                <a href="yonetici-onay.html" class="nav-item active" data-role="admin" data-hide-role="manager,euyum">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; DK Formlari</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="admin" data-hide-role="manager,euyum">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="csv,admin" data-hide-role="manager,euyum">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item" data-role="admin">&#128274; Kapanis</a>
 
-                <div class="nav-section">Islerim</div>
-                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <div class="nav-section" data-role="manager">Talepler</div>
+                <a href="onay-bekleyen-talepler.html" class="nav-item" data-role="manager">&#9993; Onay Bekleyen Talepler <span class="badge">5</span></a>
+                <div class="nav-section" data-role="manager">Aksiyonlar</div>
+                <a href="aksiyon-onaylari.html" class="nav-item" data-role="manager">&#10004; Aksiyon Onaylari <span class="badge">2</span></a>
+                <a href="aksiyon-onerileri.html" class="nav-item" data-role="manager">&#128172; Aksiyon Onerileri <span class="badge">3</span></a>
+
+                <div class="nav-section" data-hide-role="manager,euyum">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,csv,euyum,admin" data-hide-role="manager,euyum">&#9993; Aksiyonlarim <span class="badge">3</span></a>
                 <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
 
                 <div class="nav-section">Raporlar</div>
