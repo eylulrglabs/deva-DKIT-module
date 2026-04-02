@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT Modulu - Ana Sayfa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>DEVA DK-IT</h2>
+                <div class="subtitle">IT Degisiklik Kontrol Modulu</div>
+            </div>
+                        <nav class="sidebar-nav">
+                <div class="nav-section">Ana Menu</div>
+                <a href="index.html" class="nav-item active" data-role="user,manager,csv,euyum,admin">&#9776; Ana Sayfa</a>
+
+                <div class="nav-section">Surec Adimlari</div>
+                <a href="dk-it-baslat.html" class="nav-item" data-role="user,admin">&#10010; DK-IT Baslat</a>
+                <a href="yonetici-onay.html" class="nav-item" data-role="manager,admin">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; CSV Havuzu</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="manager,admin">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="manager,csv,admin">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="csv,euyum,admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item" data-role="csv,admin">&#128274; Kapanis</a>
+
+                <div class="nav-section">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
+
+                <div class="nav-section">Raporlar</div>
+                <a href="raporlar-dk.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#128196; DK Formlari</a>
+                <a href="raporlar-aksiyon.html" class="nav-item" data-role="manager,csv,euyum,admin">&#128203; Aksiyon Formlari</a>
+
+                <div class="nav-section">Yonetim</div>
+                <a href="#admin" class="nav-item" data-role="admin">&#9881; Admin Tanimlamalari</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">SY</div>
+                    <div>
+                        <div style="font-weight:600; font-size:13px;">Simay Yilmaz</div>
+                        <div style="font-size:11px; opacity:0.6;">IT Departmani</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <a href="index.html">DK-IT Modulu</a>
+                    <span class="separator">/</span>
+                    <span class="current">Ana Sayfa</span>
+                </div>
+                <div class="top-bar-actions">
+                    <input type="text" class="form-control" placeholder="Arama... (Full-text)" style="width:240px;">
+                    <button class="btn btn-outline btn-sm">&#128276; Bildirimler <span class="badge" style="background:#e74c3c;color:#fff;font-size:10px;padding:1px 5px;border-radius:8px;margin-left:4px;">3</span></button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 id="pageTitle">DK-IT Modulu - Ana Sayfa</h1>
+                    <p id="pageDesc">IT Degisiklik Kontrol sureclerinizi bu modul uzerinden yonetin.</p>
+                </div>
+
+                <!-- Rol Bilgi Paneli -->
+                <div class="alert alert-info" id="roleInfoAlert">
+                    <span>&#8505;</span>
+                    <div id="roleInfoText"></div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-row" id="statsRow"></div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions" id="quickActions"></div>
+
+                <!-- Tabs -->
+                <div class="tabs" id="tabsRow"></div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <input type="text" class="form-control" placeholder="Rapor No" style="width:150px;">
+                    <select class="form-control" style="width:170px;">
+                        <option value="">Durum Secin</option>
+                        <option>Hazirlaniyor</option>
+                        <option>Acilis Onayinda</option>
+                        <option>CSV Havuzunda</option>
+                        <option>Aksiyonlar Gerceklestiriliyor</option>
+                        <option>Bolum Yoneticisi Onayinda</option>
+                        <option>CSV Onayinda</option>
+                        <option>Devreye Alma Onayinda</option>
+                        <option>DK Kapandi</option>
+                        <option>E-Uyum Muduru Onayinda</option>
+                    </select>
+                    <input type="date" class="form-control" style="width:160px;">
+                    <select class="form-control" style="width:160px;">
+                        <option value="">Bolum Secin</option>
+                        <option>IT</option>
+                        <option>Kalite Guvence</option>
+                        <option>Uretim</option>
+                        <option>AR-GE</option>
+                        <option>Lojistik</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm">Filtrele</button>
+                    <button class="btn btn-outline btn-sm">Temizle</button>
+                    <button class="btn btn-outline btn-sm" style="margin-left:auto;">&#128229; Excel'e Aktar</button>
+                </div>
+
+                <!-- DK-IT Table -->
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rapor No</th>
+                                    <th>Acilis Tarihi</th>
+                                    <th>Degisiklik Turu</th>
+                                    <th>Degisiklik Kaynagi</th>
+                                    <th>Hazirlayan Bolum</th>
+                                    <th>DK Acan</th>
+                                    <th>Durum</th>
+                                    <th>Yetkili</th>
+                                    <th>Islem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" style="padding: 12px 20px;">
+                        <span id="paginationInfo">Toplam 0 kayit</span>
+                        <div class="pagination-buttons">
+                            <button>&#8592;</button>
+                            <button class="active">1</button>
+                            <button>&#8594;</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+    (function() {
+        var user = window.dkitUser;
+        if (!user) {
+            // auth.js zaten login'e yonlendirmeli ama yine de kontrol
+            var raw = localStorage.getItem('dkit_user');
+            if (raw) {
+                try { user = JSON.parse(raw); } catch(e) {}
+            }
+            if (!user) return;
+        }
+
+        // ===== ROL BAZLI ISTATISTIKLER =====
+        var statsData = {
+            user: [
+                { num: '3', label: 'Actiginiz DK-IT', color: 'blue' },
+                { num: '1', label: 'Taslak Formunuz', color: 'orange' },
+                { num: '1', label: 'Beklenen Aksiyonunuz', color: 'red' },
+                { num: '2', label: 'Tamamlanan', color: 'green' }
+            ],
+            manager: [
+                { num: '5', label: 'Onayinizda Bekleyen', color: 'orange' },
+                { num: '8', label: 'Bolumunuz DK-IT', color: 'blue' },
+                { num: '2', label: 'Aksiyon Onayi Bekleyen', color: 'red' },
+                { num: '6', label: 'Tamamlanan', color: 'green' }
+            ],
+            csv: [
+                { num: '7', label: 'CSV Havuzunda', color: 'orange' },
+                { num: '24', label: 'Toplam DK-IT', color: 'blue' },
+                { num: '3', label: 'Aksiyon Onayi Bekleyen', color: 'red' },
+                { num: '12', label: 'Tamamlanan', color: 'green' }
+            ],
+            euyum: [
+                { num: '4', label: 'Onayinizda Bekleyen', color: 'orange' },
+                { num: '24', label: 'Toplam DK-IT', color: 'blue' },
+                { num: '2', label: 'Kapanis Onayi Bekleyen', color: 'red' },
+                { num: '12', label: 'Tamamlanan', color: 'green' }
+            ],
+            admin: [
+                { num: '24', label: 'Toplam DK-IT', color: 'blue' },
+                { num: '12', label: 'Onay Bekleyen', color: 'orange' },
+                { num: '5', label: 'Geciken Aksiyon', color: 'red' },
+                { num: '12', label: 'Tamamlanan', color: 'green' }
+            ]
+        };
+
+        var stats = statsData[user.role] || statsData.user;
+        var statsHtml = '';
+        stats.forEach(function(s) {
+            statsHtml += '<div class="stat-card ' + s.color + '"><div class="stat-number">' + s.num + '</div><div class="stat-label">' + s.label + '</div></div>';
+        });
+        document.getElementById('statsRow').innerHTML = statsHtml;
+
+        // ===== ROL BAZLI HIZLI AKSIYONLAR =====
+        var quickData = {
+            user: [
+                { href: 'dk-it-baslat.html', icon: 'green', iconChar: '&#10010;', title: 'DK-IT Baslat', desc: 'Yeni degisiklik kontrolu baslat' },
+                { href: 'taslaklarim.html', icon: 'blue', iconChar: '&#9998;', title: 'Taslak DK-IT\'ye Devam Et', desc: '1 taslak formunuz var' },
+                { href: '#aksiyonlarim', icon: 'orange', iconChar: '&#9888;', title: 'Aksiyonlarim', desc: '1 beklenen aksiyonunuz var' },
+                { href: 'raporlar-dk.html', icon: 'red', iconChar: '&#128196;', title: 'Raporlar', desc: 'DK formlarini goruntule' }
+            ],
+            manager: [
+                { href: '#beklenen', icon: 'red', iconChar: '&#9993;', title: 'Onay Bekleyenler', desc: '5 form onayinizi bekliyor' },
+                { href: 'yonetici-onay.html', icon: 'orange', iconChar: '&#10004;', title: 'Form Onayla', desc: 'DK-IT formlarini onayla/iade et' },
+                { href: 'yonetici-aksiyon-onay.html', icon: 'blue', iconChar: '&#128203;', title: 'Aksiyon Onayla', desc: '2 aksiyon onayinizi bekliyor' },
+                { href: 'aksiyon-onerisi.html', icon: 'green', iconChar: '&#128172;', title: 'Aksiyon Onerisi', desc: 'Bolumunuz icin oneri verin' }
+            ],
+            csv: [
+                { href: 'csv-degerlendirme.html', icon: 'orange', iconChar: '&#128270;', title: 'CSV Degerlendirme', desc: '7 form degerlendirme bekliyor' },
+                { href: 'aksiyon-tanimlama.html', icon: 'green', iconChar: '&#10010;', title: 'Aksiyon Tanimla', desc: 'Yeni aksiyon tanimlayiniz' },
+                { href: 'csv-aksiyon-onay.html', icon: 'blue', iconChar: '&#10004;', title: 'Aksiyon Onayla', desc: '3 aksiyon onayi bekliyor' },
+                { href: 'kapanis.html', icon: 'red', iconChar: '&#128274;', title: 'DK Kapatma', desc: 'Degisiklikleri kapat' }
+            ],
+            euyum: [
+                { href: 'euyum-onay.html', icon: 'red', iconChar: '&#10004;', title: 'Acilis Onayi', desc: '4 form onayinizi bekliyor' },
+                { href: '#kapanis-onay', icon: 'orange', iconChar: '&#128274;', title: 'Kapanis Onayi', desc: '2 kapanis onayi bekliyor' },
+                { href: 'raporlar-dk.html', icon: 'blue', iconChar: '&#128196;', title: 'DK Raporlari', desc: 'Tum DK formlarini goruntule' },
+                { href: 'raporlar-aksiyon.html', icon: 'green', iconChar: '&#128203;', title: 'Aksiyon Raporlari', desc: 'Aksiyon durumlarini izle' }
+            ],
+            admin: [
+                { href: '#admin', icon: 'red', iconChar: '&#9881;', title: 'Admin Paneli', desc: 'Sistem tanimlamalari yonet' },
+                { href: 'raporlar-dk.html', icon: 'blue', iconChar: '&#128196;', title: 'Tum DK Raporlari', desc: '24 DK-IT formu' },
+                { href: 'raporlar-aksiyon.html', icon: 'green', iconChar: '&#128203;', title: 'Tum Aksiyonlar', desc: 'Tum aksiyon raporlari' },
+                { href: 'durum-takip.html', icon: 'orange', iconChar: '&#128340;', title: 'Durum Takip', desc: 'Audit trail & izleme' }
+            ]
+        };
+
+        var quicks = quickData[user.role] || quickData.user;
+        var quickHtml = '';
+        quicks.forEach(function(q) {
+            quickHtml += '<a href="' + q.href + '" class="quick-action-card"><div class="icon ' + q.icon + '">' + q.iconChar + '</div><h4>' + q.title + '</h4><p>' + q.desc + '</p></a>';
+        });
+        document.getElementById('quickActions').innerHTML = quickHtml;
+
+        // ===== ROL BAZLI TABS =====
+        var tabsData = {
+            user: [
+                { label: 'Formlarim', active: true },
+                { label: 'Aksiyonlarim (1)' },
+                { label: 'Taslak DK-IT\'lerim (1)' }
+            ],
+            manager: [
+                { label: 'Onay Bekleyenler (5)', active: true },
+                { label: 'Bolumum DK-IT\'leri' },
+                { label: 'Aksiyon Onaylari (2)' }
+            ],
+            csv: [
+                { label: 'CSV Havuzu (7)', active: true },
+                { label: 'Tum DK-IT Formlari' },
+                { label: 'Aksiyon Onaylari (3)' }
+            ],
+            euyum: [
+                { label: 'Onay Bekleyenler (4)', active: true },
+                { label: 'Kapanis Onaylari (2)' },
+                { label: 'Tum DK-IT Formlari' }
+            ],
+            admin: [
+                { label: 'Tum DK-IT Formlari', active: true },
+                { label: 'Onay Bekleyenler (12)' },
+                { label: 'Geciken Aksiyonlar (5)' },
+                { label: 'Iptal Edilenler' }
+            ]
+        };
+
+        var tabs = tabsData[user.role] || tabsData.user;
+        var tabsHtml = '';
+        tabs.forEach(function(t) {
+            tabsHtml += '<a class="tab' + (t.active ? ' active' : '') + '" href="#">' + t.label + '</a>';
+        });
+        document.getElementById('tabsRow').innerHTML = tabsHtml;
+
+        // ===== ROL BAZLI ROL BILGI PANELI =====
+        var roleInfo = {
+            user: '<strong>Hos geldiniz, ' + user.name + '!</strong> Form baslatan kullanici olarak yeni DK-IT olusturabilir, taslaklariniza devam edebilir ve aksiyonlarinizi takip edebilirsiniz.',
+            manager: '<strong>Hos geldiniz, ' + user.name + '!</strong> Bolum Yoneticisi olarak gelen DK-IT formlarini onaylayabilir/iade edebilir, aksiyon onerilerinde bulunabilir ve aksiyon onaylarini verebilirsiniz.',
+            csv: '<strong>Hos geldiniz, ' + user.name + '!</strong> CSV Sorumlusu olarak DK-IT formlarini degerlendirebilir, aksiyon tanimlayabilir, dokuman kontrolu yapabilir ve degisiklikleri kapatabilirsiniz.',
+            euyum: '<strong>Hos geldiniz, ' + user.name + '!</strong> E-Uyum Muduru olarak degisiklik acilis onaylarini, devreye alma onaylarini ve kapanis onaylarini verebilirsiniz.',
+            admin: '<strong>Hos geldiniz, Sistem Yoneticisi!</strong> Admin olarak tum islemleri goruntuleyebilir, sistem tanimlamalarini yonetebilir ve tum kullanici islemlerini izleyebilirsiniz.'
+        };
+        document.getElementById('roleInfoText').innerHTML = roleInfo[user.role] || roleInfo.user;
+
+        // ===== ROL BAZLI TABLO VERILERI =====
+        var allRows = [
+            { no: 'DK-IT-DH-2026-0001', tarih: '15.01.2026', tur: 'Sistem', kaynak: 'Degisiklik Kontrolu', bolum: 'IT', acan: 'Simay Yilmaz', durum: 'CSV Havuzunda', durumClass: 'status-csv-havuzunda', yetkili: 'Mehmet Demir', link: 'csv-degerlendirme.html', btnClass: 'btn-outline', btnText: 'Goruntule', visibleTo: ['csv', 'admin', 'user'] },
+            { no: 'DK-IT-DH-2026-0002', tarih: '20.01.2026', tur: 'Sistem', kaynak: 'Proje', bolum: 'Kalite Guvence', acan: 'Ahmet Yildiz', durum: 'Aksiyonlar Gerceklestiriliyor', durumClass: 'status-aksiyon', yetkili: 'Ayse Kaya', link: '#', btnClass: 'btn-outline', btnText: 'Goruntule', visibleTo: ['csv', 'admin', 'euyum'] },
+            { no: 'DK-IT-DH-2026-0003', tarih: '01.02.2026', tur: 'Diger', kaynak: 'Degisiklik Kontrolu', bolum: 'IT', acan: 'Fatma Ozturk', durum: 'Bolum Yon. Onayinda', durumClass: 'status-onayda', yetkili: 'Can Aksoy', link: 'yonetici-onay.html', btnClass: 'btn-warning', btnText: 'Onayla', visibleTo: ['manager', 'admin', 'user'] },
+            { no: 'DK-IT-DH-2026-0004', tarih: '05.02.2026', tur: 'Sistem', kaynak: 'Proje', bolum: 'IT', acan: 'Emre Sahin', durum: 'E-Uyum Muduru Onayinda', durumClass: 'status-bekliyor', yetkili: 'Zeynep Arslan', link: 'euyum-onay.html', btnClass: 'btn-warning', btnText: 'Onayla', visibleTo: ['euyum', 'admin', 'csv'] },
+            { no: 'DK-IT-DH-2026-0005', tarih: '10.02.2026', tur: 'Sistem', kaynak: 'Degisiklik Kontrolu', bolum: 'Uretim', acan: 'Ali Korkmaz', durum: 'DK Kapandi', durumClass: 'status-kapandi', yetkili: '-', link: '#', btnClass: 'btn-outline', btnText: 'Goruntule', visibleTo: ['admin', 'csv', 'euyum', 'user'] },
+            { no: 'DK-IT-DH-2026-0006', tarih: '15.02.2026', tur: 'Sistem', kaynak: 'Proje', bolum: 'Lojistik', acan: 'Hakan Celik', durum: 'Iptal Edildi', durumClass: 'status-iptal', yetkili: '-', link: '#', btnClass: 'btn-outline', btnText: 'Goruntule', visibleTo: ['admin', 'csv'] },
+            { no: 'DK-IT-DH-2026-0007', tarih: '22.02.2026', tur: 'Sistem', kaynak: 'Audit Bulgulari', bolum: 'IT', acan: 'Simay Yilmaz', durum: 'CSV Onayinda', durumClass: 'status-bekliyor', yetkili: 'Mehmet Demir', link: 'csv-aksiyon-onay.html', btnClass: 'btn-outline', btnText: 'Goruntule', visibleTo: ['csv', 'admin', 'user'] },
+            { no: 'DK-IT-DH-2026-0008', tarih: '01.03.2026', tur: 'Sistem', kaynak: 'Regulasyon Degisikligi', bolum: 'Kalite Guvence', acan: 'Ayse Kaya', durum: 'Devreye Alma Onayinda', durumClass: 'status-aksiyon', yetkili: 'Mehmet Demir', link: 'kapanis.html', btnClass: 'btn-outline', btnText: 'Goruntule', visibleTo: ['csv', 'admin', 'euyum'] },
+            { no: 'TASLAK-2026-0009', tarih: '10.03.2026', tur: 'Sistem', kaynak: '-', bolum: 'IT', acan: 'Simay Yilmaz', durum: 'Hazirlaniyor', durumClass: 'status-hazirlaniyor', yetkili: 'Simay Yilmaz', link: 'dk-it-baslat.html', btnClass: 'btn-info', btnText: 'Devam Et', visibleTo: ['user', 'admin'] },
+            { no: 'DK-IT-DH-2026-0010', tarih: '12.03.2026', tur: 'Diger', kaynak: 'Proje', bolum: 'IT', acan: 'Can Aksoy', durum: 'Bolum Yon. Onayinda', durumClass: 'status-onayda', yetkili: 'Can Aksoy', link: 'yonetici-onay.html', btnClass: 'btn-warning', btnText: 'Onayla', visibleTo: ['manager', 'admin'] },
+            { no: 'DK-IT-DH-2026-0011', tarih: '14.03.2026', tur: 'Sistem', kaynak: 'Degisiklik Kontrolu', bolum: 'AR-GE', acan: 'Emre Sahin', durum: 'E-Uyum Muduru Onayinda', durumClass: 'status-bekliyor', yetkili: 'Zeynep Arslan', link: 'euyum-onay.html', btnClass: 'btn-warning', btnText: 'Onayla', visibleTo: ['euyum', 'admin'] },
+            { no: 'DK-IT-DH-2026-0012', tarih: '15.03.2026', tur: 'Sistem', kaynak: 'Proje', bolum: 'IT', acan: 'Ali Korkmaz', durum: 'Kabul Bekliyor', durumClass: 'status-bekliyor', yetkili: 'Ali Korkmaz', link: 'aksiyon-tamamlama.html', btnClass: 'btn-info', btnText: 'Aksiyona Git', visibleTo: ['user', 'admin', 'csv'] }
+        ];
+
+        // Role gore filtrele
+        var filtered = allRows.filter(function(r) {
+            if (r.visibleTo.indexOf(user.role) === -1) return false;
+            // user rolu sadece kendi olusturdugu formlari gorur
+            if (user.role === 'user') {
+                return r.acan === user.name;
+            }
+            return true;
+        });
+
+        var tbodyHtml = '';
+        filtered.forEach(function(r) {
+            tbodyHtml += '<tr>' +
+                '<td><a href="' + r.link + '">' + r.no + '</a></td>' +
+                '<td>' + r.tarih + '</td>' +
+                '<td>' + r.tur + '</td>' +
+                '<td>' + r.kaynak + '</td>' +
+                '<td>' + r.bolum + '</td>' +
+                '<td>' + r.acan + '</td>' +
+                '<td><span class="status ' + r.durumClass + '">' + r.durum + '</span></td>' +
+                '<td>' + r.yetkili + '</td>' +
+                '<td><a href="' + r.link + '" class="btn btn-sm ' + r.btnClass + '">' + r.btnText + '</a></td>' +
+                '</tr>';
+        });
+        document.getElementById('tableBody').innerHTML = tbodyHtml;
+        document.getElementById('paginationInfo').textContent = 'Toplam ' + filtered.length + ' kayit (1-' + filtered.length + ' arasi gosteriliyor)';
+
+    })();
+    </script>
+</body>
+</html>

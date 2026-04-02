@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT Baslat - Yeni Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Iki sutunlu layout */
+        .two-col-layout { display: grid; grid-template-columns: 70% 30%; gap: 20px; }
+
+        /* Sag panel */
+        .right-panel .panel-card {
+            background: #fff; border: 1px solid #dee2e6; border-radius: 6px;
+            padding: 16px; margin-bottom: 16px;
+        }
+        .right-panel .panel-card h4 {
+            font-size: 14px; font-weight: 600; margin-bottom: 12px;
+            color: #1a5276; border-bottom: 1px solid #dee2e6; padding-bottom: 8px;
+        }
+        .checklist-item {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 13px; padding: 5px 0; color: #6c757d;
+        }
+        .checklist-item .ck-icon {
+            width: 20px; height: 20px; border-radius: 50%;
+            border: 2px solid #ced4da; display: flex; align-items: center;
+            justify-content: center; font-size: 11px; flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .checklist-item.done .ck-icon {
+            background: #27ae60; border-color: #27ae60; color: #fff;
+        }
+        .checklist-item.done { color: #212529; font-weight: 500; }
+        .check-progress { margin-top: 10px; font-size: 12px; color: #adb5bd; }
+
+        .taslak-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 8px 0; border-bottom: 1px solid #dee2e6; font-size: 12px;
+        }
+        .taslak-row:last-child { border-bottom: none; }
+        .taslak-id { font-weight: 600; color: #1a5276; }
+        .taslak-date { color: #adb5bd; font-size: 11px; }
+
+        /* Otomatik alanlar kutusu */
+        .auto-fields-box {
+            background: #f8f9fa; border-radius: 6px; padding: 16px; margin-bottom: 8px;
+        }
+        .auto-fields-label {
+            font-size: 11px; color: #adb5bd; margin-bottom: 10px; font-style: italic;
+        }
+
+        /* Karakter sayaci */
+        .char-counter { font-size: 11px; color: #adb5bd; text-align: right; margin-top: 2px; }
+
+        /* Dosya listesi */
+        .uploaded-file-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 12px; background: #f8f9fa; border-radius: 4px;
+            margin-top: 8px; font-size: 13px;
+        }
+        .uploaded-file-item .fname { flex: 1; }
+
+        /* Hata banner */
+        .error-banner {
+            display: none; padding: 12px 16px; background: #fde8e8;
+            border: 1px solid #f5c6cb; color: #c0392b; border-radius: 6px;
+            margin-bottom: 16px; font-size: 13px; align-items: center; gap: 8px;
+        }
+        .error-banner.show { display: flex; }
+        .form-control.invalid { border-color: #e74c3c !important; box-shadow: 0 0 0 2px rgba(231,76,60,0.15); }
+
+        /* Durum drawer */
+        .drawer-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999;
+        }
+        .drawer-overlay.open { display: block; }
+        .drawer {
+            position: fixed; top: 0; right: -400px; width: 380px; height: 100vh;
+            background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            z-index: 1000; transition: right 0.3s ease; padding: 24px; overflow-y: auto;
+        }
+        .drawer.open { right: 0; }
+        .drawer h3 { font-size: 18px; margin-bottom: 16px; }
+        .drawer .close-btn {
+            position: absolute; top: 16px; right: 16px; background: none;
+            border: none; font-size: 20px; cursor: pointer; color: #6c757d;
+        }
+        .drawer-info { font-size: 13px; color: #495057; line-height: 2; }
+
+        /* Toast */
+        .toast-container {
+            position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .toast-msg {
+            padding: 12px 20px; border-radius: 6px; font-size: 13px; font-weight: 500;
+            color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: toastIn 0.3s ease;
+        }
+        .toast-msg.success { background: #27ae60; }
+        .toast-msg.error   { background: #e74c3c; }
+        .toast-msg.warning { background: #f39c12; }
+        .toast-msg.info    { background: #3498db; }
+        @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(10px); } }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            display: flex; align-items: center; justify-content: center; z-index: 9998;
+        }
+        .modal-box {
+            background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            width: 440px; max-width: 90vw; padding: 24px;
+        }
+        .modal-box h3 { font-size: 18px; margin-bottom: 12px; }
+        .modal-box p { font-size: 14px; color: #495057; margin-bottom: 20px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>DEVA DK-IT</h2>
+                <div class="subtitle">IT Degisiklik Kontrol Modulu</div>
+            </div>
+                        <nav class="sidebar-nav">
+                <div class="nav-section">Ana Menu</div>
+                <a href="index.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9776; Ana Sayfa</a>
+
+                <div class="nav-section">Surec Adimlari</div>
+                <a href="dk-it-baslat.html" class="nav-item active" data-role="user,admin">&#10010; DK-IT Baslat</a>
+                <a href="yonetici-onay.html" class="nav-item" data-role="manager,admin">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; CSV Havuzu</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="manager,admin">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="manager,csv,admin">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="csv,euyum,admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item" data-role="csv,admin">&#128274; Kapanis</a>
+
+                <div class="nav-section">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
+
+                <div class="nav-section">Raporlar</div>
+                <a href="raporlar-dk.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#128196; DK Formlari</a>
+                <a href="raporlar-aksiyon.html" class="nav-item" data-role="manager,csv,euyum,admin">&#128203; Aksiyon Formlari</a>
+
+                <div class="nav-section">Yonetim</div>
+                <a href="#admin" class="nav-item" data-role="admin">&#9881; Admin Tanimlamalari</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">SY</div>
+                    <div>
+                        <div style="font-weight:600; font-size:13px;">Simay Yilmaz</div>
+                        <div style="font-size:11px; opacity:0.6;">IT Departmani</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <a href="index.html">Ana Ekran</a>
+                    <span class="separator">/</span>
+                    <span class="current">DK-IT Baslat</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn btn-outline btn-sm" onclick="openDrawer()">&#128340; Durum</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Yeni DK-IT Formu Baslat</h1>
+                    <p>Degisiklik kontrol surecini baslatmak icin asagidaki formu doldurun. (<span class="required">*</span>) isaretli alanlar zorunludur.</p>
+                </div>
+
+                <!-- Hata Banner -->
+                <div class="error-banner" id="errorBanner">
+                    <span>&#9888;</span>
+                    <div>Lutfen zorunlu alanlari doldurun. Eksik alanlar kirmizi ile isaretlenmistir.</div>
+                </div>
+
+                <div class="alert alert-info">
+                    <span>&#8505;</span>
+                    <div>Form numarasi gonderme islemi sonrasinda otomatik atanacaktir. Taslak kayit numarasi: <strong id="taslakNo"></strong></div>
+                </div>
+
+                <div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Degisiklik Kontrol Formu</h3>
+                                <span class="status status-hazirlaniyor">Hazirlaniyor</span>
+                            </div>
+                            <div class="card-body">
+
+                                <!-- Otomatik Alanlar -->
+                                <div class="auto-fields-box">
+                                    <div class="auto-fields-label">&#8505; Otomatik dolduruldu</div>
+                                    <div class="form-row-3">
+                                        <div class="form-group">
+                                            <label>Degisikligi Talep Eden <span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="talepEden" disabled>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Degisikligi Talep Eden Bolum <span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="talepBolum" disabled>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Bolum Yoneticisi <span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="bolumYoneticisi" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Degisiklik Bilgileri -->
+                                <div class="section-title">Degisiklik Bilgileri</div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Degisiklik Turu <span class="required">*</span></label>
+                                        <select class="form-control" id="degisiklikTuru">
+                                            <option value="">Seciniz</option>
+                                            <option value="Sistem">Sistem</option>
+                                            <option value="Diger">Diger</option>
+                                        </select>
+                                        <div id="digerTuruAlani" style="display:none; margin-top:8px;">
+                                            <label>Diger - Aciklama <span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="digerTuruAciklama" placeholder="Degisiklik turunu aciklayiniz...">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Degisiklik Kaynagi <span class="required">*</span></label>
+                                        <select class="form-control" id="degisiklikKaynagi">
+                                            <option value="">Seciniz</option>
+                                            <option>Degisiklik Kontrolu</option>
+                                            <option>Proje</option>
+                                            <option>Audit Bulgulari</option>
+                                            <option>Regulasyon Degisikligi</option>
+                                            <option value="Diger">Diger</option>
+                                        </select>
+                                        <div class="form-hint">Bu secenekler Admin tarafindan ozellestirilebilir</div>
+                                        <div id="digerKaynakAlani" style="display:none; margin-top:8px;">
+                                            <label>Diger Kaynak - Aciklama <span class="required">*</span></label>
+                                            <input type="text" class="form-control" id="digerKaynakAciklama" placeholder="Degisiklik kaynagini aciklayiniz...">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Durum Bilgileri -->
+                                <div class="section-title">Durum Bilgileri</div>
+
+                                <div class="form-group">
+                                    <label>Mevcut Durum <span class="required">*</span></label>
+                                    <textarea class="form-control" id="mevcutDurum" rows="3" placeholder="Sistemin/surecin su anki durumunu aciklayin"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Onerilen Durum <span class="required">*</span></label>
+                                    <textarea class="form-control" id="onerilenDurum" rows="3" placeholder="Degisiklik sonrasi olmasini istediginiz durumu aciklayin"></textarea>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Degisiklik Nedeni <span class="required">*</span></label>
+                                        <textarea class="form-control" id="degisiklikNedeni" rows="3" placeholder="Bu degisikligi neden yapiyorsunuz?"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Degisikligin Amaci ve/veya Yarari <span class="required">*</span></label>
+                                        <textarea class="form-control" id="degisiklikAmaci" rows="3" placeholder="Bu degisiklik ne saglayacak?"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Ek Bilgiler -->
+                                <div class="section-title">Ek Bilgiler</div>
+
+                                <div class="form-group">
+                                    <label>Notlar ve Yorumlar</label>
+                                    <textarea class="form-control" id="notlar" rows="5" placeholder="Ek not ve yorumlarinizi giriniz..." oninput="updateCharCount()"></textarea>
+                                    <div class="char-counter" id="charCounter">0 karakter</div>
+                                </div>
+
+                                <!-- Dosya Yukleme -->
+                                <div class="form-group">
+                                    <label>Ek Dosyalar</label>
+                                    <div class="file-upload" onclick="simulateFileUpload()">
+                                        <div class="upload-icon">&#128206;</div>
+                                        <p>Dosya sec veya buraya surukle</p>
+                                        <div class="formats">PDF, JPEG, PNG, Word — Boyut limiti yoktur</div>
+                                    </div>
+                                    <div id="fileList"></div>
+                                </div>
+                            </div>
+
+                            <!-- Action Bar -->
+                            <div class="action-bar">
+                                <button class="btn btn-outline" data-action="readonly-ok" onclick="window.location.href='index.html'">&#10006; Kapat</button>
+                                <button class="btn btn-outline" data-action="primary" onclick="iptalTaslak()">&#10006; Taslak Iptal</button>
+                                <button class="btn btn-warning" data-action="primary" onclick="taslakKaydet()">&#128190; Taslak Kaydet / Kapat</button>
+                                <button class="btn btn-outline" data-action="readonly-ok" onclick="window.print()">&#128424; Yazdir</button>
+                                <button class="btn btn-outline" data-action="readonly-ok" onclick="openDrawer()">&#128340; Durum</button>
+                                <button class="btn btn-success btn-lg" data-action="primary" style="margin-left:auto;" onclick="formGonder()">&#10004; Gonder</button>
+                            </div>
+                        </div>
+
+                        <!-- Gonder Uyari -->
+                        <div class="alert alert-warning" id="gonderUyari">
+                            <span>&#9888;</span>
+                            <div><strong>Gonder</strong> butonuna bastiginizda form, Bolum Yoneticiniz <strong id="yoneticiAdUyari"></strong>'in onayina gonderilecektir. Ayni zamanda bilgilendirme e-postasi iletilecektir.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Durum Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <div class="drawer" id="drawer">
+        <button class="close-btn" onclick="closeDrawer()">&#10005;</button>
+        <h3>Durum Bilgisi</h3>
+        <div class="alert alert-info" style="margin-bottom:16px;">
+            <span>&#8505;</span>
+            <div>Henuz gonderilmedi — <strong>Taslak asamasinda</strong></div>
+        </div>
+        <div class="drawer-info">
+            <div><strong>Olusturma:</strong> <span id="drawerTarih"></span></div>
+            <div><strong>Taslak No:</strong> <span id="drawerTaslakNo"></span></div>
+            <div><strong>Hazirlayan:</strong> <span id="drawerUser"></span></div>
+            <div><strong>Sonraki Adim:</strong> Bolum Yoneticisi Onayi</div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="auth.js"></script>
+    <script>
+    // ========================================
+    // UTILITY FONKSIYONLAR
+    // ========================================
+
+    function showToast(mesaj, tip) {
+        tip = tip || 'success';
+        var container = document.getElementById('toastContainer');
+        var t = document.createElement('div');
+        t.className = 'toast-msg ' + tip;
+        t.textContent = mesaj;
+        container.appendChild(t);
+        setTimeout(function() {
+            t.style.animation = 'toastOut 0.3s ease forwards';
+            setTimeout(function() { t.remove(); }, 300);
+        }, 3000);
+    }
+
+    function showModal(baslik, mesaj, onConfirm) {
+        var overlay = document.createElement('div');
+        overlay.className = 'modal-overlay';
+        overlay.innerHTML =
+            '<div class="modal-box">' +
+                '<h3>' + baslik + '</h3>' +
+                '<p>' + mesaj + '</p>' +
+                '<div class="modal-actions">' +
+                    '<button class="btn btn-outline" id="modalCancel">Iptal</button>' +
+                    '<button class="btn btn-primary" id="modalConfirm">Onayla</button>' +
+                '</div>' +
+            '</div>';
+        document.body.appendChild(overlay);
+        overlay.querySelector('#modalConfirm').onclick = function() { overlay.remove(); if (onConfirm) onConfirm(); };
+        overlay.querySelector('#modalCancel').onclick = function() { overlay.remove(); };
+        overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
+    }
+
+    function simulateMail(alici, konu, icerik) {
+        console.log('[MAIL] Alici: ' + alici + ' | Konu: ' + konu + ' | Icerik: ' + icerik);
+        showToast('Mail gonderildi: ' + alici, 'info');
+    }
+
+    // ========================================
+    // ROL BAZLI ERISIM KONTROLU
+    // ========================================
+    // adim1: user=full, manager=readonly, csv=readonly, euyum=readonly
+    function applyAccessControl() {
+        var user = window.dkitUser;
+        if (!user) return;
+        if (user.role === 'user') return; // full erisim
+
+        // Diger roller: readonly
+        // Form elemanlarini disable et
+        document.querySelectorAll('#formArea input:not([disabled]), #formArea textarea, #formArea select').forEach(function(el) {
+            el.disabled = true;
+        });
+        // primary butonlari gizle
+        document.querySelectorAll('[data-action="primary"]').forEach(function(btn) {
+            btn.style.display = 'none';
+        });
+        // Dosya yukleme alani kilitle
+        var fu = document.querySelector('.file-upload');
+        if (fu) { fu.style.pointerEvents = 'none'; fu.style.opacity = '0.5'; }
+        // Readonly banner ekle
+        var pc = document.querySelector('.page-content');
+        if (pc) {
+            var banner = document.createElement('div');
+            banner.className = 'alert alert-info';
+            banner.innerHTML = '<span>&#8505;</span><div>Bu formu <strong>goruntuleme</strong> yetkiniz var. Islem yapamazsiniz.</div>';
+            pc.insertBefore(banner, pc.children[1]);
+        }
+    }
+
+    // ========================================
+    // TASLAK CRUD (localStorage)
+    // ========================================
+
+    var TASLAK_KEY = 'dkit_taslaklar';
+
+    function getTaslaklar() {
+        try { return JSON.parse(localStorage.getItem(TASLAK_KEY)) || []; } catch(e) { return []; }
+    }
+
+    function saveTaslaklar(list) {
+        localStorage.setItem(TASLAK_KEY, JSON.stringify(list));
+    }
+
+    function generateTaslakId() {
+        var list = getTaslaklar();
+        var count = list.length + 1;
+        return 'TASLAK-2026-' + String(count).padStart(4, '0');
+    }
+
+    function saveTaslak(data) {
+        var list = getTaslaklar();
+        var existing = list.findIndex(function(t) { return t.id === data.id; });
+        if (existing !== -1) {
+            list[existing] = data;
+        } else {
+            list.push(data);
+        }
+        saveTaslaklar(list);
+    }
+
+    function loadTaslak(id) {
+        var list = getTaslaklar();
+        return list.find(function(t) { return t.id === id; }) || null;
+    }
+
+    function deleteTaslak(id) {
+        var list = getTaslaklar();
+        saveTaslaklar(list.filter(function(t) { return t.id !== id; }));
+    }
+
+    // ========================================
+    // FORM DATA
+    // ========================================
+
+    function getFormData() {
+        return {
+            degisiklikTuru: document.getElementById('degisiklikTuru').value,
+            digerTuruAciklama: document.getElementById('digerTuruAciklama').value.trim(),
+            degisiklikKaynagi: document.getElementById('degisiklikKaynagi').value,
+            digerKaynakAciklama: document.getElementById('digerKaynakAciklama').value.trim(),
+            mevcutDurum: document.getElementById('mevcutDurum').value.trim(),
+            onerilenDurum: document.getElementById('onerilenDurum').value.trim(),
+            degisiklikNedeni: document.getElementById('degisiklikNedeni').value.trim(),
+            degisiklikAmaci: document.getElementById('degisiklikAmaci').value.trim(),
+            notlar: document.getElementById('notlar').value,
+        };
+    }
+
+    function fillFormData(data) {
+        if (!data) return;
+        document.getElementById('degisiklikTuru').value = data.degisiklikTuru || '';
+        if (data.degisiklikTuru === 'Diger') {
+            document.getElementById('digerTuruAlani').style.display = 'block';
+            document.getElementById('digerTuruAciklama').value = data.digerTuruAciklama || '';
+        }
+        document.getElementById('degisiklikKaynagi').value = data.degisiklikKaynagi || '';
+        if (data.degisiklikKaynagi === 'Diger') {
+            document.getElementById('digerKaynakAlani').style.display = 'block';
+            document.getElementById('digerKaynakAciklama').value = data.digerKaynakAciklama || '';
+        }
+        document.getElementById('mevcutDurum').value = data.mevcutDurum || '';
+        document.getElementById('onerilenDurum').value = data.onerilenDurum || '';
+        document.getElementById('degisiklikNedeni').value = data.degisiklikNedeni || '';
+        document.getElementById('degisiklikAmaci').value = data.degisiklikAmaci || '';
+        document.getElementById('notlar').value = data.notlar || '';
+        updateCharCount();
+        updateChecklist();
+    }
+
+    // ========================================
+    // CHECKLIST
+    // ========================================
+
+    var checkFields = [
+        { id: 'degisiklikTuru', extraId: 'digerTuruAciklama', extraCondition: 'Diger' },
+        { id: 'degisiklikKaynagi', extraId: 'digerKaynakAciklama', extraCondition: 'Diger' },
+        { id: 'mevcutDurum' },
+        { id: 'onerilenDurum' },
+        { id: 'degisiklikNedeni' },
+        { id: 'degisiklikAmaci' },
+    ];
+
+    function updateChecklist() {
+        var done = 0;
+        checkFields.forEach(function(f) {
+            var el = document.getElementById(f.id);
+            var val = el.value.trim();
+            var filled = !!val;
+            if (f.extraId && val === f.extraCondition) {
+                filled = !!document.getElementById(f.extraId).value.trim();
+            }
+            var item = document.querySelector('.checklist-item[data-field="' + f.id + '"]');
+            if (filled) { item.classList.add('done'); done++; }
+            else { item.classList.remove('done'); }
+        });
+        document.getElementById('checkCount').textContent = done;
+    }
+
+    // ========================================
+    // VALIDASYON
+    // ========================================
+
+    function validateForm() {
+        var valid = true;
+        // Temizle
+        document.querySelectorAll('.form-control.invalid').forEach(function(el) { el.classList.remove('invalid'); });
+
+        checkFields.forEach(function(f) {
+            var el = document.getElementById(f.id);
+            var val = el.value.trim();
+            if (!val) { el.classList.add('invalid'); valid = false; }
+            if (f.extraId && val === f.extraCondition) {
+                var extraEl = document.getElementById(f.extraId);
+                if (!extraEl.value.trim()) { extraEl.classList.add('invalid'); valid = false; }
+            }
+        });
+
+        var banner = document.getElementById('errorBanner');
+        if (!valid) {
+            banner.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            banner.classList.remove('show');
+        }
+        return valid;
+    }
+
+    // ========================================
+    // KARAKTER SAYACI
+    // ========================================
+
+    function updateCharCount() {
+        var val = document.getElementById('notlar').value;
+        document.getElementById('charCounter').textContent = val.length + ' karakter';
+    }
+
+    // ========================================
+    // DOSYA YUKLEME SIMULASYONU
+    // ========================================
+
+    var uploadedFiles = [];
+    var fileCounter = 0;
+    var fakeFileNames = ['analiz_raporu.pdf', 'sistem_dokumani.docx', 'ekran_goruntusu.png', 'test_sonuclari.xlsx', 'mimari_diyagram.pdf'];
+
+    function simulateFileUpload() {
+        fileCounter++;
+        var name = fakeFileNames[(fileCounter - 1) % fakeFileNames.length];
+        uploadedFiles.push({ id: fileCounter, name: name });
+        showToast('Demo: Dosya yukleme simule edildi — ' + name, 'info');
+        renderFileList();
+    }
+
+    function removeFile(id) {
+        uploadedFiles = uploadedFiles.filter(function(f) { return f.id !== id; });
+        renderFileList();
+    }
+
+    function renderFileList() {
+        var html = '';
+        uploadedFiles.forEach(function(f) {
+            html += '<div class="uploaded-file-item">';
+            html += '<span>&#128196;</span>';
+            html += '<span class="fname">' + f.name + '</span>';
+            html += '<input type="text" class="form-control" placeholder="Belge tanimi giriniz..." style="width:180px; display:inline-block; font-size:12px; padding:4px 8px;">';
+            html += '<button class="btn btn-sm btn-danger" onclick="removeFile(' + f.id + ')">&#10005;</button>';
+            html += '</div>';
+        });
+        document.getElementById('fileList').innerHTML = html;
+    }
+
+    // ========================================
+    // TASLAK PANEL RENDER
+    // ========================================
+
+    function renderTaslakPanel() {
+        var user = window.dkitUser;
+        var list = getTaslaklar().filter(function(t) {
+            return !user || t.olusturan === user.name;
+        });
+        var el = document.getElementById('taslakListPanel');
+        if (list.length === 0) {
+            el.innerHTML = '<div style="font-size:13px; color:#adb5bd;">Taslak bulunmuyor</div>';
+            return;
+        }
+        var html = '';
+        list.forEach(function(t) {
+            html += '<div class="taslak-row">';
+            html += '<div><div class="taslak-id">' + t.id + '</div><div class="taslak-date">' + (t.tarih || '') + '</div></div>';
+            html += '<a href="dk-it-baslat.html?taslak=' + encodeURIComponent(t.id) + '" class="btn btn-sm btn-info">Devam Et</a>';
+            html += '</div>';
+        });
+        el.innerHTML = html;
+    }
+
+    // ========================================
+    // DRAWER
+    // ========================================
+
+    function openDrawer() {
+        document.getElementById('drawer').classList.add('open');
+        document.getElementById('drawerOverlay').classList.add('open');
+    }
+
+    function closeDrawer() {
+        document.getElementById('drawer').classList.remove('open');
+        document.getElementById('drawerOverlay').classList.remove('open');
+    }
+
+    // ========================================
+    // BUTON AKSIYONLARI
+    // ========================================
+
+    var _currentTaslakId = null;
+
+    function taslakKaydet() {
+        var user = window.dkitUser;
+        var data = getFormData();
+        if (!_currentTaslakId) {
+            _currentTaslakId = generateTaslakId();
+            document.getElementById('taslakNo').textContent = _currentTaslakId;
+        }
+
+        saveTaslak({
+            id: _currentTaslakId,
+            olusturan: user ? user.name : '',
+            tarih: new Date().toISOString().split('T')[0],
+            durum: 'Hazirlaniyor',
+            formData: data
+        });
+
+        showToast('Taslak kaydedildi: ' + _currentTaslakId, 'success');
+        setTimeout(function() { window.location.href = 'index.html'; }, 1200);
+    }
+
+    function iptalTaslak() {
+        showModal('Taslak Iptal', 'Taslak silinecek, emin misiniz?', function() {
+            if (_currentTaslakId) {
+                deleteTaslak(_currentTaslakId);
+            }
+            showToast('Taslak silindi', 'warning');
+            setTimeout(function() { window.location.href = 'index.html'; }, 1000);
+        });
+    }
+
+    function formGonder() {
+        if (!validateForm()) return;
+
+        var user = window.dkitUser;
+        var yonetici = user ? user.manager : 'Bolum Yoneticisi';
+
+        showModal('Formu Gonder', 'Form Bolum Yoneticisi <strong>' + yonetici + '</strong> onayina gonderilecektir. Devam etmek istiyor musunuz?', function() {
+            var data = getFormData();
+
+            // Taslak varsa sil
+            if (_currentTaslakId) {
+                deleteTaslak(_currentTaslakId);
+            }
+
+            // Form ID'yi koru (taslak id)
+            var formId = _currentTaslakId || generateTaslakId();
+
+            // Gonderildi olarak kaydet
+            saveTaslak({
+                id: formId,
+                olusturan: user ? user.name : '',
+                tarih: new Date().toISOString().split('T')[0],
+                durum: 'Bolum Yoneticisi Onayinda',
+                formData: data
+            });
+
+            simulateMail(yonetici + ' (Bolum Yoneticisi)', 'DK-IT Baslatildi', 'Yeni bir DK-IT formu onayinizi beklemektedir.');
+            showToast('Form Bolum Yoneticisine gonderildi', 'success');
+
+            setTimeout(function() { window.location.href = 'index.html'; }, 1500);
+        });
+    }
+
+    // ========================================
+    // SAYFA YUKLEME
+    // ========================================
+
+    (function() {
+        var user = window.dkitUser;
+
+        // Otomatik alanlari doldur
+        if (user) {
+            document.getElementById('talepEden').value = user.name || '';
+            document.getElementById('talepBolum').value = user.department || '';
+            document.getElementById('bolumYoneticisi').value = user.manager || '';
+            document.getElementById('yoneticiAdUyari').textContent = user.manager || '';
+            document.getElementById('drawerUser').textContent = user.name || '';
+        }
+
+        // "Diger" kosullu alanlar
+        document.getElementById('degisiklikTuru').addEventListener('change', function() {
+            document.getElementById('digerTuruAlani').style.display = this.value === 'Diger' ? 'block' : 'none';
+            updateChecklist();
+        });
+        document.getElementById('degisiklikKaynagi').addEventListener('change', function() {
+            document.getElementById('digerKaynakAlani').style.display = this.value === 'Diger' ? 'block' : 'none';
+            updateChecklist();
+        });
+
+        // Checklist dinleyicileri
+        ['degisiklikTuru', 'degisiklikKaynagi', 'mevcutDurum', 'onerilenDurum', 'degisiklikNedeni', 'degisiklikAmaci',
+         'digerTuruAciklama', 'digerKaynakAciklama'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', updateChecklist);
+                el.addEventListener('change', updateChecklist);
+            }
+        });
+
+        // Taslak yukleme (URL'den)
+        var urlParams = new URLSearchParams(window.location.search);
+        var taslakParam = urlParams.get('taslak');
+
+        if (taslakParam) {
+            var taslak = loadTaslak(taslakParam);
+            if (taslak) {
+                _currentTaslakId = taslak.id;
+                document.getElementById('taslakNo').textContent = taslak.id;
+                fillFormData(taslak.formData);
+            }
+        }
+
+        if (!_currentTaslakId) {
+            _currentTaslakId = generateTaslakId();
+            document.getElementById('taslakNo').textContent = _currentTaslakId;
+        }
+
+        // Drawer bilgileri
+        document.getElementById('drawerTarih').textContent = new Date().toLocaleDateString('tr-TR');
+        document.getElementById('drawerTaslakNo').textContent = _currentTaslakId;
+
+        updateChecklist();
+
+        // Rol bazli erisim kontrolu
+        applyAccessControl();
+    })();
+    </script>
+</body>
+</html>

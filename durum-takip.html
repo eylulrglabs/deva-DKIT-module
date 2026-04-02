@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT - Durum Takip</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>DEVA DK-IT</h2>
+                <div class="subtitle">IT Degisiklik Kontrol Modulu</div>
+            </div>
+                        <nav class="sidebar-nav">
+                <div class="nav-section">Ana Menu</div>
+                <a href="index.html" class="nav-item active" data-role="user,manager,csv,euyum,admin">&#9776; Ana Sayfa</a>
+
+                <div class="nav-section">Surec Adimlari</div>
+                <a href="dk-it-baslat.html" class="nav-item" data-role="user,admin">&#10010; DK-IT Baslat</a>
+                <a href="yonetici-onay.html" class="nav-item" data-role="manager,admin">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; CSV Havuzu</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="manager,admin">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="manager,csv,admin">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="csv,euyum,admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item" data-role="csv,admin">&#128274; Kapanis</a>
+
+                <div class="nav-section">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
+
+                <div class="nav-section">Raporlar</div>
+                <a href="raporlar-dk.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#128196; DK Formlari</a>
+                <a href="raporlar-aksiyon.html" class="nav-item" data-role="manager,csv,euyum,admin">&#128203; Aksiyon Formlari</a>
+
+                <div class="nav-section">Yonetim</div>
+                <a href="#admin" class="nav-item" data-role="admin">&#9881; Admin Tanimlamalari</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">SY</div>
+                    <div>
+                        <div style="font-weight:600; font-size:13px;">Simay Yilmaz</div>
+                        <div style="font-size:11px; opacity:0.6;">IT Departmani</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <a href="index.html">DK-IT Modulu</a>
+                    <span class="separator">/</span>
+                    <a href="csv-degerlendirme.html">DK-IT-DH-2026-0001</a>
+                    <span class="separator">/</span>
+                    <span class="current">Durum Takip</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn btn-outline btn-sm">&#128424; Yazdir</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Durum Takip - DK-IT-DH-2026-0001</h1>
+                    <p>Degisiklik Kontrol formunun is akisi adimlari ve ilerleme durumu.</p>
+                </div>
+
+                <!-- Ozet Bilgi -->
+                <div class="stats-row">
+                    <div class="stat-card blue">
+                        <div class="stat-number" style="font-size:16px;">DK-IT-DH-2026-0001</div>
+                        <div class="stat-label">Rapor No</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-number" style="font-size:16px;">Simay Yilmaz</div>
+                        <div class="stat-label">Baslatan</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-number" style="font-size:16px;">15.01.2026</div>
+                        <div class="stat-label">Acilis Tarihi</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" style="font-size:16px;">Minor</div>
+                        <div class="stat-label">Degisiklik Sinifi</div>
+                    </div>
+                </div>
+
+                <!-- Is Akisi Timeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Is Akisi Adimlari</h3>
+                        <span class="status status-aksiyon">Aksiyonlar Gerceklestiriliyor</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <!-- Adim 1 -->
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">1. DK-IT Formu Olusturuldu</div>
+                                <div class="timeline-date">15.01.2026 - 09:30 | Simay Yilmaz</div>
+                                <div class="timeline-desc">Form olusturuldu ve taslak olarak kaydedildi. Taslak No: TASLAK-2026-0001</div>
+                            </div>
+
+                            <!-- Adim 2 -->
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">2. Bolum Yoneticisine Gonderildi</div>
+                                <div class="timeline-date">15.01.2026 - 14:15 | Simay Yilmaz</div>
+                                <div class="timeline-desc">Form tamamlanarak Bolum Yoneticisi Can Aksoy'un onayina gonderildi.</div>
+                            </div>
+
+                            <!-- Adim 3 -->
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">3. Bolum Yoneticisi Onayi</div>
+                                <div class="timeline-date">16.01.2026 - 10:00 | Can Aksoy</div>
+                                <div class="timeline-desc">Form onaylandi ve CSV havuzuna gonderildi. Form numarasi atandi: DK-IT-DH-2026-0001</div>
+                            </div>
+
+                            <!-- Adim 4 -->
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">4. CSV Degerlendirmesi Tamamlandi</div>
+                                <div class="timeline-date">18.01.2026 - 11:30 | Mehmet Demir</div>
+                                <div class="timeline-desc">CSV degerlendirmesi yapildi. Degisiklik Sinifi: Minor. Acilis onayi istenen bolumler: IT, Kalite Guvence, AR-GE</div>
+                            </div>
+
+                            <!-- Adim 5 -->
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">5. Aksiyon Onerileri Tamamlandi</div>
+                                <div class="timeline-date">25.01.2026 - 16:00</div>
+                                <div class="timeline-desc">
+                                    IT Bolumu: Evet - Sistem altyapisi guncellenmesi (Onaylandi)<br>
+                                    Kalite Guvence: Evet - Validasyon protokolu hazirlanmasi (Onaylandi)<br>
+                                    AR-GE: Hayir - Reddedildi
+                                </div>
+                            </div>
+
+                            <!-- Adim 6 -->
+                            <div class="timeline-item completed">
+                                <div class="timeline-title">6. E-Uyum Muduru Onayi</div>
+                                <div class="timeline-date">28.01.2026 - 09:45 | Zeynep Arslan</div>
+                                <div class="timeline-desc">Degisiklik onaylandi. Aksiyon formlari sorumlularina dagitildi.</div>
+                            </div>
+
+                            <!-- Adim 7 -->
+                            <div class="timeline-item active">
+                                <div class="timeline-title">7. Aksiyonlar Gerceklestiriliyor</div>
+                                <div class="timeline-date">Devam ediyor...</div>
+                                <div class="timeline-desc">
+                                    <div style="margin-top:8px;">
+                                        <table style="font-size:12px;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="padding:6px 10px;">Aksiyon</th>
+                                                    <th style="padding:6px 10px;">Sorumlu</th>
+                                                    <th style="padding:6px 10px;">Hedef</th>
+                                                    <th style="padding:6px 10px;">Durum</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td style="padding:6px 10px;">AKS-001 Sunucu altyapi</td>
+                                                    <td style="padding:6px 10px;">Ali Korkmaz</td>
+                                                    <td style="padding:6px 10px;">15.04.2026</td>
+                                                    <td style="padding:6px 10px;"><span class="status status-csv-havuzunda">Tamamlandi</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:6px 10px;">AKS-002 Barkod entegrasyon</td>
+                                                    <td style="padding:6px 10px;">Hakan Celik</td>
+                                                    <td style="padding:6px 10px;">30.04.2026</td>
+                                                    <td style="padding:6px 10px;"><span class="status status-aksiyon">Islem Bekliyor</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:6px 10px;">AKS-003 Veri migrasyon</td>
+                                                    <td style="padding:6px 10px;">Fatma Ozturk</td>
+                                                    <td style="padding:6px 10px;">15.05.2026</td>
+                                                    <td style="padding:6px 10px;"><span class="status status-bekliyor">Kabul Bekliyor</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:6px 10px;">AKS-004 Validasyon protokolu</td>
+                                                    <td style="padding:6px 10px;">Ayse Kaya</td>
+                                                    <td style="padding:6px 10px;">20.04.2026</td>
+                                                    <td style="padding:6px 10px;"><span class="status status-onayda">Bolum Yon. Onayinda</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Adim 8 -->
+                            <div class="timeline-item pending">
+                                <div class="timeline-title">8. Devreye Alma Bilgileri</div>
+                                <div class="timeline-date">Beklemede</div>
+                                <div class="timeline-desc">Tum aksiyonlar onaylandiktan sonra devreye alma bilgileri doldurulacaktir.</div>
+                            </div>
+
+                            <!-- Adim 9 -->
+                            <div class="timeline-item pending">
+                                <div class="timeline-title">9. Degisikligin Kapatilmasi Onayi (E-Uyum Muduru)</div>
+                                <div class="timeline-date">Beklemede</div>
+                                <div class="timeline-desc">E-Uyum Muduru tarafindan degisiklik kapatilma onayi verilecektir.</div>
+                            </div>
+
+                            <!-- Adim 10 -->
+                            <div class="timeline-item pending">
+                                <div class="timeline-title">10. Kapanis Onayi</div>
+                                <div class="timeline-date">Beklemede</div>
+                                <div class="timeline-desc">CSV sorumlusu kapanis onayi formu dolduracaktir. Amaca ulasildi mi? sorusu yanitlanacaktir.</div>
+                            </div>
+
+                            <!-- Adim 11 -->
+                            <div class="timeline-item pending">
+                                <div class="timeline-title">11. E-Uyum Muduru Kapanis Onayi</div>
+                                <div class="timeline-date">Beklemede</div>
+                                <div class="timeline-desc">E-Uyum Muduru kapanis onayini verecektir.</div>
+                            </div>
+
+                            <!-- Adim 12 -->
+                            <div class="timeline-item pending">
+                                <div class="timeline-title">12. Izleme ve DK Kapatma</div>
+                                <div class="timeline-date">Beklemede</div>
+                                <div class="timeline-desc">Izleme gerekli ise tarih belirlenerek izleme yapilacak, ardindan degisiklik kapatilacaktir.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Trail Ozet -->
+                <div class="card mt-2">
+                    <div class="card-header">
+                        <h3>Denetim Izi (Audit Trail)</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tarih/Saat</th>
+                                    <th>Kullanici</th>
+                                    <th>Islem</th>
+                                    <th>Detay</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>28.01.2026 09:45</td>
+                                    <td>Zeynep Arslan</td>
+                                    <td>Onay</td>
+                                    <td>E-Uyum Muduru degisikligi onayladi</td>
+                                </tr>
+                                <tr>
+                                    <td>25.01.2026 16:00</td>
+                                    <td>Emre Sahin</td>
+                                    <td>Red</td>
+                                    <td>AR-GE bolumu aksiyon onerisini reddetti</td>
+                                </tr>
+                                <tr>
+                                    <td>22.01.2026 14:30</td>
+                                    <td>Can Aksoy</td>
+                                    <td>Onay</td>
+                                    <td>IT bolumu aksiyon onerisini onayladi</td>
+                                </tr>
+                                <tr>
+                                    <td>18.01.2026 11:30</td>
+                                    <td>Mehmet Demir</td>
+                                    <td>CSV Degerlendirme</td>
+                                    <td>Degisiklik sinifi: Minor. 3 bolume gonderildi.</td>
+                                </tr>
+                                <tr>
+                                    <td>16.01.2026 10:00</td>
+                                    <td>Can Aksoy</td>
+                                    <td>Yonetici Onayi</td>
+                                    <td>Bolum yoneticisi formu onayladi. CSV havuzuna gonderildi.</td>
+                                </tr>
+                                <tr>
+                                    <td>15.01.2026 14:15</td>
+                                    <td>Simay Yilmaz</td>
+                                    <td>Gonder</td>
+                                    <td>Form tamamlanarak bolum yoneticisine gonderildi</td>
+                                </tr>
+                                <tr>
+                                    <td>15.01.2026 09:30</td>
+                                    <td>Simay Yilmaz</td>
+                                    <td>Olusturma</td>
+                                    <td>DK-IT formu olusturuldu. TASLAK-2026-0001</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>

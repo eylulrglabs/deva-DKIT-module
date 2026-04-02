@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT Modulu - Giris</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0e2f44 0%, #1a5276 50%, #2980b9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .login-left {
+            background: var(--primary-dark);
+            color: white;
+            padding: 40px;
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .login-left h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .login-left .subtitle {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 32px;
+        }
+        .login-left .info-item {
+            padding: 10px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .login-left .info-item strong {
+            display: block;
+            opacity: 1;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+        .login-right {
+            background: white;
+            padding: 40px;
+            flex: 1;
+        }
+        .login-right h2 {
+            font-size: 20px;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+        .login-right .login-desc {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 24px;
+        }
+        .login-form .form-group {
+            margin-bottom: 18px;
+        }
+        .login-form .form-control {
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+        .login-form .btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .test-users {
+            margin-top: 28px;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+        }
+        .test-users h4 {
+            font-size: 13px;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+        }
+        .test-user-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .test-user-card:hover {
+            border-color: var(--primary-light);
+            background: #f0f7ff;
+        }
+        .test-user-card.active {
+            border-color: var(--primary);
+            background: #e8f0fe;
+        }
+        .test-user-card .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .test-user-card .avatar.green { background: #27ae60; }
+        .test-user-card .avatar.blue { background: #2980b9; }
+        .test-user-card .avatar.orange { background: #f39c12; }
+        .test-user-card .avatar.red { background: #e74c3c; }
+        .test-user-card .avatar.purple { background: #8e44ad; }
+        .test-user-card .user-details {
+            flex: 1;
+        }
+        .test-user-card .user-details .name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        .test-user-card .user-details .role {
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+        .test-user-card .creds {
+            text-align: right;
+            font-size: 11px;
+            color: var(--gray-400);
+        }
+        .login-error {
+            display: none;
+            background: #fde8e8;
+            color: #c0392b;
+            padding: 10px 14px;
+            border-radius: var(--border-radius);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Sol Panel -->
+        <div class="login-left">
+            <h1>DEVA DK-IT</h1>
+            <div class="subtitle">IT Degisiklik Kontrol Modulu</div>
+            <div class="info-item">
+                <strong>Active Directory Entegrasyonu</strong>
+                Sisteme AD kullanici adi ve sifresi ile giris yapilir.
+            </div>
+            <div class="info-item">
+                <strong>Yetki Bazli Erisim</strong>
+                Her kullanici sadece yetkili oldugu islemleri goruntuler.
+            </div>
+            <div class="info-item">
+                <strong>Elektronik Onay</strong>
+                Tum onay islemleri kullanici adi ve sifre ile gerceklestirilir.
+            </div>
+            <div class="info-item">
+                <strong>Denetim Izi</strong>
+                Tum islemler audit trail ile kayit altina alinir.
+            </div>
+        </div>
+
+        <!-- Sag Panel -->
+        <div class="login-right">
+            <h2>Sisteme Giris</h2>
+            <div class="login-desc">Active Directory kullanici adiniz ve sifreniz ile giris yapin.</div>
+
+            <div class="login-error" id="loginError">Hatali kullanici adi veya sifre. Lutfen tekrar deneyiniz.</div>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Kullanici Adi <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="username" placeholder="AD kullanici adiniz (orn: syilmaz)">
+                </div>
+                <div class="form-group">
+                    <label>Sifre <span class="required">*</span></label>
+                    <input type="password" class="form-control" id="password" placeholder="AD sifreniz">
+                </div>
+                <button class="btn btn-primary btn-lg" onclick="doLogin()">Giris Yap</button>
+            </div>
+
+            <!-- Test Kullanicilari -->
+            <div class="test-users">
+                <h4>Test Kullanicilari (tiklayarak otomatik doldur)</h4>
+
+                <div class="test-user-card" onclick="fillUser('syilmaz','test123')">
+                    <div class="avatar green">SY</div>
+                    <div class="user-details">
+                        <div class="name">Simay Yilmaz</div>
+                        <div class="role">IT Uzmani - Form Baslatan Kisi</div>
+                    </div>
+                    <div class="creds">syilmaz / test123</div>
+                </div>
+
+                <div class="test-user-card" onclick="fillUser('caksoy','test123')">
+                    <div class="avatar blue">CA</div>
+                    <div class="user-details">
+                        <div class="name">Can Aksoy</div>
+                        <div class="role">IT Bolum Yoneticisi</div>
+                    </div>
+                    <div class="creds">caksoy / test123</div>
+                </div>
+
+                <div class="test-user-card" onclick="fillUser('mdemir','test123')">
+                    <div class="avatar orange">MD</div>
+                    <div class="user-details">
+                        <div class="name">Mehmet Demir</div>
+                        <div class="role">CSV Sorumlusu (BSV)</div>
+                    </div>
+                    <div class="creds">mdemir / test123</div>
+                </div>
+
+                <div class="test-user-card" onclick="fillUser('zarslan','test123')">
+                    <div class="avatar red">ZA</div>
+                    <div class="user-details">
+                        <div class="name">Zeynep Arslan</div>
+                        <div class="role">E-Uyum Muduru</div>
+                    </div>
+                    <div class="creds">zarslan / test123</div>
+                </div>
+
+                <div class="test-user-card" onclick="fillUser('admin','admin123')">
+                    <div class="avatar purple">AD</div>
+                    <div class="user-details">
+                        <div class="name">Sistem Yoneticisi</div>
+                        <div class="role">Admin - Tam Yetki</div>
+                    </div>
+                    <div class="creds">admin / admin123</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var users = {
+            'syilmaz': { password: 'test123', name: 'Simay Yilmaz', role: 'user', department: 'IT Departmani', title: 'IT Uzmani', initials: 'SY', manager: 'Can Aksoy' },
+            'caksoy':  { password: 'test123', name: 'Can Aksoy', role: 'manager', department: 'IT Departmani', title: 'IT Bolum Yoneticisi', initials: 'CA', manager: '-' },
+            'mdemir':  { password: 'test123', name: 'Mehmet Demir', role: 'csv', department: 'Kalite Guvence', title: 'CSV Sorumlusu (BSV)', initials: 'MD', manager: 'Zeynep Arslan' },
+            'zarslan': { password: 'test123', name: 'Zeynep Arslan', role: 'euyum', department: 'Kalite Guvence', title: 'E-Uyum Muduru', initials: 'ZA', manager: '-' },
+            'admin':   { password: 'admin123', name: 'Sistem Yoneticisi', role: 'admin', department: 'IT Departmani', title: 'Sistem Admin', initials: 'AD', manager: '-' }
+        };
+
+        function fillUser(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            document.querySelectorAll('.test-user-card').forEach(function(c) { c.classList.remove('active'); });
+            event.currentTarget.classList.add('active');
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+        function doLogin() {
+            var username = document.getElementById('username').value.trim();
+            var password = document.getElementById('password').value.trim();
+
+            if (!username || !password) {
+                document.getElementById('loginError').textContent = 'Kullanici adi ve sifre alanlari zorunludur.';
+                document.getElementById('loginError').style.display = 'block';
+                return;
+            }
+
+            var user = users[username];
+            if (!user || user.password !== password) {
+                document.getElementById('loginError').textContent = 'Hatali kullanici adi veya sifre. Lutfen tekrar deneyiniz.';
+                document.getElementById('loginError').style.display = 'block';
+                return;
+            }
+
+            // Kullanici bilgisini kaydet
+            localStorage.setItem('dkit_user', JSON.stringify({
+                username: username,
+                name: user.name,
+                role: user.role,
+                department: user.department,
+                title: user.title,
+                initials: user.initials,
+                manager: user.manager
+            }));
+
+            // Ana sayfaya yonlendir
+            window.location.href = 'index.html';
+        }
+
+        // Enter tusu ile giris
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') doLogin();
+        });
+        document.getElementById('username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') doLogin();
+        });
+    </script>
+</body>
+</html>

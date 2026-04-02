@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT - Aksiyon Formlari Rapor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>DEVA DK-IT</h2>
+                <div class="subtitle">IT Degisiklik Kontrol Modulu</div>
+            </div>
+                        <nav class="sidebar-nav">
+                <div class="nav-section">Ana Menu</div>
+                <a href="index.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9776; Ana Sayfa</a>
+
+                <div class="nav-section">Surec Adimlari</div>
+                <a href="dk-it-baslat.html" class="nav-item" data-role="user,admin">&#10010; DK-IT Baslat</a>
+                <a href="yonetici-onay.html" class="nav-item" data-role="manager,admin">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item" data-role="csv,admin">&#128270; CSV Havuzu</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="manager,admin">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="manager,csv,admin">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="csv,euyum,admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item" data-role="csv,admin">&#128274; Kapanis</a>
+
+                <div class="nav-section">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
+
+                <div class="nav-section">Raporlar</div>
+                <a href="raporlar-dk.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#128196; DK Formlari</a>
+                <a href="raporlar-aksiyon.html" class="nav-item active" data-role="manager,csv,euyum,admin">&#128203; Aksiyon Formlari</a>
+
+                <div class="nav-section">Yonetim</div>
+                <a href="#admin" class="nav-item" data-role="admin">&#9881; Admin Tanimlamalari</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">SY</div>
+                    <div>
+                        <div style="font-weight:600; font-size:13px;">Simay Yilmaz</div>
+                        <div style="font-size:11px; opacity:0.6;">IT Departmani</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <a href="index.html">DK-IT Modulu</a>
+                    <span class="separator">/</span>
+                    <span class="current">Aksiyon Formlari Raporu</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn btn-success btn-sm">&#128229; Excel'e Aktar</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>Aksiyon Formlari Raporu</h1>
+                    <p>Tum aksiyon formlarini filtreleyerek goruntuleyin ve Excel'e aktarin.</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <a class="tab active" href="#">Rapor Numarasi</a>
+                    <a class="tab" href="#">Ilgili Bolum</a>
+                    <a class="tab" href="#">Aksiyon Sorumlusu</a>
+                    <a class="tab" href="#">Aksiyon Termini</a>
+                </div>
+
+                <!-- Filtreleme -->
+                <div class="filter-bar">
+                    <div>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">DK-IT Rapor No</label>
+                        <input type="text" class="form-control" placeholder="DK-IT-DH-..." style="width:180px;">
+                    </div>
+                    <div>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Ilgili Bolum</label>
+                        <select class="form-control" style="width:160px;">
+                            <option value="">Tumunu Goster</option>
+                            <option>IT</option>
+                            <option>Kalite Guvence</option>
+                            <option>Uretim</option>
+                            <option>AR-GE</option>
+                            <option>Lojistik</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Aksiyon Sorumlusu</label>
+                        <input type="text" class="form-control" placeholder="Ad/Soyad" style="width:160px;">
+                    </div>
+                    <div>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Hedef Tarih Baslangic</label>
+                        <input type="date" class="form-control" style="width:160px;">
+                    </div>
+                    <div>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Hedef Tarih Bitis</label>
+                        <input type="date" class="form-control" style="width:160px;">
+                    </div>
+                    <div>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Durum</label>
+                        <select class="form-control" style="width:170px;">
+                            <option value="">Tumunu Goster</option>
+                            <option>Tanimlandi</option>
+                            <option>Kabul Bekliyor</option>
+                            <option>Islem Bekliyor</option>
+                            <option>Bolum Yoneticisi Onayinda</option>
+                            <option>CSV Onayinda</option>
+                            <option>Tamamlandi</option>
+                            <option>Iptal</option>
+                        </select>
+                    </div>
+                    <div style="display:flex;align-items:flex-end;gap:8px;">
+                        <button class="btn btn-primary">Filtrele</button>
+                        <button class="btn btn-outline">Temizle</button>
+                    </div>
+                </div>
+
+                <!-- Tablo -->
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Aksiyon No</th>
+                                    <th>DK-IT No</th>
+                                    <th>Ilgili Bolum</th>
+                                    <th>Aksiyon Sorumlusu</th>
+                                    <th>Ongorulen Faaliyet</th>
+                                    <th>Hedef Tarih</th>
+                                    <th>Tamamlanma</th>
+                                    <th>Zorunlu</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><a href="aksiyon-tamamlama.html">AKS-001</a></td>
+                                    <td><a href="csv-degerlendirme.html">DK-IT-DH-2026-0001</a></td>
+                                    <td>IT</td>
+                                    <td>Ali Korkmaz</td>
+                                    <td>Sunucu altyapi guncellenmesi</td>
+                                    <td>15.04.2026</td>
+                                    <td>10.04.2026</td>
+                                    <td>Evet</td>
+                                    <td><span class="status status-csv-havuzunda">Tamamlandi</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#">AKS-002</a></td>
+                                    <td><a href="#">DK-IT-DH-2026-0001</a></td>
+                                    <td>IT</td>
+                                    <td>Hakan Celik</td>
+                                    <td>Barkod okuyucu entegrasyonu</td>
+                                    <td>30.04.2026</td>
+                                    <td>-</td>
+                                    <td>Evet</td>
+                                    <td><span class="status status-aksiyon">Islem Bekliyor</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#">AKS-003</a></td>
+                                    <td><a href="#">DK-IT-DH-2026-0001</a></td>
+                                    <td>IT</td>
+                                    <td>Fatma Ozturk</td>
+                                    <td>Veri migrasyon calismasi</td>
+                                    <td>15.05.2026</td>
+                                    <td>-</td>
+                                    <td>Hayir</td>
+                                    <td><span class="status status-bekliyor">Kabul Bekliyor</span></td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#">AKS-004</a></td>
+                                    <td><a href="#">DK-IT-DH-2026-0001</a></td>
+                                    <td>Kalite Guvence</td>
+                                    <td>Ayse Kaya</td>
+                                    <td>Validasyon protokolu hazirlanmasi</td>
+                                    <td>20.04.2026</td>
+                                    <td>18.04.2026</td>
+                                    <td>Evet</td>
+                                    <td><span class="status status-onayda">Bolum Yon. Onayinda</span></td>
+                                </tr>
+                                <tr style="background:#fff3cd;">
+                                    <td><a href="#">AKS-005</a></td>
+                                    <td><a href="#">DK-IT-DH-2026-0002</a></td>
+                                    <td>IT</td>
+                                    <td>Emre Sahin</td>
+                                    <td>ERP modul guncelleme</td>
+                                    <td style="color:#e74c3c; font-weight:600;">10.03.2026</td>
+                                    <td>-</td>
+                                    <td>Evet</td>
+                                    <td><span class="status status-iptal" style="background:#fde8e8;">Gecikti!</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" style="padding: 12px 20px;">
+                        <span>Toplam 5 kayit (1-5 arasi gosteriliyor)</span>
+                        <div class="pagination-buttons">
+                            <button>&#8592;</button>
+                            <button class="active">1</button>
+                            <button>&#8594;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>

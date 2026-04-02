@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK-IT - CSV Aksiyon Onayi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>DEVA DK-IT</h2>
+                <div class="subtitle">IT Degisiklik Kontrol Modulu</div>
+            </div>
+                        <nav class="sidebar-nav">
+                <div class="nav-section">Ana Menu</div>
+                <a href="index.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9776; Ana Sayfa</a>
+
+                <div class="nav-section">Surec Adimlari</div>
+                <a href="dk-it-baslat.html" class="nav-item" data-role="user,admin">&#10010; DK-IT Baslat</a>
+                <a href="yonetici-onay.html" class="nav-item" data-role="manager,admin">&#10004; Yonetici Onayi</a>
+                <a href="csv-degerlendirme.html" class="nav-item active" data-role="csv,admin">&#128270; CSV Havuzu</a>
+                <a href="aksiyon-onerisi.html" class="nav-item" data-role="manager,admin">&#128172; Aksiyon Onerisi</a>
+                <a href="aksiyon-tanimlama.html" class="nav-item" data-role="manager,csv,admin">&#9881; Aksiyon Yonetimi</a>
+                <a href="euyum-onay.html" class="nav-item" data-role="csv,euyum,admin">&#128737; e-Uyum Onayi</a>
+                <a href="kapanis.html" class="nav-item" data-role="csv,admin">&#128274; Kapanis</a>
+
+                <div class="nav-section">Islerim</div>
+                <a href="index.html?v=aksiyonlarim" class="nav-item" data-role="user,manager,csv,euyum,admin">&#9993; Aksiyonlarim <span class="badge">3</span></a>
+                <a href="taslaklarim.html" class="nav-item" data-role="user,admin">&#9998; Taslak DK-IT'lerim</a>
+
+                <div class="nav-section">Raporlar</div>
+                <a href="raporlar-dk.html" class="nav-item" data-role="user,manager,csv,euyum,admin">&#128196; DK Formlari</a>
+                <a href="raporlar-aksiyon.html" class="nav-item" data-role="manager,csv,euyum,admin">&#128203; Aksiyon Formlari</a>
+
+                <div class="nav-section">Yonetim</div>
+                <a href="#admin" class="nav-item" data-role="admin">&#9881; Admin Tanimlamalari</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">MD</div>
+                    <div>
+                        <div style="font-weight:600; font-size:13px;">Mehmet Demir</div>
+                        <div style="font-size:11px; opacity:0.6;">CSV Sorumlusu</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <a href="index.html">DK-IT Modulu</a>
+                    <span class="separator">/</span>
+                    <a href="csv-degerlendirme.html">DK-IT-DH-2026-0001</a>
+                    <span class="separator">/</span>
+                    <span class="current">CSV Aksiyon Onayi - AKS-001</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn btn-outline btn-sm">&#128424; Yazdir</button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <h1>CSV Sorumlusu - Aksiyon Onayi</h1>
+                    <p>Aksiyon sahibinin yukledigi belgeleri kontrol ederek onay, iade veya iptal islemini gerceklestiriniz.</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <span>&#8505;</span>
+                    <div>Aksiyon <strong>AKS-001</strong> Bolum Yoneticisi tarafindan onaylanarak CSV onayina gonderilmistir.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Aksiyon Onayi - AKS-001</h3>
+                        <span class="status status-bekliyor">CSV Onayinda</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="section-title">Aksiyon Ozeti</div>
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label>DK-IT No</label>
+                                <input type="text" class="form-control" value="DK-IT-DH-2026-0001" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Aksiyon Sorumlusu</label>
+                                <input type="text" class="form-control" value="Ali Korkmaz" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Tamamlanma Tarihi</label>
+                                <input type="text" class="form-control" value="10.04.2026" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Gerceklesen Faaliyet</label>
+                            <textarea class="form-control" rows="2" readonly>Yeni uygulama sunucusu basariyla kuruldu. Windows Server 2022 ve IIS konfigurasyonu tamamlandi.</textarea>
+                        </div>
+
+                        <!-- Dokuman Kontrol Alani -->
+                        <div class="section-title" style="color:#e74c3c; border-bottom-color:#e74c3c;">Dokuman Kontrolu</div>
+                        <div style="border:1px solid #dee2e6; border-radius:6px; overflow:hidden;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Dosya Adi</th>
+                                        <th>Aciklama</th>
+                                        <th>Yukleyen Onayi</th>
+                                        <th>Kontrol Eden Onayi</th>
+                                        <th>Islem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>&#128196; sunucu_kurulum_raporu.pdf</td>
+                                        <td>Sunucu kurulum ve test raporu</td>
+                                        <td><span class="status status-csv-havuzunda">Onaylandi</span><br><span style="font-size:10px;color:#6c757d;">Ali Korkmaz - 10.04.2026</span></td>
+                                        <td><span class="status status-onayda">Bekliyor</span></td>
+                                        <td><button class="btn btn-sm btn-success">&#10004; Kontrol Edildi</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>&#128196; yuk_testi_sonuclari.png</td>
+                                        <td>Yuk testi sonuc ekran goruntusu</td>
+                                        <td><span class="status status-csv-havuzunda">Onaylandi</span><br><span style="font-size:10px;color:#6c757d;">Ali Korkmaz - 10.04.2026</span></td>
+                                        <td><span class="status status-csv-havuzunda">Onaylandi</span><br><span style="font-size:10px;color:#6c757d;">Mehmet Demir - 12.04.2026</span></td>
+                                        <td><span class="text-success">Tamamlandi</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Kontrol Onay Kutusu -->
+                        <div class="signature-box mt-2">
+                            <h4>Dokuman Kontrol Onayi</h4>
+                            <div class="form-group">
+                                <label>Aciklama</label>
+                                <textarea class="form-control" rows="2" placeholder="Kontrol edilen dokuman icin aciklama giriniz..."></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Kullanici Adi</label>
+                                    <input type="text" class="form-control" placeholder="AD kullanici adiniz">
+                                </div>
+                                <div class="form-group">
+                                    <label>Sifre</label>
+                                    <input type="password" class="form-control" placeholder="AD sifreniz">
+                                </div>
+                            </div>
+                            <div class="d-flex gap-1">
+                                <button class="btn btn-success btn-sm">&#10004; Dokumani Onayla</button>
+                                <button class="btn btn-danger btn-sm">&#10060; Dokumani Reddet</button>
+                            </div>
+                        </div>
+
+                        <!-- Iade/Iptal Alani -->
+                        <div class="section-title mt-2">Islem Alani</div>
+                        <div class="form-group">
+                            <label>Iade / Iptal Aciklamasi</label>
+                            <textarea class="form-control" rows="2" placeholder="Iade veya iptal edecekseniz aciklama girmeniz zorunludur..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="action-bar">
+                        <button class="btn btn-outline">&#10006; Kapat</button>
+                        <button class="btn btn-warning">&#128190; Kaydet ve Kapat</button>
+                        <button class="btn btn-danger">&#8617; Iade</button>
+                        <button class="btn btn-danger">&#10060; Iptal</button>
+                        <button class="btn btn-outline">&#128424; Yazdir</button>
+                        <button class="btn btn-success btn-lg" style="margin-left:auto;">&#10004; Aksiyonu Onayla</button>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <span>&#9888;</span>
+                    <div>
+                        <strong>Onay:</strong> Aksiyon sahibine onaylandigina dair mail gider.<br>
+                        <strong>Iade:</strong> Aciklama zorunludur. Form aksiyon sorumlusuna geri gonderilir.<br>
+                        <strong>Iptal:</strong> Aciklama zorunludur.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>
