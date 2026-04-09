@@ -240,6 +240,19 @@
                                             <label>Diger - Aciklama <span class="required">*</span></label>
                                             <input type="text" class="form-control" id="digerTuruAciklama" placeholder="Degisiklik turunu aciklayiniz...">
                                         </div>
+                                        <div id="kategoriWrapper" style="display:none; margin-top:8px;">
+                                            <label>Degisiklik Kategorisi <span class="required">*</span></label>
+                                            <select class="form-control" id="degisiklikKategorisi">
+                                                <option value="">-- Seciniz --</option>
+                                                <option value="SAP">SAP</option>
+                                                <option value="QMex">QMex</option>
+                                                <option value="QDMS">QDMS</option>
+                                                <option value="eBA">eBA</option>
+                                                <option value="2D">2D</option>
+                                                <option value="Egitim Modulu">Egitim Modulu</option>
+                                                <option value="Diger">Diger</option>
+                                            </select>
+                                        </div>
                                     </div>
                                     <div class="form-group">
                                         <label>Degisiklik Kaynagi <span class="required">*</span></label>
@@ -468,6 +481,7 @@
     function getFormData() {
         return {
             degisiklikTuru: document.getElementById('degisiklikTuru').value,
+            degisiklikKategorisi: document.getElementById('degisiklikKategorisi').value,
             digerTuruAciklama: document.getElementById('digerTuruAciklama').value.trim(),
             degisiklikKaynagi: document.getElementById('degisiklikKaynagi').value,
             digerKaynakAciklama: document.getElementById('digerKaynakAciklama').value.trim(),
@@ -482,6 +496,11 @@
     function fillFormData(data) {
         if (!data) return;
         document.getElementById('degisiklikTuru').value = data.degisiklikTuru || '';
+        if (data.degisiklikTuru === 'Sistem') {
+            document.getElementById('kategoriWrapper').style.display = 'block';
+            document.getElementById('degisiklikKategorisi').value = data.degisiklikKategorisi || '';
+            document.getElementById('degisiklikKategorisi').required = true;
+        }
         if (data.degisiklikTuru === 'Diger') {
             document.getElementById('digerTuruAlani').style.display = 'block';
             document.getElementById('digerTuruAciklama').value = data.digerTuruAciklama || '';
@@ -548,9 +567,19 @@
             }
         });
 
+        // Degisiklik Kategorisi validasyonu (Sistem seciliyse zorunlu)
+        var turVal = document.getElementById('degisiklikTuru').value;
+        if (turVal === 'Sistem') {
+            var katEl = document.getElementById('degisiklikKategorisi');
+            if (!katEl.value) { katEl.classList.add('invalid'); valid = false; }
+        }
+
         var banner = document.getElementById('errorBanner');
         if (!valid) {
             banner.classList.add('show');
+            banner.querySelector('div').textContent = turVal === 'Sistem' && !document.getElementById('degisiklikKategorisi').value
+                ? 'Degisiklik Kategorisi zorunludur.'
+                : 'Lutfen zorunlu alanlari doldurun. Eksik alanlar kirmizi ile isaretlenmistir.';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
             banner.classList.remove('show');
@@ -684,6 +713,11 @@
         showModal('Formu Gonder', 'Form Bolum Yoneticisi <strong>' + yonetici + '</strong> onayina gonderilecektir. Devam etmek istiyor musunuz?', function() {
             var data = getFormData();
 
+            // Degisiklik kategorisini global state'e kaydet (diger ekranlar icin)
+            if (data.degisiklikKategorisi) {
+                localStorage.setItem('dkit_aktif_kategori', data.degisiklikKategorisi);
+            }
+
             // Taslak varsa sil
             if (_currentTaslakId) {
                 deleteTaslak(_currentTaslakId);
@@ -724,9 +758,19 @@
             document.getElementById('drawerUser').textContent = user.name || '';
         }
 
-        // "Diger" kosullu alanlar
+        // "Diger" ve "Sistem" kosullu alanlar
         document.getElementById('degisiklikTuru').addEventListener('change', function() {
             document.getElementById('digerTuruAlani').style.display = this.value === 'Diger' ? 'block' : 'none';
+            var kategoriWrapper = document.getElementById('kategoriWrapper');
+            var kategoriSelect = document.getElementById('degisiklikKategorisi');
+            if (this.value === 'Sistem') {
+                kategoriWrapper.style.display = 'block';
+                kategoriSelect.required = true;
+            } else {
+                kategoriWrapper.style.display = 'none';
+                kategoriSelect.required = false;
+                kategoriSelect.value = '';
+            }
             updateChecklist();
         });
         document.getElementById('degisiklikKaynagi').addEventListener('change', function() {

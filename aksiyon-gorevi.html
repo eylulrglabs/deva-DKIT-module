@@ -148,6 +148,71 @@
                             <label>Notlar</label>
                             <textarea class="form-control" id="notlar" rows="2" placeholder="Ek notlariniz..."></textarea>
                         </div>
+
+                        <!-- SAP Dokuman Paneli (SAP kategorisi icin) -->
+                        <div id="sapDocPanel" style="display:none; margin-top:16px;">
+                            <div style="border:2px solid #F59E0B; border-radius:8px; padding:20px; background:#fffbeb;">
+                                <h4 style="font-size:15px; font-weight:700; color:#92400e; margin-bottom:16px;">&#128203; SAP Degisiklik Dokumanlari</h4>
+
+                                <!-- Asama 1: QA Oncesi -->
+                                <div class="card" style="margin-bottom:12px;" id="sapStage1">
+                                    <div class="card-header">
+                                        <h3 style="font-size:13px;">Asama 1 — QA Oncesi (Uyarlama)</h3>
+                                        <span class="status status-hazirlaniyor" id="sapStage1Status">Bekliyor</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label>Ek-1: Uyarlama Ekran Goruntusu (.docx / .doc) <span class="required">*</span></label>
+                                            <div class="file-upload" style="padding:10px; cursor:pointer;" onclick="sapUpload(1)"><span>&#128206;</span> Dosya sec</div>
+                                            <div id="sapDoc1List"></div>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" id="sapStage1Btn" disabled onclick="sapStageSubmit(1)">QA Onayina Gonder</button>
+                                    </div>
+                                </div>
+
+                                <!-- Asama 2: QA Tasima Sonrasi -->
+                                <div class="card" style="margin-bottom:12px; opacity:0.4; pointer-events:none;" id="sapStage2">
+                                    <div class="card-header">
+                                        <h3 style="font-size:13px;">Asama 2 — QA Tasima Sonrasi</h3>
+                                        <span class="status status-hazirlaniyor" id="sapStage2Status">Bekliyor</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label>Ek-2: QA Tasima Ekran Goruntusu <span class="required">*</span></label>
+                                            <div class="file-upload" style="padding:10px; cursor:pointer;" onclick="sapUpload(2)"><span>&#128206;</span> Dosya sec</div>
+                                            <div id="sapDoc2List"></div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Request Tanimi (PDF / Word) <span class="required">*</span></label>
+                                            <div class="file-upload" style="padding:10px; cursor:pointer;" onclick="sapUpload(2,'req')"><span>&#128206;</span> Dosya sec</div>
+                                            <div id="sapDoc2ReqList"></div>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" id="sapStage2Btn" disabled onclick="sapStageSubmit(2)">PRD Onayina Gonder</button>
+                                    </div>
+                                </div>
+
+                                <!-- Asama 3: PRD Sonrasi -->
+                                <div class="card" style="opacity:0.4; pointer-events:none;" id="sapStage3">
+                                    <div class="card-header">
+                                        <h3 style="font-size:13px;">Asama 3 — PRD Sonrasi</h3>
+                                        <span class="status status-hazirlaniyor" id="sapStage3Status">Bekliyor</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label>Ek-3: PRD Tasima Ekran Goruntusu <span class="required">*</span></label>
+                                            <div class="file-upload" style="padding:10px; cursor:pointer;" onclick="sapUpload(3)"><span>&#128206;</span> Dosya sec</div>
+                                            <div id="sapDoc3List"></div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Ek-4: Canli Sistem Uyarlama Ekran Goruntusu (.docx / .doc) <span class="required">*</span></label>
+                                            <div class="file-upload" style="padding:10px; cursor:pointer;" onclick="sapUpload(3,'canli')"><span>&#128206;</span> Dosya sec</div>
+                                            <div id="sapDoc3CanliList"></div>
+                                        </div>
+                                        <button class="btn btn-success btn-sm" id="sapStage3Btn" disabled onclick="sapStageSubmit(3)">Tamamla</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- E-Imza -->
@@ -189,7 +254,7 @@
         ov.addEventListener('click', function(e) { if(e.target===ov) ov.remove(); });
     }
 
-    function simulateMail(a,k){console.log('[MAIL] '+a+' | '+k);showToast('Mail gonderildi: '+a,'info');}
+    function simulateMail(a,k,i){console.log('[MAIL] '+a+' | '+k);var c=document.getElementById('toastContainer');var el=document.createElement('div');el.className='toast-msg info';el.style.minWidth='300px';el.innerHTML='<div style="font-size:11px;opacity:0.8;">\u2709 E-posta gonderildi</div><div style="font-size:12px;font-weight:600;">'+a+'</div><div style="font-size:11px;opacity:0.8;">'+(k||'')+'</div>';c.appendChild(el);setTimeout(function(){el.style.animation='toastOut 0.3s ease forwards';setTimeout(function(){el.remove();},300);},3000);}
 
     var _docUploaded = false;
 
@@ -202,6 +267,64 @@
         document.getElementById('docList').innerHTML = '<div class="doc-upload-row"><span>&#128196;</span><span class="fname">aksiyon_raporu.pdf</span><span style="font-size:11px;color:#6c757d;">312 KB</span><button class="btn btn-sm btn-danger" onclick="this.parentElement.remove();_docUploaded=false;">Sil</button></div>';
         showToast('Dosya yuklendi (demo)', 'info');
     }
+
+    // ========================================
+    // SAP DOKUMAN PANELI
+    // ========================================
+    var _sapDocs = { s1: false, s2: false, s2req: false, s3: false, s3canli: false };
+
+    function initSapPanel() {
+        var kategori = localStorage.getItem('dkit_aktif_kategori') || '';
+        if (kategori === 'SAP') {
+            document.getElementById('sapDocPanel').style.display = 'block';
+        }
+    }
+
+    function sapUpload(stage, extra) {
+        var key, listId, fname;
+        if (stage === 1) { key = 's1'; listId = 'sapDoc1List'; fname = 'uyarlama_ekran_goruntusu.docx'; }
+        else if (stage === 2 && extra === 'req') { key = 's2req'; listId = 'sapDoc2ReqList'; fname = 'request_tanimi.pdf'; }
+        else if (stage === 2) { key = 's2'; listId = 'sapDoc2List'; fname = 'qa_tasima_ekran_goruntusu.docx'; }
+        else if (stage === 3 && extra === 'canli') { key = 's3canli'; listId = 'sapDoc3CanliList'; fname = 'canli_sistem_uyarlama.docx'; }
+        else if (stage === 3) { key = 's3'; listId = 'sapDoc3List'; fname = 'prd_tasima_ekran_goruntusu.docx'; }
+
+        _sapDocs[key] = true;
+        document.getElementById(listId).innerHTML = '<div class="doc-upload-row"><span>&#128196;</span><span class="fname">' + fname + '</span><span style="font-size:11px;color:#6c757d;">Demo</span><button class="btn btn-sm btn-danger" onclick="_sapDocs[\'' + key + '\']=false;this.parentElement.remove();checkSapBtn(' + stage + ');">Sil</button></div>';
+        showToast('Dosya yuklendi (demo)', 'info');
+        checkSapBtn(stage);
+    }
+
+    function checkSapBtn(stage) {
+        if (stage === 1) { document.getElementById('sapStage1Btn').disabled = !_sapDocs.s1; }
+        if (stage === 2) { document.getElementById('sapStage2Btn').disabled = !(_sapDocs.s2 && _sapDocs.s2req); }
+        if (stage === 3) { document.getElementById('sapStage3Btn').disabled = !(_sapDocs.s3 && _sapDocs.s3canli); }
+    }
+
+    function sapStageSubmit(stage) {
+        if (stage === 1) {
+            document.getElementById('sapStage1Status').textContent = 'CSV Kontrolunde';
+            document.getElementById('sapStage1Status').className = 'status status-bekliyor';
+            document.getElementById('sapStage2').style.opacity = '1';
+            document.getElementById('sapStage2').style.pointerEvents = 'auto';
+            showToast('Asama 1 tamamlandi — QA onayina gonderildi', 'success');
+            simulateMail('CSV Sorumlusu', 'SAP Ek-1 Uyarlama Dokumani Yuklendi — Kontrol Bekleniyor');
+        } else if (stage === 2) {
+            document.getElementById('sapStage2Status').textContent = 'CSV Kontrolunde';
+            document.getElementById('sapStage2Status').className = 'status status-bekliyor';
+            document.getElementById('sapStage3').style.opacity = '1';
+            document.getElementById('sapStage3').style.pointerEvents = 'auto';
+            showToast('Asama 2 tamamlandi — PRD onayina gonderildi', 'success');
+            simulateMail('CSV Sorumlusu', 'SAP QA Tasima ve Request Dokumanlari Yuklendi — Kontrol Bekleniyor');
+        } else if (stage === 3) {
+            document.getElementById('sapStage3Status').textContent = 'Tamamlandi';
+            document.getElementById('sapStage3Status').className = 'status status-csv-havuzunda';
+            showToast('Tum SAP dokumanlari tamamlandi', 'success');
+            simulateMail('CSV Sorumlusu', 'SAP PRD ve Canli Sistem Dokumanlari Yuklendi — Kontrol Bekleniyor');
+        }
+    }
+
+    // Sayfa yuklendiginde SAP panelini kontrol et
+    initSapPanel();
 
     function kaydet() {
         showToast('Kaydedildi', 'success');

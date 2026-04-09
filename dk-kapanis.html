@@ -280,7 +280,7 @@
         return ov;
     }
 
-    function simulateMail(a,k,i){console.log('[MAIL] '+a+' | '+k);showToast('Mail gonderildi: '+a,'info');}
+    function simulateMail(a,k,i){console.log('[MAIL] '+a+' | '+k);var c=document.getElementById('toastContainer');var el=document.createElement('div');el.className='toast-msg info';el.style.minWidth='300px';el.innerHTML='<div style="font-size:11px;opacity:0.8;">\u2709 E-posta gonderildi</div><div style="font-size:12px;font-weight:600;">'+a+'</div><div style="font-size:11px;opacity:0.8;">'+(k||'')+'</div>';c.appendChild(el);setTimeout(function(){el.style.animation='toastOut 0.3s ease forwards';setTimeout(function(){el.remove();},300);},3000);}
 
     // ========================================
     // DURUM DRAWER

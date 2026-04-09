@@ -88,57 +88,33 @@
                 </div>
 
                 <!-- Filtreleme -->
-                <div class="filter-bar">
+                <div class="filter-bar" style="flex-wrap:wrap;">
                     <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Rapor No</label>
-                        <input type="text" class="form-control" placeholder="DK-IT-DH-..." style="width:180px;">
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">&#128269; Anahtar Kelime</label>
+                        <input type="text" class="form-control" id="filterKeyword" placeholder="Rapor No, aciklama..." style="width:200px;" oninput="applyFilters()">
                     </div>
                     <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Degisiklik Kaynagi</label>
-                        <select class="form-control" style="width:170px;">
-                            <option value="">Tumunu Goster</option>
-                            <option>Degisiklik Kontrolu</option>
-                            <option>Proje</option>
-                            <option>Audit Bulgulari</option>
-                            <option>Regulasyon Degisikligi</option>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Lokasyon</label>
+                        <select class="form-control" id="filterLokasyon" style="width:120px;" onchange="applyFilters()">
+                            <option value="">Tumu</option>
+                            <option value="DH">DH</option>
+                            <option value="CH">CH</option>
+                            <option value="CK">CK</option>
+                            <option value="KT">KT</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Tarih (Yil-Ay)</label>
-                        <input type="month" class="form-control" style="width:160px;">
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Tarih Baslangic</label>
+                        <input type="date" class="form-control" id="filterBaslangic" style="width:150px;" onchange="applyFilters()">
                     </div>
                     <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Modul Adi</label>
-                        <input type="text" class="form-control" placeholder="Proje/Yazilim adi" style="width:160px;">
-                    </div>
-                    <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Hazirlayan Bolum</label>
-                        <select class="form-control" style="width:160px;">
-                            <option value="">Tumunu Goster</option>
-                            <option>IT</option>
-                            <option>Kalite Guvence</option>
-                            <option>Uretim</option>
-                            <option>AR-GE</option>
-                            <option>Lojistik</option>
-                            <option>Satis</option>
-                            <option>Insan Kaynaklari</option>
-                            <option>Finans</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Degisiklik Sinifi</label>
-                        <select class="form-control" style="width:150px;">
-                            <option value="">Tumunu Goster</option>
-                            <option>Kritik</option>
-                            <option>Major</option>
-                            <option>Minor</option>
-                            <option>Not Categorized</option>
-                        </select>
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Tarih Bitis</label>
+                        <input type="date" class="form-control" id="filterBitis" style="width:150px;" onchange="applyFilters()">
                     </div>
                     <div>
                         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Durum</label>
-                        <select class="form-control" style="width:190px;">
-                            <option value="">Tumunu Goster</option>
+                        <select class="form-control" id="filterDurum" style="width:190px;" onchange="applyFilters()">
+                            <option value="">Tumu</option>
                             <option>Acilis Onayinda</option>
                             <option>Aksiyonlar Gerceklestiriliyor</option>
                             <option>Bolum Yoneticisi Onayinda</option>
@@ -146,20 +122,23 @@
                             <option>Devreye Alma Onayinda</option>
                             <option>DK Kapandi</option>
                             <option>Hazirlaniyor</option>
-                            <option>BSV Muduru Onayinda</option>
+                            <option>Iade Edildi</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">DK Acan</label>
-                        <input type="text" class="form-control" placeholder="Ad/Soyad" style="width:140px;">
-                    </div>
-                    <div>
-                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Yetkili</label>
-                        <input type="text" class="form-control" placeholder="Ad/Soyad" style="width:140px;">
+                        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Hazirlayan Bolum</label>
+                        <select class="form-control" id="filterBolum" style="width:150px;" onchange="applyFilters()">
+                            <option value="">Tumu</option>
+                            <option>IT</option>
+                            <option>Kalite Guvence</option>
+                            <option>Uretim</option>
+                            <option>AR-GE</option>
+                            <option>Lojistik</option>
+                        </select>
                     </div>
                     <div style="display:flex;align-items:flex-end;gap:8px;">
-                        <button class="btn btn-primary">Filtrele</button>
-                        <button class="btn btn-outline">Temizle</button>
+                        <button class="btn btn-primary" onclick="applyFilters()">Filtrele</button>
+                        <button class="btn btn-outline" onclick="clearFilters()">Temizle</button>
                     </div>
                 </div>
 
@@ -170,7 +149,7 @@
                             <thead>
                                 <tr>
                                     <th>Rapor No</th>
-                                    <th>Acilis Tarihi</th>
+                                    <th id="thTarih" style="cursor:pointer; user-select:none;" onclick="sortByDate()">Acilis Tarihi &#8597;</th>
                                     <th>Degisiklik Turu</th>
                                     <th>Degisiklik Kaynagi</th>
                                     <th>Degisiklik Sinifi</th>
@@ -181,8 +160,8 @@
                                     <th>Yetkili</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
+                            <tbody id="dkTableBody">
+                                <tr data-tarih="2026-01-15" data-lokasyon="DH" data-durum="CSV Havuzunda" data-bolum="IT">
                                     <td><a href="csv-degerlendirme.html">DK-IT-DH-2026-0001</a></td>
                                     <td>15.01.2026</td>
                                     <td>Sistem</td>
@@ -194,7 +173,7 @@
                                     <td><span class="status status-csv-havuzunda">CSV Havuzunda</span></td>
                                     <td>Mehmet Demir</td>
                                 </tr>
-                                <tr>
+                                <tr data-tarih="2026-01-20" data-lokasyon="DH" data-durum="Aksiyonlar Gerceklestiriliyor" data-bolum="Kalite Guvence">
                                     <td><a href="#">DK-IT-DH-2026-0002</a></td>
                                     <td>20.01.2026</td>
                                     <td>Sistem</td>
@@ -206,7 +185,7 @@
                                     <td><span class="status status-aksiyon">Aksiyonlar Gerceklestiriliyor</span></td>
                                     <td>Ayse Kaya</td>
                                 </tr>
-                                <tr>
+                                <tr data-tarih="2026-02-01" data-lokasyon="DH" data-durum="Bolum Yoneticisi Onayinda" data-bolum="AR-GE">
                                     <td><a href="#">DK-IT-DH-2026-0003</a></td>
                                     <td>01.02.2026</td>
                                     <td>Diger</td>
@@ -218,7 +197,7 @@
                                     <td><span class="status status-onayda">Bolum Yoneticisi Onayinda</span></td>
                                     <td>Can Aksoy</td>
                                 </tr>
-                                <tr>
+                                <tr data-tarih="2026-02-05" data-lokasyon="DH" data-durum="E-Uyum Muduru Onayinda" data-bolum="IT">
                                     <td><a href="#">DK-IT-DH-2026-0004</a></td>
                                     <td>05.02.2026</td>
                                     <td>Sistem</td>
@@ -230,7 +209,7 @@
                                     <td><span class="status status-bekliyor">E-Uyum Muduru Onayinda</span></td>
                                     <td>Zeynep Arslan</td>
                                 </tr>
-                                <tr>
+                                <tr data-tarih="2026-02-10" data-lokasyon="DH" data-durum="DK Kapandi" data-bolum="Uretim">
                                     <td><a href="#">DK-IT-DH-2026-0005</a></td>
                                     <td>10.02.2026</td>
                                     <td>Sistem</td>
@@ -242,7 +221,7 @@
                                     <td><span class="status status-kapandi">DK Kapandi</span></td>
                                     <td>-</td>
                                 </tr>
-                                <tr>
+                                <tr data-tarih="2026-02-15" data-lokasyon="DH" data-durum="Iptal Edildi" data-bolum="Lojistik">
                                     <td><a href="#">DK-IT-DH-2026-0006</a></td>
                                     <td>15.02.2026</td>
                                     <td>Sistem</td>
@@ -254,7 +233,7 @@
                                     <td><span class="status status-iptal">Iptal Edildi</span></td>
                                     <td>-</td>
                                 </tr>
-                                <tr>
+                                <tr data-tarih="2026-03-01" data-lokasyon="DH" data-durum="Hazirlaniyor" data-bolum="IT">
                                     <td><a href="#">DK-IT-DH-2026-0007</a></td>
                                     <td>01.03.2026</td>
                                     <td>Sistem</td>
@@ -282,5 +261,61 @@
         </main>
     </div>
     <script src="auth.js"></script>
+    <script>
+    // Filtreleme
+    function applyFilters() {
+        var keyword = (document.getElementById('filterKeyword').value || '').toLowerCase();
+        var lokasyon = document.getElementById('filterLokasyon').value;
+        var durum = document.getElementById('filterDurum').value;
+        var bolum = document.getElementById('filterBolum').value;
+        var baslangic = document.getElementById('filterBaslangic').value;
+        var bitis = document.getElementById('filterBitis').value;
+
+        var rows = document.querySelectorAll('#dkTableBody tr');
+        var visible = 0;
+        rows.forEach(function(row) {
+            var rowLok = row.dataset.lokasyon || '';
+            var rowDurum = row.dataset.durum || '';
+            var rowBolum = row.dataset.bolum || '';
+            var rowTarih = row.dataset.tarih || '';
+            var rowText = row.textContent.toLowerCase();
+
+            var lokMatch = !lokasyon || rowLok === lokasyon;
+            var durMatch = !durum || rowDurum === durum;
+            var bolMatch = !bolum || rowBolum === bolum;
+            var kwMatch = !keyword || rowText.indexOf(keyword) !== -1;
+            var tarihMatch = (!baslangic || !bitis) ? true : (rowTarih >= baslangic && rowTarih <= bitis);
+
+            var show = lokMatch && durMatch && bolMatch && kwMatch && tarihMatch;
+            row.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+        document.querySelector('.pagination span').textContent = 'Toplam ' + visible + ' kayit (' + rows.length + ' icerisinden)';
+    }
+
+    function clearFilters() {
+        document.getElementById('filterKeyword').value = '';
+        document.getElementById('filterLokasyon').value = '';
+        document.getElementById('filterDurum').value = '';
+        document.getElementById('filterBolum').value = '';
+        document.getElementById('filterBaslangic').value = '';
+        document.getElementById('filterBitis').value = '';
+        applyFilters();
+    }
+
+    // Tarih Siralama
+    var _sortAsc = true;
+    function sortByDate() {
+        var tbody = document.getElementById('dkTableBody');
+        var rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort(function(a, b) {
+            var da = a.dataset.tarih || '', db = b.dataset.tarih || '';
+            return _sortAsc ? da.localeCompare(db) : db.localeCompare(da);
+        });
+        _sortAsc = !_sortAsc;
+        rows.forEach(function(r) { tbody.appendChild(r); });
+        document.getElementById('thTarih').innerHTML = 'Acilis Tarihi ' + (_sortAsc ? '&#8593;' : '&#8595;');
+    }
+    </script>
 </body>
 </html>
