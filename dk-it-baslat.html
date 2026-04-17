@@ -311,8 +311,9 @@
                                     <div class="file-upload" onclick="simulateFileUpload()">
                                         <div class="upload-icon">&#128206;</div>
                                         <p>Dosya sec veya buraya surukle</p>
-                                        <div class="formats">PDF, JPEG, PNG, Word — Boyut limiti yoktur</div>
+                                        <div class="formats">PDF, JPEG, PNG — Boyut limiti yoktur</div>
                                     </div>
+                                    <div class="form-hint" style="margin-top:4px;">Her dosya icin tanim bilgisi zorunludur.</div>
                                     <div id="fileList"></div>
                                 </div>
                             </div>
@@ -602,7 +603,7 @@
 
     var uploadedFiles = [];
     var fileCounter = 0;
-    var fakeFileNames = ['analiz_raporu.pdf', 'sistem_dokumani.docx', 'ekran_goruntusu.png', 'test_sonuclari.xlsx', 'mimari_diyagram.pdf'];
+    var fakeFileNames = ['analiz_raporu.pdf', 'sistem_dokumani.pdf', 'ekran_goruntusu.png', 'test_sonuclari.jpeg', 'mimari_diyagram.pdf'];
 
     function simulateFileUpload() {
         fileCounter++;
@@ -623,7 +624,8 @@
             html += '<div class="uploaded-file-item">';
             html += '<span>&#128196;</span>';
             html += '<span class="fname">' + f.name + '</span>';
-            html += '<input type="text" class="form-control" placeholder="Belge tanimi giriniz..." style="width:180px; display:inline-block; font-size:12px; padding:4px 8px;">';
+            html += '<input type="text" class="form-control file-tanim-input" id="fileTanim_' + f.id + '" placeholder="Belge tanimi giriniz (zorunlu)..." style="width:220px; display:inline-block; font-size:12px; padding:4px 8px;" required>';
+            html += '<span class="required" style="font-size:11px;">*</span>';
             html += '<button class="btn btn-sm btn-danger" onclick="removeFile(' + f.id + ')">&#10005;</button>';
             html += '</div>';
         });

@@ -150,7 +150,7 @@
             <div class="page-content">
                 <div class="page-header">
                     <h1>Bolum Yoneticisi Onayi</h1>
-                    <p>DK-IT formu onayiniz beklemektedir. Formu inceleyip onay, iade veya iptal islemini gerceklestirebilirsiniz.</p>
+                    <p>Form sahibinin dogrudan yoneticisi olarak ilk onay kapisindsiniz. Formu inceleyip gerekirse duzenleyin, ardindan Onayla, Iade Et veya Iptal Et islemini gerceklestirin.</p>
                 </div>
 
                 <!-- Rol uyarisi (yonetici degilse) -->
@@ -192,12 +192,11 @@
                                 </div>
 
                                 <!-- Duzenlenebilir Alanlar -->
-                                <div class="section-title section-title-with-btn">
+                                <div class="section-title">
                                     <span>Degisiklik Bilgileri</span>
-                                    <button class="btn btn-info btn-sm" id="guncelleBtn" onclick="toggleEdit()">&#128260; Guncelle</button>
                                 </div>
 
-                                <div id="editableFields" class="fields-readonly">
+                                <div id="editableFields">
                                     <div class="form-row">
                                         <div class="form-group">
                                             <label>Degisiklik Turu</label>
@@ -251,52 +250,36 @@
                                                 <span class="text-muted" style="font-size:12px;">Tanim: Mevcut sistem analiz raporu</span>
                                             </div>
                                             <div class="file-item">
-                                                <span class="file-name">&#128196; maliyet_analizi.xlsx</span>
+                                                <span class="file-name">&#128196; maliyet_analizi.pdf</span>
                                                 <span class="text-muted" style="font-size:12px;">Tanim: Proje maliyet tahminleri</span>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- E-Imza -->
+                                <!-- Stamp Onay -->
                                 <div style="border-top: 1px solid #e9ecef; padding-top: 16px; margin-top: 16px;">
-                                    <div class="signature-box">
-                                        <h4>Elektronik Onay</h4>
-                                        <div class="form-row">
-                                            <div class="form-group">
-                                                <label>Kullanici Adi</label>
-                                                <input type="text" class="form-control" placeholder="AD kullanici adiniz">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>Sifre</label>
-                                                <input type="password" class="form-control" placeholder="AD sifreniz">
-                                            </div>
-                                        </div>
+                                    <div class="stamp-box">
+                                        <h4>Elektronik Stamp Onayi</h4>
+                                        <p style="font-size:12px; color:#475569;">Sifre gerektirmez. Onay/Iade/Iptal butonuna bastiginizda sisteme ad, tarih/saat ile stamp kaydi olusturulur.</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Action Bar: Ilk gorunum -->
-                            <div class="action-bar" id="actionBarInitial">
+                            <!-- Action Bar -->
+                            <div class="action-bar" id="actionBarEdit">
                                 <button class="btn btn-outline" data-action="readonly-ok" onclick="kapat()">&#10006; Kapat</button>
-                                <button class="btn btn-info" data-action="primary" id="guncelleBarBtn" onclick="toggleEdit()">&#128260; Guncelle</button>
+                                <button class="btn btn-warning" data-action="primary" onclick="kaydetKapat()">&#128190; Kaydet / Kapat</button>
+                                <button class="btn btn-danger" data-action="primary" onclick="iadeEt()">&#8617; Iade Et</button>
+                                <button class="btn btn-danger" data-action="primary" onclick="iptalEt()">&#10060; Iptal Et</button>
                                 <button class="btn btn-outline" data-action="readonly-ok" onclick="openDrawer()">&#128340; Durum</button>
-                                <button class="btn btn-outline" data-action="readonly-ok" onclick="window.print()">&#128424; Yazdir</button>
-                            </div>
-
-                            <!-- Action Bar: Guncelle sonrasi -->
-                            <div class="action-bar" id="actionBarEdit" style="display:none;">
-                                <button class="btn btn-warning" data-action="primary" onclick="taslakKaydet()">&#128190; Taslak Kaydet / Kapat</button>
-                                <button class="btn btn-danger" data-action="primary" onclick="taslakIade()">&#8617; Taslak Iade</button>
-                                <button class="btn btn-danger" data-action="primary" onclick="taslakIptal()">&#10060; Taslak Iptal</button>
-                                <button class="btn btn-outline" data-action="readonly-ok" onclick="openDrawer()">&#128340; Durum</button>
-                                <button class="btn btn-success btn-lg" data-action="primary" style="margin-left:auto;" onclick="csvGonder()">&#10004; CSV'ye Gonder</button>
+                                <button class="btn btn-success btn-lg" data-action="primary" style="margin-left:auto;" onclick="onayla()">&#10004; Onayla</button>
                             </div>
                         </div>
 
                         <div class="alert alert-warning">
                             <span>&#9888;</span>
-                            <div><strong>CSV'ye Gonder</strong> butonuna bastiginizda form CSV onay havuzuna gonderilecek ve forma <strong>DK-IT-DH-2026-XXXX</strong> formatinda esiz numara atanacaktir.</div>
+                            <div><strong>Onayla</strong> butonuna bastiginizda form CSV onay havuzuna dusecek, kalici numara (<strong>DK-IT-DH-YY-XXXX</strong>) atanacak ve taslak listesinden kaldirilacaktir. CSV sorumlularina bildirim maili gonderilir.</div>
                         </div>
                     </div>
                 </div>
@@ -418,32 +401,9 @@
     // EDIT MODE
     // ========================================
 
-    var _isEditMode = false;
+    // Butterfly: Form dogrudan duzenlenebilir acilir
+    var _isEditMode = true;
     var _formId = 'TASLAK-2026-0003'; // Default, URL'den okunacak
-
-    function toggleEdit() {
-        _isEditMode = !_isEditMode;
-        var fields = document.getElementById('editableFields');
-        var barInit = document.getElementById('actionBarInitial');
-        var barEdit = document.getElementById('actionBarEdit');
-        var btn = document.getElementById('guncelleBtn');
-
-        if (_isEditMode) {
-            fields.classList.remove('fields-readonly');
-            barInit.style.display = 'none';
-            barEdit.style.display = 'flex';
-            btn.innerHTML = '&#128274; Kilitle';
-            btn.classList.remove('btn-info');
-            btn.classList.add('btn-warning');
-        } else {
-            fields.classList.add('fields-readonly');
-            barInit.style.display = 'flex';
-            barEdit.style.display = 'none';
-            btn.innerHTML = '&#128260; Guncelle';
-            btn.classList.remove('btn-warning');
-            btn.classList.add('btn-info');
-        }
-    }
 
     // ========================================
     // BUTON AKSIYONLARI
@@ -453,7 +413,7 @@
         window.location.href = 'index.html';
     }
 
-    function taslakKaydet() {
+    function kaydetKapat() {
         var taslak = loadTaslak(_formId);
         if (taslak && taslak.formData) {
             taslak.formData.mevcutDurum = document.getElementById('mevcutDurum').value;
@@ -467,28 +427,27 @@
         setTimeout(function() { window.location.href = 'index.html'; }, 1200);
     }
 
-    function taslakIade() {
+    function iadeEt() {
         var overlay = showModal(
             'Formu Iade Et',
-            '<p style="font-size:14px; color:#495057; margin-bottom:12px;">Iade gerekcenizi yazin:</p>' +
-            '<textarea class="form-control" id="iadeGerekce" rows="3" placeholder="Iade gerekcenizi yazin..." style="width:100%;"></textarea>',
+            '<p style="font-size:14px; color:#495057; margin-bottom:12px;">Form sahibine iade edilecektir. Iade aciklamanizi yazin:</p>' +
+            '<textarea class="form-control" id="iadeGerekce" rows="3" placeholder="Iade aciklamanizi yazin (zorunlu)..." style="width:100%;"></textarea>',
             [
                 { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function() {} },
                 { id: 'iade', label: 'Iade Et', cls: 'btn-danger', onClick: function() {
                     var gerekce = document.getElementById('iadeGerekce') ? document.getElementById('iadeGerekce').value.trim() : '';
                     if (!gerekce) {
-                        showToast('Iade gerekcesi zorunludur.', 'error');
+                        showToast('Iade aciklamasi zorunludur.', 'error');
                         return;
                     }
-                    updateTaslak(_formId, { durum: 'Hazirlaniyor' });
-                    simulateMail('Simay Yilmaz (Form Sahibi)', 'DK-IT Iade Edildi', 'Gerekce: ' + gerekce);
-                    showToast('Form iade edildi', 'warning');
+                    updateTaslak(_formId, { durum: 'Iade Edildi' });
+                    simulateMail('Simay Yilmaz (Form Sahibi)', 'DK-IT Iade Edildi — Guncelleme Gerekiyor', 'Form: ' + _formId + ' | Aciklama: ' + gerekce);
+                    showToast('Form iade edildi — form sahibine bildirim gonderildi', 'warning');
                     setTimeout(function() { window.location.href = 'index.html'; }, 1500);
                 }}
             ]
         );
 
-        // Gerekce bos iken butonu disable et
         setTimeout(function() {
             var iadeBtn = overlay.querySelector('#modal_iade');
             var textarea = overlay.querySelector('#iadeGerekce');
@@ -504,22 +463,22 @@
         }, 50);
     }
 
-    function taslakIptal() {
+    function iptalEt() {
         var overlay = showModal(
             'Formu Iptal Et',
-            '<p style="font-size:14px; color:#e74c3c; margin-bottom:12px; font-weight:600;">Bu islem geri alinamaz.</p>' +
-            '<textarea class="form-control" id="iptalGerekce" rows="3" placeholder="Iptal gerekcenizi yazin..." style="width:100%;"></textarea>',
+            '<p style="font-size:14px; color:#e74c3c; margin-bottom:12px; font-weight:600;">Bu islem geri alinamaz. Form iptal edilecektir.</p>' +
+            '<textarea class="form-control" id="iptalGerekce" rows="3" placeholder="Iptal aciklamanizi yazin (zorunlu)..." style="width:100%;"></textarea>',
             [
                 { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function() {} },
                 { id: 'iptal', label: 'Iptal Et', cls: 'btn-danger', onClick: function() {
                     var gerekce = document.getElementById('iptalGerekce') ? document.getElementById('iptalGerekce').value.trim() : '';
                     if (!gerekce) {
-                        showToast('Iptal gerekcesi zorunludur.', 'error');
+                        showToast('Iptal aciklamasi zorunludur.', 'error');
                         return;
                     }
                     deleteTaslakById(_formId);
-                    simulateMail('Simay Yilmaz (Form Sahibi)', 'DK-IT Iptal Edildi', 'Gerekce: ' + gerekce);
-                    showToast('Form iptal edildi', 'error');
+                    simulateMail('Simay Yilmaz (Form Sahibi)', 'DK-IT Iptal Edildi', 'Form: ' + _formId + ' | Aciklama: ' + gerekce);
+                    showToast('Form iptal edildi — form sahibine bildirim gonderildi', 'error');
                     setTimeout(function() { window.location.href = 'index.html'; }, 1500);
                 }}
             ]
@@ -540,16 +499,18 @@
         }, 50);
     }
 
-    function csvGonder() {
+    function onayla() {
         var formalId = convertToFormalId(_formId);
 
         showModal(
-            'CSV Havuzuna Gonder',
-            '<p style="font-size:14px; color:#495057;">Form <strong>' + formalId + '</strong> olarak CSV havuzuna gonderilecektir. Devam etmek istiyor musunuz?</p>',
+            'Formu Onayla',
+            '<p style="font-size:14px; color:#495057;">Form onaylanacak ve CSV havuzuna dusecektir.</p>' +
+            '<p style="font-size:14px; color:#495057;">Kalici numara: <strong>' + formalId + '</strong></p>' +
+            '<p style="font-size:13px; color:#6c757d;">Taslak listesinden kaldirilacak, CSV sorumlularina bildirim maili gonderilecektir.</p>',
             [
                 { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function() {} },
-                { id: 'gonder', label: 'CSV\'ye Gonder', cls: 'btn-success', onClick: function() {
-                    // Form ID'yi resmi formata donustur
+                { id: 'onayla', label: 'Onayla', cls: 'btn-success', onClick: function() {
+                    // Kalici numara ata, taslak listesinden kaldir
                     var list = getTaslaklar();
                     var idx = list.findIndex(function(t) { return t.id === _formId; });
                     if (idx !== -1) {
@@ -558,8 +519,8 @@
                         saveTaslaklar(list);
                     }
 
-                    simulateMail('CSV Sorumlulari', 'DK-IT CSV Havuzuna Dustu', 'Form: ' + formalId);
-                    showToast('Form CSV havuzuna gonderildi: ' + formalId, 'success');
+                    simulateMail('CSV Sorumlulari', 'DK-IT Onaylandi — CSV Havuzuna Dustu', 'Form: ' + formalId + ' | Onaylayan: Can Aksoy (Bolum Yoneticisi)');
+                    showToast('Form onaylandi: ' + formalId + ' — CSV havuzuna dusuruldu', 'success');
                     setTimeout(function() { window.location.href = 'index.html'; }, 1500);
                 }}
             ]
@@ -592,7 +553,6 @@
             document.getElementById('readonlyBanner').style.display = 'flex';
             // primary butonlari gizle
             document.querySelectorAll('[data-action="primary"]').forEach(function(btn) { btn.style.display = 'none'; });
-            document.getElementById('guncelleBtn').style.display = 'none';
             // Tum form elemanlarini disable et
             document.querySelectorAll('#editableFields input, #editableFields textarea, #editableFields select').forEach(function(el) { el.disabled = true; });
         }

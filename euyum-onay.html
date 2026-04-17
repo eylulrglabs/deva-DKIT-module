@@ -158,20 +158,31 @@
                         </div>
                     </div>
 
-                    <!-- E-Imza -->
+                    <!-- Tanimli Aksiyonlar Ozeti -->
+                    <div class="card" style="margin-bottom:16px;">
+                        <div class="card-header"><h3>Tanimli Aksiyonlar</h3></div>
+                        <div class="card-body">
+                            <p style="font-size:12px; color:#6c757d; margin-bottom:12px;">Onay verildiginde asagidaki aksiyonlar ilgili bolumlere "Kabul Bekliyor" durumunda dagitilacaktir.</p>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Bolum</th><th>Sorumlu</th><th>Hedef Tarih</th><th>Ongorulen Faaliyet</th><th>Zorunlu</th></tr></thead>
+                                    <tbody id="acilisAksiyonTbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stamp Onay -->
                     <div class="card">
                         <div class="card-body">
-                            <div class="signature-box">
-                                <h4>Elektronik Onay</h4>
-                                <div class="form-row">
-                                    <div class="form-group"><label>Kullanici Adi</label><input type="text" class="form-control" placeholder="AD kullanici adiniz"></div>
-                                    <div class="form-group"><label>Sifre</label><input type="password" class="form-control" placeholder="AD sifreniz"></div>
-                                </div>
+                            <div class="stamp-box">
+                                <h4>Elektronik Stamp Onayi</h4>
+                                <p style="font-size:12px; color:#475569;">Sifre gerektirmez. Islem butonuna bastiginizda sisteme ad, tarih/saat ile stamp kaydi olusturulur.</p>
                             </div>
                         </div>
                         <div class="action-bar" id="asama1Bar">
                             <button class="btn btn-outline" data-action="readonly-ok" onclick="window.location.href='index.html'">&#10006; Kapat</button>
-                            <button class="btn btn-danger" data-action="primary" onclick="iadeEt('Acilis onayi iade edildi', 'aksiyon-tanimlama.html')">&#8617; Iade</button>
+                            <button class="btn btn-danger" data-action="primary" onclick="iadeEt('e-Uyum Acilis Onayi iade edildi — CSV Sorumlusuna dondu', 'aksiyon-tanimlama.html')">&#8617; Iade</button>
                             <button class="btn btn-danger" data-action="primary" onclick="iptalEt()">&#10060; Iptal</button>
                             <button class="btn btn-outline" data-action="readonly-ok" onclick="window.print()">&#128424; Yazdir</button>
                             <button class="btn btn-success btn-lg" data-action="primary" style="margin-left:auto;" onclick="acilisOnayla()">&#10004; Onayla</button>
@@ -218,7 +229,7 @@
                         <div class="card-header"><h3>e-Uyum Kapatilmasi Onayi</h3><span class="status status-bekliyor">Onay Bekliyor</span></div>
                         <div class="card-body">
                             <div class="form-row"><div class="form-group"><label>Gecis Tarihi</label><input class="form-control" id="kapatGecis" readonly></div><div class="form-group"><label>Modul</label><input class="form-control" id="kapatModul" readonly></div></div>
-                            <div class="signature-box" style="margin-top:12px;"><h4>Elektronik Onay</h4><div class="form-row"><div class="form-group"><label>Kullanici Adi</label><input type="text" class="form-control" placeholder="AD kullanici adiniz"></div><div class="form-group"><label>Sifre</label><input type="password" class="form-control" placeholder="AD sifreniz"></div></div></div>
+                            <div class="stamp-box" style="margin-top:12px;"><h4>Elektronik Stamp Onayi</h4><p style="font-size:12px; color:#475569;">Sifre gerektirmez. Islem butonuna bastiginizda sisteme ad, tarih/saat ile stamp kaydi olusturulur.</p></div>
                         </div>
                         <div class="action-bar">
                             <button class="btn btn-outline" data-action="readonly-ok" onclick="window.location.href='index.html'">&#10006; Kapat</button>
@@ -251,7 +262,7 @@
                         <div class="card-header"><h3>e-Uyum Kapanis Onayi</h3><span class="status status-bekliyor">Onay Bekliyor</span></div>
                         <div class="card-body">
                             <p style="font-size:14px; color:#495057;">Degisiklik kontrol surecinin son onayi. Onayladiginizda form kapatilacaktir.</p>
-                            <div class="signature-box" style="margin-top:12px;"><h4>Elektronik Onay</h4><div class="form-row"><div class="form-group"><label>Kullanici Adi</label><input type="text" class="form-control" placeholder="AD kullanici adiniz"></div><div class="form-group"><label>Sifre</label><input type="password" class="form-control" placeholder="AD sifreniz"></div></div></div>
+                            <div class="stamp-box" style="margin-top:12px;"><h4>Elektronik Stamp Onayi</h4><p style="font-size:12px; color:#475569;">Sifre gerektirmez. Islem butonuna bastiginizda sisteme ad, tarih/saat ile stamp kaydi olusturulur.</p></div>
                         </div>
                         <div class="action-bar">
                             <button class="btn btn-outline" data-action="readonly-ok" onclick="window.location.href='index.html'">&#10006; Kapat</button>
@@ -285,7 +296,7 @@
         var btns='';butonlar.forEach(function(b){btns+='<button class="btn '+(b.cls||'btn-outline')+'" id="modal_'+b.id+'">'+b.label+'</button>';});
         ov.innerHTML='<div class="modal-box"><h3>'+baslik+'</h3><div>'+html+'</div><div class="modal-actions">'+btns+'</div></div>';
         document.body.appendChild(ov);
-        butonlar.forEach(function(b){ov.querySelector('#modal_'+b.id).onclick=function(){ov.remove();if(b.onClick)b.onClick();};});
+        butonlar.forEach(function(b){ov.querySelector('#modal_'+b.id).onclick=function(){if(b.onClick){var r=b.onClick();if(r===false)return;}ov.remove();};});
         ov.addEventListener('click',function(e){if(e.target===ov)ov.remove();});
         return ov;
     }
@@ -321,10 +332,30 @@
     // ========================================
     function acilisOnayla() {
         var aksiyonlar = getAksiyonlar();
-        aksiyonlar.forEach(function(a) {
-            simulateMail(a.bolum + ' Aksiyon Sorumlusu', 'Aksiyon Formunuz Hazir — DK-IT-DH-2026-0001', 'Hedef: ' + a.hedef_tarih);
+
+        // Tum aksiyonlarin durumunu "Kabul Bekliyor" olarak ayarla
+        aksiyonlar.forEach(function(a, i) {
+            if (a.durum === 'kabul_bekliyor' || !a.durum) {
+                aksiyonlar[i].durum = 'kabul_bekliyor';
+            }
         });
-        showToast('Acilis onayi verildi, aksiyon formlari dagitildi', 'success');
+        localStorage.setItem(AKS_KEY, JSON.stringify(aksiyonlar));
+
+        // Her aksiyon sorumlusuna bildirim maili + link gonder
+        var gonderilen = {};
+        aksiyonlar.forEach(function(a) {
+            var key = a.sorumlu + '_' + a.bolum;
+            if (!gonderilen[key]) {
+                gonderilen[key] = true;
+                simulateMail(
+                    (a.sorumlu || a.bolum + ' Aksiyon Sorumlusu'),
+                    'e-Uyum Acilis Onayi Verildi — Aksiyon Formunuz Hazir',
+                    'DK-IT-DH-2026-0001 | Hedef: ' + a.hedef_tarih + ' | Durum: Kabul Bekliyor'
+                );
+            }
+        });
+
+        showToast('Acilis onayi verildi — aksiyon formlari ilgili bolumlere dagitildi (Durum: Kabul Bekliyor)', 'success');
         setAsama(2);
         setTimeout(function() { updateStepper(2); updateAsama2(); }, 1000);
     }
@@ -364,8 +395,8 @@
     }
 
     function kapatilmasiOnayla() {
-        simulateMail('Mehmet Demir (CSV Sorumlusu)', 'Kapatilmasi Onayi Verildi', '');
-        showToast('Onay verildi', 'success');
+        simulateMail('Mehmet Demir (CSV Sorumlusu)', 'Devreye Alma Onayi Verildi — Kapanisa Gecin', 'e-Uyum Muduru devreye alma onayini vermistir. Simdi "Amaca Ulasildi mi?" sorusunu yanitlayip Kapanis Onayina gonderiniz.');
+        showToast('Devreye alma onayi verildi — CSV Sorumlusuna bildirim gonderildi', 'success');
         setAsama(4);
         setTimeout(function() { updateStepper(4); }, 1000);
     }
@@ -383,8 +414,9 @@
     }
 
     function kapanisOnayla() {
-        simulateMail('Mehmet Demir (CSV Sorumlusu)', 'Kapanis Onayi Verildi — Adim 7\'ye Gecin', '');
-        showToast('Kapanis onayi verildi — Son adima gecebilirsiniz', 'success');
+        simulateMail('Mehmet Demir (CSV Sorumlusu)', 'Kapanis Onayi Verildi — Degisikligi Kapatin', 'e-Uyum Muduru kapanis onayini vermistir. Simdi "Izleme Gerekli mi?" kararini vererek degisikligi kapatabilirsiniz.');
+        simulateMail('Simay Yilmaz (Form Sahibi)', 'DK-IT-DH-2026-0001 Kapanis Onayina Ulasti', 'Degisiklik kontrol sureci son asamasinda. Kapanisa yaklasiliyor.');
+        showToast('Kapanis onayi verildi — CSV Sorumlusuna bildirim gonderildi', 'success');
         document.getElementById('euyumKapanis').style.display = 'none';
         document.getElementById('adim7Banner').style.display = 'flex';
     }
@@ -399,7 +431,7 @@
                 { id: 'v', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
                 { id: 'i', label: 'Iade Et', cls: 'btn-danger', onClick: function() {
                     var g = document.getElementById('iadeG') ? document.getElementById('iadeG').value.trim() : '';
-                    if (!g) { showToast('Gerekce zorunludur.', 'error'); return; }
+                    if (!g) { showToast('Gerekce zorunludur.', 'error'); return false; }
                     simulateMail('Mehmet Demir (CSV Sorumlusu)', mesaj, g);
                     showToast('Form iade edildi', 'warning');
                     setTimeout(function() { window.location.href = yonlendir || 'index.html'; }, 1500);
@@ -419,7 +451,7 @@
                 { id: 'v', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
                 { id: 'i', label: 'Iptal Et', cls: 'btn-danger', onClick: function() {
                     var g = document.getElementById('iptalG') ? document.getElementById('iptalG').value.trim() : '';
-                    if (!g) { showToast('Gerekce zorunludur.', 'error'); return; }
+                    if (!g) { showToast('Gerekce zorunludur.', 'error'); return false; }
                     simulateMail('Mehmet Demir (CSV Sorumlusu)', 'DK-IT Iptal Edildi', g);
                     showToast('Form iptal edildi', 'error');
                     setTimeout(function() { window.location.href = 'index.html'; }, 1500);
@@ -459,7 +491,33 @@
         var asama = getAsama();
         updateStepper(asama);
         if (asama === 2) updateAsama2();
+
+        // Acilis onayi asamasinda aksiyonlari listele
+        renderAcilisAksiyonlar();
     })();
+
+    function renderAcilisAksiyonlar() {
+        var tbody = document.getElementById('acilisAksiyonTbody');
+        if (!tbody) return;
+        var aksiyonlar = getAksiyonlar();
+        if (aksiyonlar.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#adb5bd; padding:20px;">Henuz aksiyon tanimlanmamis</td></tr>';
+            return;
+        }
+        var html = '';
+        aksiyonlar.forEach(function(a) {
+            var faaliyet = (a.ongolunen_faaliyet || '').substring(0, 60);
+            if ((a.ongolunen_faaliyet || '').length > 60) faaliyet += '...';
+            html += '<tr>' +
+                '<td>' + a.bolum + '</td>' +
+                '<td>' + (a.sorumlu || '-') + '</td>' +
+                '<td>' + a.hedef_tarih + '</td>' +
+                '<td style="max-width:200px;">' + faaliyet + '</td>' +
+                '<td>' + (a.zorunlu === 'evet' ? '<span style="color:#e74c3c; font-weight:600;">Evet</span>' : 'Hayir') + '</td>' +
+                '</tr>';
+        });
+        tbody.innerHTML = html;
+    }
     </script>
 </body>
 </html>

@@ -345,10 +345,9 @@
                         <div class="card">
                             <div class="card-header">
                                 <h3>CSV Degerlendirmesi</h3>
-                                <button class="btn btn-info btn-sm" id="guncelleBtn" onclick="toggleCSVEdit()">&#128260; Guncelle</button>
                             </div>
                             <div class="card-body">
-                                <div id="csvEditArea" class="fields-readonly">
+                                <div id="csvEditArea">
 
                                     <!-- 1. Degisiklik Sinifi (dropdown) -->
                                     <div class="form-group">
@@ -412,40 +411,30 @@
                                         <div class="form-hint">Secim zorunlu degildir. Bilgi amacidir.</div>
                                     </div>
 
-                                    <!-- 6. Dokuman Ekle (opsiyonel) -->
+                                    <!-- 6. Dokuman Ekle -->
                                     <div class="form-group">
                                         <label>Dokuman Ekle</label>
-                                        <div class="file-upload" onclick="showToast('Demo: Dosya yukleme simule edildi', 'info')">
+                                        <div class="file-upload" onclick="simulateCSVFileUpload()">
                                             <div class="upload-icon">&#128206;</div>
                                             <p>Dosya sec veya buraya surukle</p>
-                                            <div class="formats">PDF, JPEG, PNG formatinda ekleme yapilabilir</div>
+                                            <div class="formats">PDF, JPEG, PNG — Boyut limiti yoktur</div>
                                         </div>
+                                        <div class="form-hint" style="margin-top:4px;">Her dosya icin tanim bilgisi zorunludur.</div>
+                                        <div id="csvFileList"></div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- E-Imza -->
+                            <!-- Stamp Onay -->
                             <div class="card-body" style="border-top: 1px solid #e9ecef;">
-                                <div class="signature-box">
-                                    <h4>Elektronik Onay</h4>
-                                    <div class="form-row">
-                                        <div class="form-group"><label>Kullanici Adi</label><input type="text" class="form-control" placeholder="AD kullanici adiniz"></div>
-                                        <div class="form-group"><label>Sifre</label><input type="password" class="form-control" placeholder="AD sifreniz"></div>
-                                    </div>
+                                <div class="stamp-box">
+                                    <h4>Elektronik Stamp Onayi</h4>
+                                    <p style="font-size:12px; color:#475569;">Sifre gerektirmez. Islem butonuna bastiginizda sisteme ad, tarih/saat ile stamp kaydi olusturulur.</p>
                                 </div>
                             </div>
 
-                            <!-- Action Bar: Ilk gorunum -->
-                            <div class="action-bar" id="actionBarInitial">
-                                <button class="btn btn-outline" data-action="readonly-ok" onclick="kapat()">&#10006; Kapat</button>
-                                <button class="btn btn-warning" data-action="primary" onclick="kaydet()">&#128190; Kaydet</button>
-                                <button class="btn btn-outline" data-action="readonly-ok" onclick="openDrawer()">&#128340; Durum</button>
-                                <button class="btn btn-outline" data-action="readonly-ok" onclick="window.print()">&#128424; Yazdir</button>
-                                <button class="btn btn-success btn-lg" data-action="primary" style="margin-left:auto;" onclick="bolumlereGonder()">&#10004; Acilis Onayi icin Bolumlere Gonder</button>
-                            </div>
-
-                            <!-- Action Bar: Guncelle sonrasi -->
-                            <div class="action-bar" id="actionBarEdit" style="display:none;">
+                            <!-- Action Bar -->
+                            <div class="action-bar" id="actionBarEdit">
                                 <button class="btn btn-outline" data-action="readonly-ok" onclick="kapat()">&#10006; Kapat</button>
                                 <button class="btn btn-warning" data-action="primary" onclick="kaydet()">&#128190; Kaydet / Kapat</button>
                                 <button class="btn btn-danger" data-action="primary" onclick="iadeEt()">&#8617; Iade</button>
@@ -568,30 +557,41 @@
         label.querySelector('input[type="radio"]').checked = true;
     }
 
-    // ========================================
-    // GUNCELLE TOGGLE
-    // ========================================
-    var _isEditMode = false;
-    function toggleCSVEdit() {
-        _isEditMode = !_isEditMode;
-        var area = document.getElementById('csvEditArea');
-        var btn = document.getElementById('guncelleBtn');
-        var barInit = document.getElementById('actionBarInitial');
-        var barEdit = document.getElementById('actionBarEdit');
+    // Butterfly: Form dogrudan duzenlenebilir acilir
+    var _isEditMode = true;
 
-        if (_isEditMode) {
-            area.classList.remove('fields-readonly');
-            barInit.style.display = 'none';
-            barEdit.style.display = 'flex';
-            btn.innerHTML = '&#128274; Kilitle';
-            btn.classList.remove('btn-info'); btn.classList.add('btn-warning');
-        } else {
-            area.classList.add('fields-readonly');
-            barInit.style.display = 'flex';
-            barEdit.style.display = 'none';
-            btn.innerHTML = '&#128260; Guncelle';
-            btn.classList.remove('btn-warning'); btn.classList.add('btn-info');
-        }
+    // ========================================
+    // DOSYA YUKLEME SIMULASYONU
+    // ========================================
+    var csvUploadedFiles = [];
+    var csvFileCounter = 0;
+    var csvFakeNames = ['degerlendirme_raporu.pdf', 'risk_analizi.pdf', 'ekran_goruntusu.png', 'etki_analizi.jpeg'];
+
+    function simulateCSVFileUpload() {
+        csvFileCounter++;
+        var name = csvFakeNames[(csvFileCounter - 1) % csvFakeNames.length];
+        csvUploadedFiles.push({ id: csvFileCounter, name: name });
+        showToast('Demo: Dosya yukleme simule edildi — ' + name, 'info');
+        renderCSVFileList();
+    }
+
+    function removeCSVFile(id) {
+        csvUploadedFiles = csvUploadedFiles.filter(function(f) { return f.id !== id; });
+        renderCSVFileList();
+    }
+
+    function renderCSVFileList() {
+        var html = '';
+        csvUploadedFiles.forEach(function(f) {
+            html += '<div style="display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #eee;">';
+            html += '<span>&#128196;</span>';
+            html += '<span style="font-size:13px; font-weight:500; min-width:160px;">' + f.name + '</span>';
+            html += '<input type="text" class="form-control" id="csvFileTanim_' + f.id + '" placeholder="Belge tanimi giriniz (zorunlu)..." style="flex:1; font-size:12px; padding:4px 8px;" required>';
+            html += '<span class="required" style="font-size:11px;">*</span>';
+            html += '<button class="btn btn-sm btn-danger" onclick="removeCSVFile(' + f.id + ')" style="padding:2px 8px;">&#10005;</button>';
+            html += '</div>';
+        });
+        document.getElementById('csvFileList').innerHTML = html;
     }
 
     // ========================================
@@ -766,7 +766,6 @@
                 // readonly: form elemanlarini disable, primary butonlari gizle
                 document.querySelectorAll('#csvEditArea input, #csvEditArea textarea, #csvEditArea select').forEach(function(el) { el.disabled = true; });
                 document.querySelectorAll('[data-action="primary"]').forEach(function(btn) { btn.style.display = 'none'; });
-                document.getElementById('guncelleBtn').style.display = 'none';
                 var pc = document.querySelector('.page-content');
                 if (pc) {
                     var banner = document.createElement('div');

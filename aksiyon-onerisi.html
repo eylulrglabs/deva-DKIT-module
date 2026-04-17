@@ -225,13 +225,11 @@
                                     <div>Gonderilme tarihi: <strong id="infoTarih">10.03.2026</strong></div>
                                 </div>
 
-                                <!-- Guncelle section -->
-                                <div class="section-title section-title-with-btn">
+                                <div class="section-title">
                                     <span>Aksiyon Karari</span>
-                                    <button class="btn btn-info btn-sm" id="guncelleBtn" onclick="toggleEdit()">&#128260; Guncelle</button>
                                 </div>
 
-                                <div id="editableArea" class="fields-readonly">
+                                <div id="editableArea">
                                     <!-- Ana Karar Sorusu -->
                                     <div class="form-group">
                                         <label>Bolumunuzun bu degisiklik icin aksiyon almasi gerekiyor mu? <span class="required">*</span></label>
@@ -264,33 +262,29 @@
                                 </div>
                             </div>
 
-                            <!-- E-Imza -->
+                            <!-- Stamp Onay -->
                             <div class="card-body" style="border-top: 1px solid #e9ecef;">
-                                <div class="signature-box">
-                                    <h4>Elektronik Onay</h4>
-                                    <div class="form-row">
-                                        <div class="form-group"><label>Kullanici Adi</label><input type="text" class="form-control" placeholder="AD kullanici adiniz"></div>
-                                        <div class="form-group"><label>Sifre</label><input type="password" class="form-control" placeholder="AD sifreniz"></div>
-                                    </div>
+                                <div class="stamp-box">
+                                    <h4>Elektronik Stamp Onayi</h4>
+                                    <p style="font-size:12px; color:#475569;">Sifre gerektirmez. Onay/Red butonuna bastiginizda sisteme ad, tarih/saat ile stamp kaydi olusturulur.</p>
                                 </div>
                             </div>
 
-                            <!-- Action Bar: Ilk gorunum -->
+                            <!-- Action Bar: Karar secilmeden -->
                             <div class="action-bar" id="actionBarInitial">
                                 <button class="btn btn-outline" data-action="readonly-ok" onclick="kapat()">&#10006; Kapat</button>
-                                <button class="btn btn-info" data-action="primary" onclick="toggleEdit()">&#128260; Guncelle</button>
                                 <button class="btn btn-warning" data-action="primary" onclick="kaydet()">&#128190; Kaydet</button>
                                 <button class="btn btn-outline" data-action="readonly-ok" onclick="window.print()">&#128424; Yazdir</button>
                             </div>
 
-                            <!-- Action Bar: Guncelle sonrasi — Evet secili -->
+                            <!-- Action Bar: Evet secili -->
                             <div class="action-bar" id="actionBarEvet" style="display:none;">
                                 <button class="btn btn-outline" data-action="readonly-ok" onclick="kapat()">&#10006; Kapat</button>
                                 <button class="btn btn-warning" data-action="primary" onclick="kaydet()">&#128190; Kaydet / Kapat</button>
                                 <button class="btn btn-success btn-lg" data-action="primary" style="margin-left:auto;" onclick="onayGonder()">&#10004; Onay</button>
                             </div>
 
-                            <!-- Action Bar: Guncelle sonrasi — Hayir secili -->
+                            <!-- Action Bar: Hayir secili -->
                             <div class="action-bar" id="actionBarHayir" style="display:none;">
                                 <button class="btn btn-outline" data-action="readonly-ok" onclick="kapat()">&#10006; Kapat</button>
                                 <button class="btn btn-warning" data-action="primary" onclick="kaydet()">&#128190; Kaydet / Kapat</button>
@@ -339,7 +333,7 @@
     // ========================================
     var _formId='DK-IT-DH-2026-0001';
     var _decision=null; // 'evet' | 'hayir'
-    var _isEditMode=false;
+    var _isEditMode=true;
     var _currentAO=null;
 
     // ========================================
@@ -354,37 +348,13 @@
     }
 
     function updateActionBar() {
-        if (!_isEditMode) {
-            document.getElementById('actionBarInitial').style.display = 'flex';
-            document.getElementById('actionBarEvet').style.display = 'none';
-            document.getElementById('actionBarHayir').style.display = 'none';
-            return;
-        }
         document.getElementById('actionBarInitial').style.display = 'none';
         document.getElementById('actionBarEvet').style.display = _decision==='evet' ? 'flex' : 'none';
         document.getElementById('actionBarHayir').style.display = _decision==='hayir' ? 'flex' : 'none';
         // Karar secilmediyse initial goster
         if (!_decision) {
             document.getElementById('actionBarInitial').style.display = 'flex';
-            document.getElementById('actionBarInitial').querySelector('.btn-info').style.display = 'none'; // guncelle gizle
         }
-    }
-
-    // ========================================
-    // GUNCELLE TOGGLE
-    // ========================================
-    function toggleEdit() {
-        _isEditMode = !_isEditMode;
-        var area = document.getElementById('editableArea');
-        var btn = document.getElementById('guncelleBtn');
-        if (_isEditMode) {
-            area.classList.remove('fields-readonly');
-            btn.innerHTML = '&#128274; Kilitle'; btn.classList.remove('btn-info'); btn.classList.add('btn-warning');
-        } else {
-            area.classList.add('fields-readonly');
-            btn.innerHTML = '&#128260; Guncelle'; btn.classList.remove('btn-warning'); btn.classList.add('btn-info');
-        }
-        updateActionBar();
     }
 
     // ========================================
@@ -462,7 +432,6 @@
             if (user.role !== 'manager' && user.role !== 'admin') {
                 // readonly: csv, euyum
                 document.getElementById('readonlyBanner').style.display = 'flex';
-                document.getElementById('guncelleBtn').style.display = 'none';
                 document.querySelectorAll('[data-action="primary"]').forEach(function(btn) { btn.style.display = 'none'; });
             }
         }

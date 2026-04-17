@@ -880,7 +880,7 @@ select.form-control {
     border-color: var(--primary);
 }
 
-/* E-imza / Onay Kutusu */
+/* E-imza / Onay Kutusu (legacy) */
 .signature-box {
     border: 2px solid var(--gray-300);
     border-radius: var(--border-radius);
@@ -894,6 +894,99 @@ select.form-control {
     font-weight: 600;
     margin-bottom: 12px;
     color: var(--gray-700);
+}
+
+/* Elektronik Stamp Onay Mekanizmasi */
+.stamp-box {
+    border: 2px solid #3B82F6;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    background: #EFF6FF;
+    margin-top: 12px;
+}
+.stamp-box h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1E40AF;
+}
+.stamp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.stamp-badge.stamp-yukleyen {
+    background: #DBEAFE;
+    color: #1E40AF;
+    border: 1px solid #93C5FD;
+}
+.stamp-badge.stamp-kontrol {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #6EE7B7;
+}
+.stamp-badge.stamp-bekliyor {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+}
+
+/* Audit Log Tablosu */
+.audit-log {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    background: #fff;
+    margin-top: 12px;
+    overflow: hidden;
+}
+.audit-log-header {
+    background: #F1F5F9;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.audit-log-body {
+    max-height: 200px;
+    overflow-y: auto;
+}
+.audit-log-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--gray-100);
+}
+.audit-log-row:last-child { border-bottom: none; }
+.audit-log-row .log-time {
+    color: var(--gray-500);
+    min-width: 120px;
+    font-family: monospace;
+    font-size: 11px;
+}
+.audit-log-row .log-user {
+    font-weight: 600;
+    color: var(--gray-700);
+    min-width: 110px;
+}
+.audit-log-row .log-action {
+    flex: 1;
+    color: var(--gray-600);
+}
+.audit-log-row.log-immutable {
+    background: #FAFAFA;
+    cursor: not-allowed;
+    user-select: none;
 }
 
 /* Utility */

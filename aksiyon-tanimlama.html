@@ -127,7 +127,7 @@
                 <!-- E-Uyum Gonder Bilgi (tum aksiyonlar tamamlandiginda) -->
                 <div class="alert alert-success" id="euyumBanner" style="display:none;">
                     <span>&#10004;</span>
-                    <div>Tum aksiyonlar tamamlandi! Guncelle butonuna basarak "e-Uyum Mudurune Gonder" islemini yapabilirsiniz.</div>
+                    <div>Tum aksiyonlar tamamlandi! "e-Uyum Mudurune Gonder" butonuna basarak islemi tamamlayabilirsiniz.</div>
                 </div>
 
                 <!-- Error Banner -->
@@ -171,7 +171,6 @@
                             <h3>Tum Aksiyon Onerileri</h3>
                             <div style="display:flex;align-items:center;gap:10px;">
                                 <span id="onerilerSayac" style="font-size:13px; color:#6c757d;"></span>
-                                <button class="btn btn-info btn-sm" id="guncelleOnerilerBtn" data-action="primary" onclick="toggleOnerilerEdit()">&#128260; Guncelle</button>
                             </div>
                         </div>
                         <div class="table-container">
@@ -186,14 +185,8 @@
                             <span id="aoPaginationInfo"></span>
                         </div>
 
-                        <!-- Oneriler: Ilk gorunum -->
-                        <div class="action-bar" id="onerilerBarInitial">
-                            <button class="btn btn-outline" data-action="readonly-ok" onclick="window.location.href='index.html'">&#10006; Kapat</button>
-                            <button class="btn btn-outline" data-action="readonly-ok" onclick="window.print()">&#128424; Yazdir</button>
-                        </div>
-
-                        <!-- Oneriler: Guncelle sonrasi -->
-                        <div class="action-bar" id="onerilerBarEdit" style="display:none;">
+                        <!-- Aksiyon Bari -->
+                        <div class="action-bar" id="onerilerBarEdit">
                             <button class="btn btn-outline" onclick="window.location.href='index.html'">&#10006; Kapat</button>
                             <button class="btn btn-warning" onclick="kaydetKapat()">&#128190; Kaydet / Kapat</button>
                             <button class="btn btn-danger" onclick="onerilerIade()">&#8617; Iade</button>
@@ -278,34 +271,15 @@
         butonlar.forEach(function(b) { btns += '<button class="btn ' + (b.cls||'btn-outline') + '" id="modal_' + b.id + '">' + b.label + '</button>'; });
         ov.innerHTML = '<div class="modal-box"><h3>' + baslik + '</h3><div>' + icerikHtml + '</div><div class="modal-actions">' + btns + '</div></div>';
         document.body.appendChild(ov);
-        butonlar.forEach(function(b) { ov.querySelector('#modal_'+b.id).onclick = function() { ov.remove(); if(b.onClick) b.onClick(); }; });
+        butonlar.forEach(function(b) { ov.querySelector('#modal_'+b.id).onclick = function() { if(b.onClick) { var result = b.onClick(); if(result === false) return; } ov.remove(); }; });
         ov.addEventListener('click', function(e) { if(e.target===ov) ov.remove(); });
         return ov;
     }
 
     function simulateMail(a,k,i){console.log('[MAIL] '+a+' | '+k);var c=document.getElementById('toastContainer');var el=document.createElement('div');el.className='toast-msg info';el.style.minWidth='300px';el.innerHTML='<div style="font-size:11px;opacity:0.8;">\u2709 E-posta gonderildi</div><div style="font-size:12px;font-weight:600;">'+a+'</div><div style="font-size:11px;opacity:0.8;">'+(k||'')+'</div>';c.appendChild(el);setTimeout(function(){el.style.animation='toastOut 0.3s ease forwards';setTimeout(function(){el.remove();},300);},3000);}
 
-    // ========================================
-    // ONERILER GUNCELLE MODU
-    // ========================================
-    var _onerilerEditMode = false;
-
-    function toggleOnerilerEdit() {
-        _onerilerEditMode = !_onerilerEditMode;
-        var btn = document.getElementById('guncelleOnerilerBtn');
-        var barInit = document.getElementById('onerilerBarInitial');
-        var barEdit = document.getElementById('onerilerBarEdit');
-        if (_onerilerEditMode) {
-            barInit.style.display = 'none';
-            barEdit.style.display = 'flex';
-            btn.innerHTML = '&#128274; Kilitle'; btn.classList.remove('btn-info'); btn.classList.add('btn-warning');
-        } else {
-            barInit.style.display = 'flex';
-            barEdit.style.display = 'none';
-            btn.innerHTML = '&#128260; Guncelle'; btn.classList.remove('btn-warning'); btn.classList.add('btn-info');
-        }
-        renderOneriler();
-    }
+    // Butterfly: Form dogrudan duzenlenebilir acilir
+    var _onerilerEditMode = true;
 
     function kaydetKapat() {
         showToast('Kaydedildi', 'success');
@@ -323,7 +297,7 @@
                 { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
                 { id: 'iade', label: 'Iade Et', cls: 'btn-danger', onClick: function() {
                     var g = document.getElementById('onerilerIadeGerekce') ? document.getElementById('onerilerIadeGerekce').value.trim() : '';
-                    if (!g) { showToast('Iade gerekcesi zorunludur.', 'error'); return; }
+                    if (!g) { showToast('Iade gerekcesi zorunludur.', 'error'); return false; }
                     simulateMail('Can Aksoy (Bolum Yoneticisi)', 'DK-IT Aksiyon Onerisi Iade Edildi', g);
                     showToast('Form bir onceki asamaya iade edildi', 'warning');
                     setTimeout(function() { window.location.href = 'aksiyon-onerisi.html'; }, 1500);
@@ -347,7 +321,7 @@
                 { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
                 { id: 'iptal', label: 'Iptal Et', cls: 'btn-danger', onClick: function() {
                     var g = document.getElementById('onerilerIptalGerekce') ? document.getElementById('onerilerIptalGerekce').value.trim() : '';
-                    if (!g) { showToast('Iptal gerekcesi zorunludur.', 'error'); return; }
+                    if (!g) { showToast('Iptal gerekcesi zorunludur.', 'error'); return false; }
                     // Ikinci onay popup
                     showModal('Iptal Onaylayin', 'Form iptal edilecektir. Bu islem geri alinamaz. Devam etmek istiyor musunuz?', [
                         { id: 'vazgec2', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
@@ -491,7 +465,7 @@
                 var sorumlu = document.getElementById('mSorumlu') ? document.getElementById('mSorumlu').value : '';
                 var hedef = document.getElementById('mHedefTarih') ? document.getElementById('mHedefTarih').value : '';
                 var faaliyet = document.getElementById('mFaaliyet') ? document.getElementById('mFaaliyet').value.trim() : '';
-                if (!sorumlu || !hedef || !faaliyet) { showToast('Lutfen zorunlu alanlari doldurun (Sorumlu, Hedef Tarih, Ongorulen Faaliyet).', 'error'); return; }
+                if (!sorumlu || !hedef || !faaliyet) { showToast('Lutfen zorunlu alanlari doldurun (Sorumlu, Hedef Tarih, Ongorulen Faaliyet).', 'error'); return false; }
                 var zorunlu = document.querySelector('input[name="mZorunlu"]:checked');
                 var aksiyon = {
                     id: 'AKS-' + _formId + '-' + Date.now(),
@@ -563,6 +537,9 @@
                 var d = durumMap[a.durum] || { cls: 'status-hazirlaniyor', label: a.durum };
                 var durumHtml = '<span class="status ' + d.cls + '">' + d.label + '</span>';
                 if (overdue) durumHtml += ' <span class="status status-iptal">Gecikmis</span>';
+                // SAP kategori etiketi
+                if (a.sap_tipi === 'uyarlama') durumHtml += ' <span style="font-size:10px; background:#FEF3C7; color:#92400E; padding:2px 6px; border-radius:3px; font-weight:600;">SAP Uyarlama</span>';
+                if (a.sap_tipi === 'gelistirme') durumHtml += ' <span style="font-size:10px; background:#DBEAFE; color:#1E40AF; padding:2px 6px; border-radius:3px; font-weight:600;">SAP Gelistirme</span>';
 
                 var islem = '<button class="btn btn-sm btn-outline" onclick="openAksiyonDetail(\'' + a.id + '\')">Ac</button>';
                 if (isManager && a.durum === 'bolum_yoneticisi_onayinda') {
@@ -663,8 +640,11 @@
     // AKSIYON ISLEMLERI
     // ========================================
     function aksiyonKabulEt(id) {
+        var aks = getAksiyonlar().find(function(a) { return a.id === id; });
         updateAksiyon(id, { durum: 'islem_bekliyor' });
-        showToast('Aksiyon kabul edildi, tamamlamaniz bekleniyor', 'info');
+        showToast('Aksiyon kabul edildi — Durum: Islem Bekliyor', 'info');
+        // Ilgili bolum yoneticisine bildirim maili
+        simulateMail('Can Aksoy (Bolum Yoneticisi)', 'Aksiyon Kabul Edildi — ' + id, (aks ? aks.sorumlu : '') + ' aksiyonu kabul etti. Islem bekleniyor.');
         renderAksiyonlar(); updateProgress(); openAksiyonDetail(id);
     }
 
@@ -689,21 +669,41 @@
     }
 
     function bolumYonIade(id) {
-        showModal('Aksiyon Iade', '<p>Iade gerekcenizi yazin:</p><textarea class="form-control" id="byIadeGerekce" rows="2" style="width:100%;"></textarea>', [
+        var aks = getAksiyonlar().find(function(a) { return a.id === id; });
+        var ov = showModal('Aksiyon Iade',
+            '<p>Iade gerekcenizi yazin:</p><textarea class="form-control" id="byIadeGerekce" rows="3" style="width:100%;" placeholder="Iade aciklamasi zorunludur..."></textarea>', [
             { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
             { id: 'iade', label: 'Iade Et', cls: 'btn-danger', onClick: function() {
-                updateAksiyon(id, { durum: 'islem_bekliyor' });
-                simulateMail('Aksiyon Sahibi', 'Aksiyon Iade Edildi', '');
-                showToast('Aksiyon iade edildi', 'warning');
+                var g = document.getElementById('byIadeGerekce') ? document.getElementById('byIadeGerekce').value.trim() : '';
+                if (!g) { showToast('Iade aciklamasi zorunludur.', 'error'); return false; }
+                updateAksiyon(id, { durum: 'islem_bekliyor', yon_iade_aciklama: g });
+                simulateMail((aks ? aks.sorumlu : 'Aksiyon Sorumlusu'), 'Aksiyon Iade Edildi — Duzeltme Bekleniyor', 'Iade Gerekcesi: ' + g);
+                showToast('Aksiyon iade edildi — Aksiyon Sorumlusuna bildirim gonderildi', 'warning');
                 renderAksiyonlar(); updateProgress();
             }}
         ]);
+        setTimeout(function() {
+            var btn = ov.querySelector('#modal_iade'), ta = ov.querySelector('#byIadeGerekce');
+            if (btn && ta) { btn.disabled=true; btn.style.opacity='0.5'; ta.addEventListener('input', function() { var h=ta.value.trim().length>0; btn.disabled=!h; btn.style.opacity=h?'1':'0.5'; }); }
+        }, 50);
     }
 
     // ========================================
     // CSV BELGE KONTROL PANELI
     // ========================================
+    var _csvKontrolStampDone = false;
+
+    function getCSVUserName() {
+        var u = window.dkitUser;
+        return (u && u.name) ? u.name : 'Mehmet Demir';
+    }
+    function getTimestamp() {
+        var d = new Date();
+        return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    }
+
     function csvKontrolPanel(aksId) {
+        _csvKontrolStampDone = false;
         var aks = getAksiyonlar().find(function(a) { return a.id === aksId; });
         if (!aks) return;
         var panel = document.getElementById('aksiyonDetail');
@@ -712,10 +712,14 @@
         if (aks.dokuman_uretildi === 'evet') {
             docsHtml = '<div style="margin-bottom:16px;">' +
                 '<div style="font-size:12px; font-weight:600; color:#1a5276; margin-bottom:8px;">Yuklenen Belgeler</div>' +
-                '<div class="doc-upload-row"><span>&#128196;</span><span class="fname">belge_v1.pdf</span><span style="font-size:11px;color:#6c757d;">245 KB</span>' +
-                '<span class="status status-csv-havuzunda" style="font-size:10px;">Aksiyon Sahibi Onayladi</span>' +
-                '<button class="btn btn-sm btn-outline" onclick="showToast(\'Demo: Belge onizleme\',\'info\')">&#128065; Goruntule</button></div>' +
-                '</div>';
+                '<table style="width:100%; font-size:13px; border-collapse:collapse; border:1px solid #dee2e6; border-radius:6px;">' +
+                '<thead><tr style="background:#f8f9fa;"><th style="padding:8px; text-align:left;">Dosya Adi</th><th style="padding:8px;">Yukleyen Onayi</th><th style="padding:8px;">Kontrol Eden Onayi</th><th style="padding:8px;">Islem</th></tr></thead>' +
+                '<tbody>' +
+                '<tr><td style="padding:8px;">&#128196; belge_v1.pdf</td>' +
+                '<td style="padding:8px;"><span class="stamp-badge stamp-yukleyen">Yukleyen Onayi</span><br><span style="font-size:10px;color:#6c757d;">' + (aks.sorumlu||'Ali Korkmaz') + '</span></td>' +
+                '<td style="padding:8px;" id="csvKontrolStampTd_' + aksId + '"><span class="stamp-badge stamp-bekliyor">Kontrol Bekleniyor</span></td>' +
+                '<td style="padding:8px;"><button class="btn btn-sm btn-success" id="csvKontrolStampBtn_' + aksId + '" onclick="csvKontrolStamp(\'' + aksId + '\',\'belge_v1.pdf\')">Stamp ile Onayla</button></td>' +
+                '</tr></tbody></table></div>';
         } else {
             docsHtml = '<div style="margin-bottom:16px; padding:12px; background:#fff8e1; border:1px solid #ffe082; border-radius:6px; font-size:13px; color:#6d4c00;">' +
                 '&#9888; Aksiyon sahibi dokuman uretilmedigini belirtmistir.</div>';
@@ -736,48 +740,132 @@
         // Gerceklesen faaliyet
         html += '<div class="form-group"><label>Gerceklesen Faaliyet</label><textarea class="form-control" rows="2" readonly>' + (aks.gerceklesen_faaliyet||'-') + '</textarea></div>';
 
-        // Belgeler
+        // Belgeler + Kontrol Eden Onayi tablosu
         html += docsHtml;
 
-        // SAP Asama Kontrol Paneli (SAP kategorisi icin)
-        var aktifKategori = localStorage.getItem('dkit_aktif_kategori') || '';
-        if (aktifKategori === 'SAP') {
+        // SAP Asama Kontrol Paneli — aksiyonun kendi kategorisine gore
+        var aktifKategori = (aks.kategori || aks.sap_tipi || localStorage.getItem('dkit_aktif_kategori') || '');
+        var isSapUyarlama = aktifKategori === 'SAP-Uyarlama' || aktifKategori === 'SAP' || aktifKategori === 'uyarlama';
+        var isSapGelistirme = aktifKategori === 'SAP-Gelistirme' || aktifKategori === 'gelistirme';
+        if (isSapUyarlama) {
             html += '<div style="border:2px solid #F59E0B; border-radius:8px; padding:16px; margin-bottom:16px; background:#fffbeb;">' +
-                '<h4 style="font-size:14px; font-weight:700; color:#92400e; margin-bottom:12px;">&#128203; SAP Asama Kontrol Paneli</h4>' +
-                '<table style="width:100%; font-size:13px; border-collapse:collapse;">' +
-                '<thead><tr style="background:#fef3c7;"><th style="padding:8px; text-align:left;">Asama</th><th style="padding:8px;">Yuklenen Dosya</th><th style="padding:8px;">Kontrol</th><th style="padding:8px;">Iade</th></tr></thead>' +
-                '<tbody>' +
-                '<tr id="sapRow1" style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px;">Ek-1 Uyarlama (QA Oncesi)</td><td style="padding:8px;"><a href="#" onclick="showToast(\'Demo: Dosya indir\',\'info\');return false;">uyarlama_ekran.docx</a></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-success" onclick="sapCsvOnayla(1,\'' + aksId + '\')">&#10004; Onayla</button></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-danger" onclick="sapCsvIade(1,\'' + aksId + '\')">&#8617; Iade</button></td></tr>' +
-                '<tr id="sapRow2" style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px;">Ek-2 QA Tasima</td><td style="padding:8px;"><a href="#" onclick="showToast(\'Demo: Dosya indir\',\'info\');return false;">qa_tasima_ekran.docx</a></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-success" onclick="sapCsvOnayla(2,\'' + aksId + '\')">&#10004; Onayla</button></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-danger" onclick="sapCsvIade(2,\'' + aksId + '\')">&#8617; Iade</button></td></tr>' +
-                '<tr id="sapRow3" style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px;">Request Tanimi</td><td style="padding:8px;"><a href="#" onclick="showToast(\'Demo: Dosya indir\',\'info\');return false;">request_tanimi.pdf</a></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-success" onclick="sapCsvOnayla(3,\'' + aksId + '\')">&#10004; Onayla</button></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-danger" onclick="sapCsvIade(3,\'' + aksId + '\')">&#8617; Iade</button></td></tr>' +
-                '<tr id="sapRow4" style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px;">Ek-3 PRD Tasima</td><td style="padding:8px;"><a href="#" onclick="showToast(\'Demo: Dosya indir\',\'info\');return false;">prd_tasima_ekran.docx</a></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-success" onclick="sapCsvOnayla(4,\'' + aksId + '\')">&#10004; Onayla</button></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-danger" onclick="sapCsvIade(4,\'' + aksId + '\')">&#8617; Iade</button></td></tr>' +
-                '<tr id="sapRow5"><td style="padding:8px;">Ek-4 Canli Uyarlama</td><td style="padding:8px;"><a href="#" onclick="showToast(\'Demo: Dosya indir\',\'info\');return false;">canli_sistem_uyarlama.docx</a></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-success" onclick="sapCsvOnayla(5,\'' + aksId + '\')">&#10004; Onayla</button></td>' +
-                '<td style="padding:8px; text-align:center;"><button class="btn btn-sm btn-danger" onclick="sapCsvIade(5,\'' + aksId + '\')">&#8617; Iade</button></td></tr>' +
-                '</tbody></table></div>';
+                '<h4 style="font-size:14px; font-weight:700; color:#92400e; margin-bottom:4px;">&#128203; SAP Uyarlama — Asama Bazli Kontrol</h4>' +
+                '<p style="font-size:11px; color:#92400e; margin-bottom:16px;">Her asamada iade edilebilir; iade nedeni zorunludur. Tum islemler audit trail\'e islenir.</p>';
+
+            // Asama 1: QA Oncesi
+            html += '<div class="card" style="margin-bottom:10px;" id="sapStageCtrl1">' +
+                '<div class="card-header"><h3 style="font-size:13px;">Asama 1 — QA Oncesi</h3><span class="status status-bekliyor" id="sapCtrlStatus1">Kontrol Bekleniyor</span></div>' +
+                '<div class="card-body">' +
+                '<div style="font-size:12px; margin-bottom:8px;"><strong>Kontrol:</strong> Ek-1 Word formatinda mi? Ekran goruntusu request tanimiyla uyumlu mu?</div>' +
+                '<div class="doc-upload-row" style="margin-bottom:10px;"><span>&#128196;</span><span class="fname">uyarlama_ekran_goruntusu.docx</span><span style="font-size:11px;color:#6c757d;">Word</span>' +
+                '<button class="btn btn-sm btn-outline" onclick="showToast(\'Demo: Belge onizleme\',\'info\')">&#128065; Goruntule</button></div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn btn-sm btn-success" onclick="sapCsvOnayla(1,\'' + aksId + '\')">&#10004; QA Tasima Onayi</button>' +
+                '<button class="btn btn-sm btn-danger" onclick="sapCsvIade(1,\'' + aksId + '\')">&#8617; Iade</button></div>' +
+                '</div></div>';
+
+            // Asama 2: QA Tasima Sonrasi
+            html += '<div class="card" style="margin-bottom:10px; opacity:0.4; pointer-events:none;" id="sapStageCtrl2">' +
+                '<div class="card-header"><h3 style="font-size:13px;">Asama 2 — QA Tasima Sonrasi</h3><span class="status status-hazirlaniyor" id="sapCtrlStatus2">Bekliyor</span></div>' +
+                '<div class="card-body">' +
+                '<div style="font-size:12px; margin-bottom:8px;"><strong>Kontrol:</strong> Ek-2 yuklenmi ve format uygun mu? Request tanimi QA tasimasiyla uyumlu mu?</div>' +
+                '<div class="doc-upload-row" style="margin-bottom:6px;"><span>&#128196;</span><span class="fname">qa_tasima_ekran_goruntusu.pdf</span><span style="font-size:11px;color:#6c757d;">PDF</span>' +
+                '<button class="btn btn-sm btn-outline" onclick="showToast(\'Demo: Belge onizleme\',\'info\')">&#128065; Goruntule</button></div>' +
+                '<div class="doc-upload-row" style="margin-bottom:10px;"><span>&#128221;</span><span class="fname">Request Tanimi (metin)</span><span style="font-size:11px;color:#6c757d;">Form ici alan</span></div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn btn-sm btn-success" onclick="sapCsvOnayla(2,\'' + aksId + '\')">&#10004; PRD Tasima Onayi</button>' +
+                '<button class="btn btn-sm btn-danger" onclick="sapCsvIade(2,\'' + aksId + '\')">&#8617; Iade</button></div>' +
+                '</div></div>';
+
+            // Asama 3: PRD Sonrasi
+            html += '<div class="card" style="opacity:0.4; pointer-events:none;" id="sapStageCtrl3">' +
+                '<div class="card-header"><h3 style="font-size:13px;">Asama 3 — PRD Sonrasi</h3><span class="status status-hazirlaniyor" id="sapCtrlStatus3">Bekliyor</span></div>' +
+                '<div class="card-body">' +
+                '<div style="font-size:12px; margin-bottom:8px;"><strong>Kontrol:</strong> Ek-3 ve Ek-4 yuklenmi mi? Ek-4 Word formatinda mi? Canli sistem goruntusu tutarli mi?</div>' +
+                '<div class="doc-upload-row" style="margin-bottom:6px;"><span>&#128196;</span><span class="fname">prd_tasima_ekran_goruntusu.pdf</span><span style="font-size:11px;color:#6c757d;">PDF</span>' +
+                '<button class="btn btn-sm btn-outline" onclick="showToast(\'Demo: Belge onizleme\',\'info\')">&#128065; Goruntule</button></div>' +
+                '<div class="doc-upload-row" style="margin-bottom:10px;"><span>&#128196;</span><span class="fname">canli_sistem_uyarlama.docx</span><span style="font-size:11px;color:#6c757d;">Word</span>' +
+                '<button class="btn btn-sm btn-outline" onclick="showToast(\'Demo: Belge onizleme\',\'info\')">&#128065; Goruntule</button></div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn btn-sm btn-success" onclick="sapCsvOnayla(3,\'' + aksId + '\')">&#10004; Aksiyon Kapatma Onayi</button>' +
+                '<button class="btn btn-sm btn-danger" onclick="sapCsvIade(3,\'' + aksId + '\')">&#8617; Iade</button></div>' +
+                '</div></div>';
+
+            html += '</div>';
+        } else if (isSapGelistirme) {
+            html += '<div style="border:2px solid #3B82F6; border-radius:8px; padding:16px; margin-bottom:16px; background:#eff6ff;">' +
+                '<h4 style="font-size:14px; font-weight:700; color:#1e40af; margin-bottom:4px;">&#128203; SAP Gelistirme — Asama Bazli Kontrol</h4>' +
+                '<p style="font-size:11px; color:#1e40af; margin-bottom:16px;">Her asamada iade edilebilir; iade nedeni zorunludur. Tum islemler audit trail\'e islenir.</p>';
+
+            // Asama 1: QA Oncesi
+            html += '<div class="card" style="margin-bottom:10px;" id="sapStageCtrl1">' +
+                '<div class="card-header"><h3 style="font-size:13px;">Asama 1 — QA Oncesi</h3><span class="status status-bekliyor" id="sapCtrlStatus1">Kontrol Bekleniyor</span></div>' +
+                '<div class="card-body">' +
+                '<div style="font-size:12px; margin-bottom:8px;"><strong>Kontrol:</strong> URS ve FS guncel revizyonda mi?</div>' +
+                '<div class="doc-upload-row" style="margin-bottom:6px;"><span>&#128196;</span><span class="fname">URS_kullanici_gereksinim.docx</span><span style="font-size:11px;color:#6c757d;">Word/PDF</span></div>' +
+                '<div class="doc-upload-row" style="margin-bottom:10px;"><span>&#128196;</span><span class="fname">FS_fonksiyonel_spec.docx</span><span style="font-size:11px;color:#6c757d;">Word/PDF</span></div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn btn-sm btn-success" onclick="sapCsvOnayla(1,\'' + aksId + '\')">&#10004; QA Tasima Onayi</button>' +
+                '<button class="btn btn-sm btn-danger" onclick="sapCsvIade(1,\'' + aksId + '\')">&#8617; Iade</button></div>' +
+                '</div></div>';
+
+            // Asama 2: QA Tasima Sonrasi
+            html += '<div class="card" style="margin-bottom:10px; opacity:0.4; pointer-events:none;" id="sapStageCtrl2">' +
+                '<div class="card-header"><h3 style="font-size:13px;">Asama 2 — QA Tasima Sonrasi</h3><span class="status status-hazirlaniyor" id="sapCtrlStatus2">Bekliyor</span></div>' +
+                '<div class="card-body">' +
+                '<div style="font-size:12px; margin-bottom:8px;"><strong>Kontrol:</strong> Ek-1 QA tasima ekran goruntusu uygun mu?</div>' +
+                '<div class="doc-upload-row" style="margin-bottom:10px;"><span>&#128196;</span><span class="fname">qa_tasima_ekran_goruntusu.pdf</span><span style="font-size:11px;color:#6c757d;">PDF/JPG/PNG</span></div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn btn-sm btn-success" onclick="sapCsvOnayla(2,\'' + aksId + '\')">&#10004; PRD Oncesi Asamaya Gec</button>' +
+                '<button class="btn btn-sm btn-danger" onclick="sapCsvIade(2,\'' + aksId + '\')">&#8617; Iade</button></div>' +
+                '</div></div>';
+
+            // Asama 3: PRD Oncesi
+            html += '<div class="card" style="margin-bottom:10px; opacity:0.4; pointer-events:none;" id="sapStageCtrl3">' +
+                '<div class="card-header"><h3 style="font-size:13px;">Asama 3 — PRD Oncesi</h3><span class="status status-hazirlaniyor" id="sapCtrlStatus3">Bekliyor</span></div>' +
+                '<div class="card-body">' +
+                '<div style="font-size:12px; margin-bottom:8px;"><strong>Kontrol:</strong> OQ ve DS dokumanlari uygun mu?</div>' +
+                '<div class="doc-upload-row" style="margin-bottom:6px;"><span>&#128196;</span><span class="fname">OQ_operasyonel_kalifikasyon.pdf</span><span style="font-size:11px;color:#6c757d;">Word/PDF</span></div>' +
+                '<div class="doc-upload-row" style="margin-bottom:10px;"><span>&#128196;</span><span class="fname">DS_tasarim_spec.docx</span><span style="font-size:11px;color:#6c757d;">Word/PDF</span></div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn btn-sm btn-success" onclick="sapCsvOnayla(3,\'' + aksId + '\')">&#10004; PRD Tasima Onayi</button>' +
+                '<button class="btn btn-sm btn-danger" onclick="sapCsvIade(3,\'' + aksId + '\')">&#8617; Iade</button></div>' +
+                '</div></div>';
+
+            // Asama 4: PRD Tasima Sonrasi
+            html += '<div class="card" style="opacity:0.4; pointer-events:none;" id="sapStageCtrl4">' +
+                '<div class="card-header"><h3 style="font-size:13px;">Asama 4 — PRD Tasima Sonrasi</h3><span class="status status-hazirlaniyor" id="sapCtrlStatus4">Bekliyor</span></div>' +
+                '<div class="card-body">' +
+                '<div style="font-size:12px; margin-bottom:8px;"><strong>Kontrol:</strong> Ek-2 PRD tasima ekran goruntusu uygun mu?</div>' +
+                '<div class="doc-upload-row" style="margin-bottom:10px;"><span>&#128196;</span><span class="fname">prd_tasima_ekran_goruntusu.pdf</span><span style="font-size:11px;color:#6c757d;">PDF/JPG/PNG</span></div>' +
+                '<div style="display:flex; gap:8px;">' +
+                '<button class="btn btn-sm btn-success" onclick="sapCsvOnayla(4,\'' + aksId + '\')">&#10004; Aksiyon Kapatma Onayi</button>' +
+                '<button class="btn btn-sm btn-danger" onclick="sapCsvIade(4,\'' + aksId + '\')">&#8617; Iade</button></div>' +
+                '</div></div>';
+
+            html += '</div>';
         }
+
+        // Stamp Onay Bilgi Kutusu
+        html += '<div class="stamp-box" style="margin-bottom:16px;">' +
+            '<h4>Kontrol Eden Onayi — Stamp Mekanizmasi</h4>' +
+            '<p style="font-size:12px; color:#475569; margin-bottom:4px;">Kullanici adi / sifre gerektirmez. Stamp ile onayladiginizda ad, tarih/saat ve belge adi log\'a kaydedilir.</p>' +
+            '<p style="font-size:11px; color:#94a3b8;">Yukleyen Onayi ve Kontrol Eden Onayi iki ayri stamp kaydi olarak tutulur. Tum stamp kayitlari audit trail\'de gorunur; hicbir kullanici silemez veya degistiremez.</p>' +
+            '</div>';
+
+        // Audit Log
+        html += '<div class="audit-log" style="margin-bottom:16px;">' +
+            '<div class="audit-log-header">&#128209; Onay Log Kayitlari <span style="font-weight:400; color:#94a3b8;">(degistirilemez / silinemez)</span></div>' +
+            '<div class="audit-log-body" id="csvAuditLog_' + aksId + '">' +
+            '<div class="audit-log-row log-immutable"><span class="log-time">' + getTimestamp() + '</span><span class="log-user">' + (aks.sorumlu||'Ali Korkmaz') + '</span><span class="log-action">Belge yuklendi — belge_v1.pdf</span></div>' +
+            '<div class="audit-log-row log-immutable"><span class="log-time">' + getTimestamp() + '</span><span class="log-user">' + (aks.sorumlu||'Ali Korkmaz') + '</span><span class="log-action">Yukleyen Onayi (Stamp) — belge_v1.pdf</span></div>' +
+            '</div></div>';
 
         // Aciklama girisi
         html += '<div class="form-group"><label>CSV Kontrolu Aciklamasi</label>' +
             '<textarea class="form-control" id="csvKontrolAciklama" rows="3" placeholder="Belge kontrolune iliskin aciklamanizi yaziniz..."></textarea></div>';
 
-        // E-Imza
-        html += '<div style="border:1px solid #dee2e6; border-radius:6px; padding:16px; margin-bottom:16px; background:#fafbfc;">' +
-            '<h4 style="font-size:14px; font-weight:600; margin-bottom:12px; color:#1a5276;">Elektronik Onay</h4>' +
-            '<div class="form-row">' +
-            '<div class="form-group"><label>Kullanici Adi</label><input type="text" class="form-control" id="csvKontrolUser" placeholder="AD kullanici adiniz"></div>' +
-            '<div class="form-group"><label>Sifre</label><input type="password" class="form-control" id="csvKontrolPass" placeholder="AD sifreniz"></div>' +
-            '</div></div>';
-
-        // Aksiyon Bari: Kapat, Kaydet ve Kapat, Onay, Iade, Iptal, Yazdir
+        // Aksiyon Bari
         html += '<div class="action-bar">' +
             '<button class="btn btn-outline" onclick="closeAksiyonDetail()">&#10006; Kapat</button>' +
             '<button class="btn btn-warning" onclick="csvKontrolKaydet(\'' + aksId + '\')">&#128190; Kaydet ve Kapat</button>' +
@@ -792,38 +880,98 @@
         panel.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // --- CSV Kontrol: Kaydet ve Kapat ---
-    // --- SAP Asama Onay/Iade ---
-    function sapCsvOnayla(rowNum, aksId) {
-        var row = document.getElementById('sapRow' + rowNum);
-        if (row) {
-            row.style.background = '#d1fae5';
-            row.querySelectorAll('button').forEach(function(b) { b.style.display = 'none'; });
-            var td = row.querySelectorAll('td');
-            if (td[2]) td[2].innerHTML = '<span style="color:#27ae60; font-weight:600;">&#10004; Onaylandi</span>';
-            if (td[3]) td[3].innerHTML = '';
+    // --- Kontrol Eden Onayi Stamp ---
+    function csvKontrolStamp(aksId, docName) {
+        var user = getCSVUserName();
+        var ts = getTimestamp();
+        _csvKontrolStampDone = true;
+
+        // Stamp badge guncelle
+        var td = document.getElementById('csvKontrolStampTd_' + aksId);
+        if (td) td.innerHTML = '<span class="stamp-badge stamp-kontrol">Kontrol Eden Onayi</span><br><span style="font-size:10px;color:#6c757d;">' + user + ' — ' + ts + '</span>';
+
+        // Buton guncelle
+        var btn = document.getElementById('csvKontrolStampBtn_' + aksId);
+        if (btn) { btn.parentElement.innerHTML = '<span style="color:#27ae60; font-size:12px; font-weight:600;">Tamamlandi</span>'; }
+
+        // Audit log'a ekle
+        var logBody = document.getElementById('csvAuditLog_' + aksId);
+        if (logBody) {
+            var row = document.createElement('div');
+            row.className = 'audit-log-row log-immutable';
+            row.innerHTML = '<span class="log-time">' + ts + '</span><span class="log-user">' + user + '</span><span class="log-action">Kontrol Eden Onayi (Stamp) — ' + docName + '</span>';
+            logBody.appendChild(row);
         }
-        simulateMail('Aksiyon Sahibi', 'SAP Dokuman Onaylandi — Asama ' + rowNum);
-        showToast('SAP dokuman asama ' + rowNum + ' onaylandi', 'success');
+        showToast('Kontrol Eden Onayi stamp kaydi olusturuldu', 'success');
     }
 
-    function sapCsvIade(rowNum, aksId) {
-        showModal('SAP Dokuman Iade — Asama ' + rowNum,
-            '<p>Iade nedenini yaziniz:</p><textarea class="form-control" id="sapIadeNeden" rows="3" placeholder="Iade nedeni..." style="width:100%;"></textarea>', [
+    // --- SAP Asama Bazli Onay/Iade ---
+    function sapCsvOnayla(stageNum, aksId) {
+        var aks = getAksiyonlar().find(function(a) { return a.id === aksId; });
+        var stageCard = document.getElementById('sapStageCtrl' + stageNum);
+        var statusEl = document.getElementById('sapCtrlStatus' + stageNum);
+
+        if (stageCard) {
+            stageCard.querySelectorAll('button').forEach(function(b) { b.style.display = 'none'; });
+            var infoDiv = document.createElement('div');
+            infoDiv.style.cssText = 'padding:8px 12px; background:#d1fae5; border-radius:6px; color:#065f46; font-size:12px; font-weight:600;';
+            infoDiv.textContent = '✓ Onaylandi — ' + getCSVUserName() + ' | ' + getTimestamp();
+            stageCard.querySelector('.card-body').appendChild(infoDiv);
+        }
+        if (statusEl) { statusEl.textContent = 'Onaylandi'; statusEl.className = 'status status-csv-havuzunda'; }
+
+        // Sonraki asamayi ac
+        var nextStage = document.getElementById('sapStageCtrl' + (stageNum + 1));
+        if (nextStage) {
+            nextStage.style.opacity = '1';
+            nextStage.style.pointerEvents = 'auto';
+            var nextStatus = document.getElementById('sapCtrlStatus' + (stageNum + 1));
+            if (nextStatus) { nextStatus.textContent = 'Kontrol Bekleniyor'; nextStatus.className = 'status status-bekliyor'; }
+        }
+
+        // Audit log
+        var logBody = document.querySelector('[id^="csvAuditLog_"]');
+        if (logBody) {
+            var r = document.createElement('div');
+            r.className = 'audit-log-row log-immutable';
+            r.innerHTML = '<span class="log-time">' + getTimestamp() + '</span><span class="log-user">' + getCSVUserName() + '</span><span class="log-action">SAP Asama ' + stageNum + ' Onaylandi (Stamp)</span>';
+            logBody.appendChild(r);
+        }
+        simulateMail((aks ? aks.sorumlu : 'Aksiyon Sorumlusu'), 'SAP Asama ' + stageNum + ' Onaylandi — Bir sonraki asamaya gecildi');
+        showToast('SAP Asama ' + stageNum + ' onaylandi', 'success');
+    }
+
+    function sapCsvIade(stageNum, aksId) {
+        var aks = getAksiyonlar().find(function(a) { return a.id === aksId; });
+        showModal('SAP Asama ' + stageNum + ' — Iade',
+            '<p>Iade nedenini yaziniz. Request tanimi duzenlenebilir, belge guncellenebilir.</p>' +
+            '<textarea class="form-control" id="sapIadeNeden" rows="3" placeholder="Iade nedeni zorunludur..." style="width:100%;"></textarea>', [
             { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
             { id: 'gonder', label: 'Iade Et', cls: 'btn-danger', onClick: function() {
                 var neden = document.getElementById('sapIadeNeden') ? document.getElementById('sapIadeNeden').value.trim() : '';
-                if (!neden) { showToast('Iade nedeni zorunludur.', 'error'); return; }
-                var row = document.getElementById('sapRow' + rowNum);
-                if (row) {
-                    row.style.background = '#fef2f2';
-                    row.querySelectorAll('button').forEach(function(b) { b.style.display = 'none'; });
-                    var td = row.querySelectorAll('td');
-                    if (td[2]) td[2].innerHTML = '<span style="color:#e74c3c; font-weight:600;">&#10005; Iade Edildi</span>';
-                    if (td[3]) td[3].innerHTML = '<div style="font-size:11px;color:#991b1b;margin-top:4px;">' + neden + '</div>';
+                if (!neden) { showToast('Iade nedeni zorunludur.', 'error'); return false; }
+                var stageCard = document.getElementById('sapStageCtrl' + stageNum);
+                var statusEl = document.getElementById('sapCtrlStatus' + stageNum);
+
+                if (stageCard) {
+                    stageCard.querySelectorAll('button').forEach(function(b) { b.style.display = 'none'; });
+                    var infoDiv = document.createElement('div');
+                    infoDiv.style.cssText = 'padding:8px 12px; background:#fef2f2; border-radius:6px; color:#991b1b; font-size:12px;';
+                    infoDiv.innerHTML = '<strong>Iade Edildi</strong> — ' + getCSVUserName() + ' | ' + getTimestamp() + '<br><span style="font-size:11px;">Neden: ' + neden + '</span>';
+                    stageCard.querySelector('.card-body').appendChild(infoDiv);
                 }
-                simulateMail('Aksiyon Sahibi', 'SAP Dokuman Iade Edildi — Asama ' + rowNum + ': ' + neden);
-                showToast('SAP dokuman asama ' + rowNum + ' iade edildi', 'warning');
+                if (statusEl) { statusEl.textContent = 'Iade Edildi'; statusEl.className = 'status status-iade'; }
+
+                // Audit log
+                var logBody = document.querySelector('[id^="csvAuditLog_"]');
+                if (logBody) {
+                    var r = document.createElement('div');
+                    r.className = 'audit-log-row log-immutable';
+                    r.innerHTML = '<span class="log-time">' + getTimestamp() + '</span><span class="log-user">' + getCSVUserName() + '</span><span class="log-action">SAP Asama ' + stageNum + ' Iade — ' + neden + '</span>';
+                    logBody.appendChild(r);
+                }
+                simulateMail((aks ? aks.sorumlu : 'Aksiyon Sorumlusu'), 'SAP Asama ' + stageNum + ' Iade Edildi — Belge guncellenebilir', 'Iade Nedeni: ' + neden);
+                showToast('SAP Asama ' + stageNum + ' iade edildi — Aksiyon Sorumlusuna bildirim gonderildi', 'warning');
             }}
         ]);
     }
@@ -833,27 +981,56 @@
         closeAksiyonDetail();
     }
 
-    // --- CSV Kontrol: Onay ---
+    // --- CSV Kontrol: Onay (stamp tabanlı, şifre gerekmez) ---
     function csvKontrolOnay(aksId) {
-        var user = document.getElementById('csvKontrolUser');
-        var pass = document.getElementById('csvKontrolPass');
-        if (!user || !user.value.trim() || !pass || !pass.value.trim()) {
-            showToast('Onay icin kullanici adi ve sifre zorunludur.', 'error'); return;
+        var aks = getAksiyonlar().find(function(a) { return a.id === aksId; });
+
+        // Belge varsa stamp kontrolu
+        if (aks && aks.dokuman_uretildi === 'evet' && !_csvKontrolStampDone) {
+            showToast('Onaylamadan once yuklenen belgeyi Stamp ile onaylamaniz gerekmektedir.', 'error');
+            return;
         }
 
-        showModal('Aksiyon Onay', '<p>Bu aksiyonu onaylamak istediginize emin misiniz?</p>', [
+        showModal('Aksiyon Onay',
+            '<p>Bu aksiyonu onaylamak istediginize emin misiniz?</p>' +
+            '<div style="margin-top:12px; padding:10px; background:#DBEAFE; border-radius:6px; font-size:12px;">' +
+            '<strong>Stamp Kaydi:</strong> ' + getCSVUserName() + ' | ' + getTimestamp() + ' | Aksiyon Onay</div>', [
             { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
             { id: 'onayla', label: 'Onayla', cls: 'btn-success', onClick: function() {
-                var aks = getAksiyonlar().find(function(a) { return a.id === aksId; });
                 updateAksiyon(aksId, { durum: 'tamamlandi', dokuman_onaylandi: true, csv_aciklama: (document.getElementById('csvKontrolAciklama')||{}).value||'' });
                 simulateMail((aks ? aks.sorumlu : 'Aksiyon Sahibi'), 'Aksiyonunuz CSV Sorumlusu Tarafindan Onaylandi', 'Aksiyon: ' + aksId);
                 showToast('Aksiyon onaylandi — aksiyon sahibine bilgi maili gonderildi', 'success');
                 closeAksiyonDetail(); renderAksiyonlar(); updateProgress();
+
+                // Tum aksiyonlar tamamlandi mi kontrol et
+                checkTumAksiyonlarTamamlandi();
             }}
         ]);
     }
 
-    // --- CSV Kontrol: Iade (aciklama zorunlu) ---
+    // --- Tum aksiyonlar tamamlandi mi → Devreye Alma adimini ac ---
+    function checkTumAksiyonlarTamamlandi() {
+        var aksiyonlar = getAksiyonlar();
+        var total = aksiyonlar.length;
+        var done = aksiyonlar.filter(function(a) { return a.durum === 'tamamlandi'; }).length;
+        if (total > 0 && done === total) {
+            setTimeout(function() {
+                showModal('Tum Aksiyonlar Tamamlandi!',
+                    '<div class="alert alert-success" style="margin:0;"><span>&#10004;</span><div>' +
+                    '<strong>Tum aksiyonlar basariyla onaylandi.</strong><br>' +
+                    'Devreye Alma adimi acildi. e-Uyum sayfasindan surece devam edebilirsiniz.' +
+                    '</div></div>', [
+                    { id: 'tamam', label: 'e-Uyum Sayfasina Git', cls: 'btn-success', onClick: function() {
+                        window.location.href = 'euyum-onay.html';
+                    }},
+                    { id: 'kapat', label: 'Kapat', cls: 'btn-outline', onClick: function(){} }
+                ]);
+            }, 500);
+            simulateMail('Mehmet Demir (CSV Sorumlusu)', 'Tum Aksiyonlar Tamamlandi — Devreye Alma Adimi Acildi');
+        }
+    }
+
+    // --- CSV Kontrol: Iade (aciklama zorunlu, sifre gerekmez) ---
     function csvKontrolIade(aksId) {
         var aciklama = (document.getElementById('csvKontrolAciklama')||{}).value||'';
         if (!aciklama.trim()) {
@@ -864,25 +1041,19 @@
         }
         document.getElementById('csvKontrolAciklama').classList.remove('invalid');
 
-        var user = document.getElementById('csvKontrolUser');
-        var pass = document.getElementById('csvKontrolPass');
-        if (!user || !user.value.trim() || !pass || !pass.value.trim()) {
-            showToast('Iade icin kullanici adi ve sifre zorunludur.', 'error'); return;
-        }
-
         showModal('Aksiyon Iade', '<p>Bu aksiyonu bir onceki asamaya iade etmek istediginize emin misiniz?</p><p style="font-size:13px;color:#6c757d;"><strong>Aciklama:</strong> ' + aciklama + '</p>', [
             { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
             { id: 'iade', label: 'Iade Et', cls: 'btn-danger', onClick: function() {
                 var aks = getAksiyonlar().find(function(a) { return a.id === aksId; });
                 updateAksiyon(aksId, { durum: 'islem_bekliyor', csv_iade_aciklama: aciklama });
                 simulateMail((aks ? aks.sorumlu : 'Aksiyon Sorumlusu'), 'Aksiyonunuz CSV Sorumlusu Tarafindan Iade Edildi — Duzeltme Bekleniyor', 'Iade Gerekcesi: ' + aciklama);
-                showToast('Aksiyon iade edildi — aksiyon sorumlusuna bilgi maili gonderildi', 'warning');
+                showToast('Aksiyon iade edildi — aksiyon sorumlusuna bildirim gonderildi, 6. adima donuyor', 'warning');
                 closeAksiyonDetail(); renderAksiyonlar(); updateProgress();
             }}
         ]);
     }
 
-    // --- CSV Kontrol: Iptal (aciklama zorunlu) ---
+    // --- CSV Kontrol: Iptal (aciklama zorunlu, sifre gerekmez) ---
     function csvKontrolIptal(aksId) {
         var aciklama = (document.getElementById('csvKontrolAciklama')||{}).value||'';
         if (!aciklama.trim()) {
@@ -892,12 +1063,6 @@
             return;
         }
         document.getElementById('csvKontrolAciklama').classList.remove('invalid');
-
-        var user = document.getElementById('csvKontrolUser');
-        var pass = document.getElementById('csvKontrolPass');
-        if (!user || !user.value.trim() || !pass || !pass.value.trim()) {
-            showToast('Iptal icin kullanici adi ve sifre zorunludur.', 'error'); return;
-        }
 
         showModal('Aksiyon Iptal', '<p style="color:#e74c3c; font-weight:600;">Bu islem geri alinamaz.</p><p>Bu aksiyonu iptal etmek istediginize emin misiniz?</p><p style="font-size:13px;color:#6c757d;"><strong>Aciklama:</strong> ' + aciklama + '</p>', [
             { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function(){} },
@@ -1047,9 +1212,54 @@
                 { id: 'AKS-010', formId: 'DK-IT-DH-2026-0003', bolum: 'IT', hedef_tarih: '2026-05-05', ongolunen_faaliyet: 'Ag topolojisi dokumantasyonunun guncellenmesi', gerceklesen_faaliyet: null, dokuman_uretildi: null, durum: 'islem_bekliyor', zorunlu: 'hayir', sorumlu: 'Hakan Celik', dokuman_onaylandi: false },
                 // DK-IT-DH-2026-0007 aksiyonlari
                 { id: 'AKS-011', formId: 'DK-IT-DH-2026-0007', bolum: 'IT', hedef_tarih: '2026-04-18', ongolunen_faaliyet: 'Yedekleme politikasinin revize edilmesi ve yeni backup schedule olusturulmasi', gerceklesen_faaliyet: null, dokuman_uretildi: null, durum: 'bolum_yoneticisi_onayinda', zorunlu: 'evet', sorumlu: 'Emre Sahin', dokuman_onaylandi: false },
-                { id: 'AKS-012', formId: 'DK-IT-DH-2026-0007', bolum: 'IT', hedef_tarih: '2026-05-20', ongolunen_faaliyet: 'Disaster recovery testi planlanmasi ve uygulanmasi', gerceklesen_faaliyet: null, dokuman_uretildi: null, durum: 'kabul_bekliyor', zorunlu: 'evet', sorumlu: 'Ali Korkmaz', dokuman_onaylandi: false }
+                { id: 'AKS-012', formId: 'DK-IT-DH-2026-0007', bolum: 'IT', hedef_tarih: '2026-05-20', ongolunen_faaliyet: 'Disaster recovery testi planlanmasi ve uygulanmasi', gerceklesen_faaliyet: null, dokuman_uretildi: null, durum: 'kabul_bekliyor', zorunlu: 'evet', sorumlu: 'Ali Korkmaz', dokuman_onaylandi: false },
+
+                // ===== SAP UYARLAMA ORNEKLERI (DK-IT-DH-2026-0004) =====
+                { id: 'AKS-SAP-U1', formId: 'DK-IT-DH-2026-0004', bolum: 'IT', hedef_tarih: '2026-05-10', kategori: 'SAP-Uyarlama',
+                  ongolunen_faaliyet: 'SAP MM modulu depo lokasyon yapilandirmasi — Yeni depo lokasyonlari tanimi ve stok yonetim parametreleri uyarlamasi',
+                  gerceklesen_faaliyet: 'QA ortaminda uyarlama tamamlandi. Ek-1 ekran goruntusu yuklendi, QA tasimasi yapildi.', dokuman_uretildi: 'evet',
+                  durum: 'csv_onayinda', zorunlu: 'evet', sorumlu: 'Ali Korkmaz', dokuman_onaylandi: false,
+                  sap_asama: 2, sap_tipi: 'uyarlama' },
+                { id: 'AKS-SAP-U2', formId: 'DK-IT-DH-2026-0004', bolum: 'IT', hedef_tarih: '2026-05-20', kategori: 'SAP-Uyarlama',
+                  ongolunen_faaliyet: 'SAP SD modulu fiyatlandirma proseduru uyarlamasi — Yeni iskonto kalemleri ve fiyat belirleme sartlari tanimlama',
+                  gerceklesen_faaliyet: 'Uyarlama yapildi, Ek-1 Word belgesi hazirlandi.', dokuman_uretildi: 'evet',
+                  durum: 'csv_onayinda', zorunlu: 'evet', sorumlu: 'Hakan Celik', dokuman_onaylandi: false,
+                  sap_asama: 1, sap_tipi: 'uyarlama' },
+                { id: 'AKS-SAP-U3', formId: 'DK-IT-DH-2026-0004', bolum: 'Kalite', hedef_tarih: '2026-05-25', kategori: 'SAP-Uyarlama',
+                  ongolunen_faaliyet: 'SAP QM modulu muayene plani yapilandirmasi — Hammadde giris muayene planlari ve kalite bildirim tipleri uyarlamasi',
+                  gerceklesen_faaliyet: null, dokuman_uretildi: null,
+                  durum: 'islem_bekliyor', zorunlu: 'evet', sorumlu: 'Fatma Celik', dokuman_onaylandi: false,
+                  sap_asama: 0, sap_tipi: 'uyarlama' },
+
+                // ===== SAP GELISTIRME ORNEKLERI (DK-IT-DH-2026-0005) =====
+                { id: 'AKS-SAP-G1', formId: 'DK-IT-DH-2026-0005', bolum: 'IT', hedef_tarih: '2026-05-15', kategori: 'SAP-Gelistirme',
+                  ongolunen_faaliyet: 'SAP ABAP — Ozel barkod okuyucu RF ekrani gelistirmesi (WM modulu entegrasyonu)',
+                  gerceklesen_faaliyet: 'URS ve FS dokumanlari hazirlandi, QA ortamina tasindi. Ek-1 QA tasima goruntusu yuklendi.', dokuman_uretildi: 'evet',
+                  durum: 'csv_onayinda', zorunlu: 'evet', sorumlu: 'Emre Sahin', dokuman_onaylandi: false,
+                  sap_asama: 2, sap_tipi: 'gelistirme' },
+                { id: 'AKS-SAP-G2', formId: 'DK-IT-DH-2026-0005', bolum: 'IT', hedef_tarih: '2026-05-30', kategori: 'SAP-Gelistirme',
+                  ongolunen_faaliyet: 'SAP ABAP — Ozel rapor gelistirmesi: Depo stok hareket analiz raporu (ALV Grid)',
+                  gerceklesen_faaliyet: 'URS ve FS tamamlandi.', dokuman_uretildi: 'evet',
+                  durum: 'csv_onayinda', zorunlu: 'evet', sorumlu: 'Ali Korkmaz', dokuman_onaylandi: false,
+                  sap_asama: 1, sap_tipi: 'gelistirme' },
+                { id: 'AKS-SAP-G3', formId: 'DK-IT-DH-2026-0005', bolum: 'IT', hedef_tarih: '2026-06-10', kategori: 'SAP-Gelistirme',
+                  ongolunen_faaliyet: 'SAP Fiori — Ozel onay uygulamasi gelistirmesi (Satin alma talep onay workflow)',
+                  gerceklesen_faaliyet: null, dokuman_uretildi: null,
+                  durum: 'islem_bekliyor', zorunlu: 'evet', sorumlu: 'Hakan Celik', dokuman_onaylandi: false,
+                  sap_asama: 0, sap_tipi: 'gelistirme' }
             ];
             saveAksiyonlar(seedAks);
+        }
+
+        // SAP onerileri seed
+        var aoList = getAO();
+        if (!aoList.find(function(o) { return o.formId === 'DK-IT-DH-2026-0004'; })) {
+            aoList.push(
+                { id: 'AO-0004-IT', formId: 'DK-IT-DH-2026-0004', bolum: 'IT', durum: 'onaylandi', yanitlayan: 'Can Aksoy', aksiyon_onerisi: 'SAP MM/SD/QM modulleri uyarlama degisiklikleri icin aksiyonlar tanimlanmalidir.', red_gerekce: null, tarih: '2026-03-20T09:00:00' },
+                { id: 'AO-0004-Kalite', formId: 'DK-IT-DH-2026-0004', bolum: 'Kalite', durum: 'onaylandi', yanitlayan: 'Fatma Celik', aksiyon_onerisi: 'QM modulu muayene plani yapilandirmasi icin aksiyon gereklidir.', red_gerekce: null, tarih: '2026-03-20T10:00:00' },
+                { id: 'AO-0005-IT', formId: 'DK-IT-DH-2026-0005', bolum: 'IT', durum: 'onaylandi', yanitlayan: 'Can Aksoy', aksiyon_onerisi: 'SAP ABAP ve Fiori gelistirme aksiyonlari tanimlanmalidir. URS/FS/OQ/DS dokumantasyon sureci zorunludur.', red_gerekce: null, tarih: '2026-03-22T09:00:00' }
+            );
+            saveAO(aoList);
         }
 
         renderOneriler();

@@ -172,14 +172,11 @@
                             </div>
                         </div>
 
-                        <!-- E-Imza -->
+                        <!-- Stamp Onay -->
                         <div class="card-body" style="border-top: 1px solid #e9ecef;">
-                            <div class="signature-box">
-                                <h4>Elektronik Onay</h4>
-                                <div class="form-row">
-                                    <div class="form-group"><label>Kullanici Adi</label><input type="text" class="form-control" placeholder="AD kullanici adiniz"></div>
-                                    <div class="form-group"><label>Sifre</label><input type="password" class="form-control" placeholder="AD sifreniz"></div>
-                                </div>
+                            <div class="stamp-box">
+                                <h4>Elektronik Stamp Onayi</h4>
+                                <p style="font-size:12px; color:#475569;">Sifre gerektirmez. Islem butonuna bastiginizda sisteme ad, tarih/saat ile stamp kaydi olusturulur.</p>
                             </div>
                         </div>
 
@@ -277,7 +274,7 @@
         var btns='';butonlar.forEach(function(b){btns+='<button class="btn '+(b.cls||'btn-outline')+'" id="modal_'+b.id+'">'+b.label+'</button>';});
         ov.innerHTML='<div class="modal-box"><h3>'+baslik+'</h3><div>'+html+'</div><div class="modal-actions">'+btns+'</div></div>';
         document.body.appendChild(ov);
-        butonlar.forEach(function(b){ov.querySelector('#modal_'+b.id).onclick=function(){ov.remove();if(b.onClick)b.onClick();};});
+        butonlar.forEach(function(b){ov.querySelector('#modal_'+b.id).onclick=function(){if(b.onClick){var r=b.onClick();if(r===false)return;}ov.remove();};});
         ov.addEventListener('click',function(e){if(e.target===ov)ov.remove();});
     }
     function simulateMail(a,k,i){console.log('[MAIL] '+a+' | '+k);var c=document.getElementById('toastContainer');var el=document.createElement('div');el.className='toast-msg info';el.style.minWidth='300px';el.innerHTML='<div style="font-size:11px;opacity:0.8;">\u2709 E-posta gonderildi</div><div style="font-size:12px;font-weight:600;">'+a+'</div><div style="font-size:11px;opacity:0.8;">'+(k||'')+'</div>';c.appendChild(el);setTimeout(function(){el.style.animation='toastOut 0.3s ease forwards';setTimeout(function(){el.remove();},300);},3000);}
@@ -372,32 +369,56 @@
             '<p><strong>Form:</strong> DK-IT-DH-2026-0001</p>' +
             '<p><strong>Kapatma tarihi:</strong> ' + bugun + '</p>' +
             '<p><strong>Izleme:</strong> ' + izlemeText + '</p>' +
-            '<p style="color:#e74c3c; font-weight:600; margin-top:12px;">Bu islem geri alinamaz. Form arsivlenecek.</p>',
+            '<p style="color:#e74c3c; font-weight:600; margin-top:12px;">Bu islem geri alinamaz. Form arsivlenecek ve salt okunur olacak.</p>',
             [
                 { id: 'vazgec', label: 'Vazgec', cls: 'btn-outline', onClick: function() {} },
                 { id: 'kapat', label: 'Evet, Kapat', cls: 'btn-success', onClick: function() {
-                    // Tum ilgili kisilere mail
-                    var kisiler = ['Simay Yilmaz (Form Sahibi)', 'Can Aksoy (Bolum Yoneticisi)', 'Mehmet Demir (CSV Sorumlusu)', 'Zeynep Arslan (e-Uyum Muduru)'];
-                    kisiler.forEach(function(k) { simulateMail(k, 'DK-IT Kapatildi — DK-IT-DH-2026-0001', 'Degisiklik basariyla tamamlandi.'); });
-
-                    showToast('DK-IT basariyla kapatildi', 'success');
-
                     var user = window.dkitUser;
                     var userName = user ? user.name : 'Mehmet Demir';
 
+                    // Surecteki tum kisilere bildirim maili
+                    var kisiler = [
+                        'Simay Yilmaz (Form Sahibi)',
+                        'Can Aksoy (Bolum Yoneticisi)',
+                        'Mehmet Demir (CSV Sorumlusu)',
+                        'Zeynep Arslan (e-Uyum Muduru)',
+                        'Ali Korkmaz (Aksiyon Sorumlusu)',
+                        'Hakan Celik (Aksiyon Sorumlusu)',
+                        'Fatma Celik (Aksiyon Sorumlusu)'
+                    ];
+                    kisiler.forEach(function(k) {
+                        simulateMail(k, 'DK-IT Kapatildi — DK-IT-DH-2026-0001', 'Degisiklik basariyla tamamlandi. Form salt okunur — denetim izi korunur.');
+                    });
+
+                    // Kapanis durumunu localStorage'a kaydet
+                    localStorage.setItem('dkit_form_kapandi', JSON.stringify({
+                        formId: 'DK-IT-DH-2026-0001',
+                        kapatmaTarihi: bugun,
+                        kapatan: userName,
+                        izleme: _izlemeKarar,
+                        izlemeTarihi: _izlemeKarar === 'evet' ? (document.getElementById('izlemeTarihi').value || '') : null,
+                        timestamp: new Date().toISOString()
+                    }));
+
+                    showToast('DK-IT basariyla kapatildi — surecteki tum kisilere bildirim gonderildi', 'success');
+
                     // Kapandi gorunumune gec
                     setTimeout(function() {
-                        document.getElementById('activeView').style.display = 'none';
-                        document.getElementById('closedView').style.display = 'block';
-                        document.getElementById('closedDate').textContent = bugun;
-                        document.getElementById('closedUser').textContent = userName;
-                        document.getElementById('ozetKapanma').textContent = bugun;
-                        document.getElementById('atClosedDate').textContent = new Date().toLocaleString('tr-TR');
-                        document.getElementById('atClosedUser').textContent = userName;
+                        showClosedView(bugun, userName);
                     }, 2000);
                 }}
             ]
         );
+    }
+
+    function showClosedView(bugun, userName) {
+        document.getElementById('activeView').style.display = 'none';
+        document.getElementById('closedView').style.display = 'block';
+        document.getElementById('closedDate').textContent = bugun;
+        document.getElementById('closedUser').textContent = userName;
+        document.getElementById('ozetKapanma').textContent = bugun;
+        document.getElementById('atClosedDate').textContent = new Date().toLocaleString('tr-TR');
+        document.getElementById('atClosedUser').textContent = userName;
     }
 
     // ========================================
@@ -405,6 +426,18 @@
     // ========================================
     (function() {
         var user = window.dkitUser;
+
+        // Kapanis durumu kontrolu — daha once kapatildiysa direkt salt okunur gorunum
+        var kapandiData = localStorage.getItem('dkit_form_kapandi');
+        if (kapandiData) {
+            try {
+                var data = JSON.parse(kapandiData);
+                if (data.formId === 'DK-IT-DH-2026-0001') {
+                    showClosedView(data.kapatmaTarihi, data.kapatan);
+                    return;
+                }
+            } catch(e) {}
+        }
 
         // Rol kontrolu: sadece csv (ve admin) islem yapabilir
         if (user && user.role !== 'csv' && user.role !== 'admin') {

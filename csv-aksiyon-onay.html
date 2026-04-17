@@ -115,50 +115,156 @@
                                     <tr>
                                         <th>Dosya Adi</th>
                                         <th>Aciklama</th>
-                                        <th>Yukleyen Onayi</th>
-                                        <th>Kontrol Eden Onayi</th>
+                                        <th>Yukleyen Onayi (Stamp)</th>
+                                        <th>Kontrol Eden Onayi (Stamp)</th>
                                         <th>Islem</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
+                                    <tr id="docRow1">
                                         <td>&#128196; sunucu_kurulum_raporu.pdf</td>
                                         <td>Sunucu kurulum ve test raporu</td>
-                                        <td><span class="status status-csv-havuzunda">Onaylandi</span><br><span style="font-size:10px;color:#6c757d;">Ali Korkmaz - 10.04.2026</span></td>
-                                        <td><span class="status status-onayda">Bekliyor</span></td>
-                                        <td><button class="btn btn-sm btn-success">&#10004; Kontrol Edildi</button></td>
+                                        <td><span class="stamp-badge stamp-yukleyen">Yukleyen Onayi</span><br><span style="font-size:10px;color:#6c757d;">Ali Korkmaz — 10.04.2026 09:15:22</span></td>
+                                        <td id="doc1KontrolTd"><span class="stamp-badge stamp-bekliyor">Kontrol Bekleniyor</span></td>
+                                        <td><button class="btn btn-sm btn-success" onclick="kontrolStamp('doc1', 'sunucu_kurulum_raporu.pdf')">Stamp ile Onayla</button></td>
                                     </tr>
                                     <tr>
                                         <td>&#128196; yuk_testi_sonuclari.png</td>
                                         <td>Yuk testi sonuc ekran goruntusu</td>
-                                        <td><span class="status status-csv-havuzunda">Onaylandi</span><br><span style="font-size:10px;color:#6c757d;">Ali Korkmaz - 10.04.2026</span></td>
-                                        <td><span class="status status-csv-havuzunda">Onaylandi</span><br><span style="font-size:10px;color:#6c757d;">Mehmet Demir - 12.04.2026</span></td>
-                                        <td><span class="text-success">Tamamlandi</span></td>
+                                        <td><span class="stamp-badge stamp-yukleyen">Yukleyen Onayi</span><br><span style="font-size:10px;color:#6c757d;">Ali Korkmaz — 10.04.2026 09:18:45</span></td>
+                                        <td><span class="stamp-badge stamp-kontrol">Kontrol Eden Onayi</span><br><span style="font-size:10px;color:#6c757d;">Mehmet Demir — 12.04.2026 14:30:10</span></td>
+                                        <td><span class="text-success" style="font-size:12px;">Tamamlandi</span></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <!-- Kontrol Onay Kutusu -->
-                        <div class="signature-box mt-2">
-                            <h4>Dokuman Kontrol Onayi</h4>
-                            <div class="form-group">
-                                <label>Aciklama</label>
-                                <textarea class="form-control" rows="2" placeholder="Kontrol edilen dokuman icin aciklama giriniz..."></textarea>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label>Kullanici Adi</label>
-                                    <input type="text" class="form-control" placeholder="AD kullanici adiniz">
+                        <!-- Stamp Onay Bilgi Kutusu -->
+                        <div class="stamp-box" style="margin-top:12px;">
+                            <h4>Kontrol Eden Onayi — Stamp Mekanizmasi</h4>
+                            <p style="font-size:12px; color:#475569; margin-bottom:8px;">Sifre gerektirmez. Kontrol ettiginiz belge icin stamp butonuna basin. Ad, tarih/saat ve belge adi otomatik olarak log'a kaydedilir. Bu kayitlar degistirilemez ve silinemez.</p>
+                            <p style="font-size:11px; color:#94a3b8;">21 CFR Part 11 ve EU GMP Annex 11 uyumu: Yukleyen Onayi ve Kontrol Eden Onayi iki ayri stamp kaydi olarak tutulur.</p>
+                        </div>
+
+                        <!-- Audit Log -->
+                        <div class="audit-log" style="margin-top:12px;">
+                            <div class="audit-log-header">&#128209; Onay Log Kayitlari <span style="font-weight:400; color:#94a3b8;">(degistirilemez / silinemez)</span></div>
+                            <div class="audit-log-body" id="csvAuditLogBody">
+                                <div class="audit-log-row log-immutable">
+                                    <span class="log-time">10.04.2026 09:15:22</span>
+                                    <span class="log-user">Ali Korkmaz</span>
+                                    <span class="log-action">Belge yuklendi — sunucu_kurulum_raporu.pdf</span>
                                 </div>
-                                <div class="form-group">
-                                    <label>Sifre</label>
-                                    <input type="password" class="form-control" placeholder="AD sifreniz">
+                                <div class="audit-log-row log-immutable">
+                                    <span class="log-time">10.04.2026 09:16:01</span>
+                                    <span class="log-user">Ali Korkmaz</span>
+                                    <span class="log-action">Yukleyen Onayi (Stamp) — sunucu_kurulum_raporu.pdf</span>
+                                </div>
+                                <div class="audit-log-row log-immutable">
+                                    <span class="log-time">10.04.2026 09:18:45</span>
+                                    <span class="log-user">Ali Korkmaz</span>
+                                    <span class="log-action">Belge yuklendi — yuk_testi_sonuclari.png</span>
+                                </div>
+                                <div class="audit-log-row log-immutable">
+                                    <span class="log-time">10.04.2026 09:19:30</span>
+                                    <span class="log-user">Ali Korkmaz</span>
+                                    <span class="log-action">Yukleyen Onayi (Stamp) — yuk_testi_sonuclari.png</span>
+                                </div>
+                                <div class="audit-log-row log-immutable">
+                                    <span class="log-time">12.04.2026 14:30:10</span>
+                                    <span class="log-user">Mehmet Demir</span>
+                                    <span class="log-action">Kontrol Eden Onayi (Stamp) — yuk_testi_sonuclari.png</span>
                                 </div>
                             </div>
-                            <div class="d-flex gap-1">
-                                <button class="btn btn-success btn-sm">&#10004; Dokumani Onayla</button>
-                                <button class="btn btn-danger btn-sm">&#10060; Dokumani Reddet</button>
+                        </div>
+
+                        <!-- SAP Request Onay Akisi -->
+                        <div id="sapRequestOnayPanel" style="margin-top:16px;">
+                            <div class="section-title" style="color:#f39c12; border-bottom-color:#f39c12;">SAP Request Onay Akisi</div>
+                            <div style="border:2px solid #F59E0B; border-radius:8px; padding:16px; background:#fffbeb; margin-bottom:16px;">
+                                <p style="font-size:12px; color:#92400e; margin-bottom:12px;">SAP kategorisi secilmis aksiyonlar icin asama bazli belge kontrolu yapiniz. Her asamada "Uygun" veya "Uygun degil" secimi zorunludur.</p>
+
+                                <!-- Asama kontrol karti -->
+                                <div class="card" style="margin-bottom:10px;" id="sapOnayStage1">
+                                    <div class="card-header">
+                                        <h3 style="font-size:13px;">Asama 1 — QA Oncesi Belge Kontrolu</h3>
+                                        <span class="status status-bekliyor" id="sapOnayStage1Status">Kontrol Bekleniyor</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div style="display:flex; gap:10px; margin-bottom:10px;">
+                                            <div class="radio-option" style="flex:1; padding:10px; border:2px solid #dee2e6; border-radius:6px; cursor:pointer; text-align:center;" onclick="sapOnaySelect(1,'uygun')">
+                                                <input type="radio" name="sapOnay1" value="uygun" style="margin-right:6px;">
+                                                <strong style="color:#27ae60;">Uygun</strong>
+                                                <div style="font-size:11px; color:#6c757d;">QA Tasima Onayina gecilir</div>
+                                            </div>
+                                            <div class="radio-option" style="flex:1; padding:10px; border:2px solid #dee2e6; border-radius:6px; cursor:pointer; text-align:center;" onclick="sapOnaySelect(1,'uygun_degil')">
+                                                <input type="radio" name="sapOnay1" value="uygun_degil" style="margin-right:6px;">
+                                                <strong style="color:#e74c3c;">Uygun Degil</strong>
+                                                <div style="font-size:11px; color:#6c757d;">Iade edilir</div>
+                                            </div>
+                                        </div>
+                                        <div id="sapOnayIade1" style="display:none;">
+                                            <div class="form-group">
+                                                <label>Iade Nedeni <span class="required">*</span></label>
+                                                <textarea class="form-control" id="sapIadeNeden1" rows="2" placeholder="Iade nedenini belirtiniz (zorunlu)..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card" style="margin-bottom:10px; opacity:0.4; pointer-events:none;" id="sapOnayStage2">
+                                    <div class="card-header">
+                                        <h3 style="font-size:13px;">Asama 2 — QA Tasima Sonrasi Belge Kontrolu</h3>
+                                        <span class="status status-hazirlaniyor" id="sapOnayStage2Status">Bekliyor</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div style="display:flex; gap:10px; margin-bottom:10px;">
+                                            <div class="radio-option" style="flex:1; padding:10px; border:2px solid #dee2e6; border-radius:6px; cursor:pointer; text-align:center;" onclick="sapOnaySelect(2,'uygun')">
+                                                <input type="radio" name="sapOnay2" value="uygun" style="margin-right:6px;">
+                                                <strong style="color:#27ae60;">Uygun</strong>
+                                                <div style="font-size:11px; color:#6c757d;">PRD Tasima Onayina gecilir</div>
+                                            </div>
+                                            <div class="radio-option" style="flex:1; padding:10px; border:2px solid #dee2e6; border-radius:6px; cursor:pointer; text-align:center;" onclick="sapOnaySelect(2,'uygun_degil')">
+                                                <input type="radio" name="sapOnay2" value="uygun_degil" style="margin-right:6px;">
+                                                <strong style="color:#e74c3c;">Uygun Degil</strong>
+                                                <div style="font-size:11px; color:#6c757d;">Iade edilir</div>
+                                            </div>
+                                        </div>
+                                        <div id="sapOnayIade2" style="display:none;">
+                                            <div class="form-group">
+                                                <label>Iade Nedeni <span class="required">*</span></label>
+                                                <textarea class="form-control" id="sapIadeNeden2" rows="2" placeholder="Iade nedenini belirtiniz (zorunlu)..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card" style="margin-bottom:10px; opacity:0.4; pointer-events:none;" id="sapOnayStage3">
+                                    <div class="card-header">
+                                        <h3 style="font-size:13px;">Asama 3 — PRD Sonrasi Belge Kontrolu</h3>
+                                        <span class="status status-hazirlaniyor" id="sapOnayStage3Status">Bekliyor</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div style="display:flex; gap:10px; margin-bottom:10px;">
+                                            <div class="radio-option" style="flex:1; padding:10px; border:2px solid #dee2e6; border-radius:6px; cursor:pointer; text-align:center;" onclick="sapOnaySelect(3,'uygun')">
+                                                <input type="radio" name="sapOnay3" value="uygun" style="margin-right:6px;">
+                                                <strong style="color:#27ae60;">Uygun</strong>
+                                                <div style="font-size:11px; color:#6c757d;">Aksiyon kapatma onayina gecilir</div>
+                                            </div>
+                                            <div class="radio-option" style="flex:1; padding:10px; border:2px solid #dee2e6; border-radius:6px; cursor:pointer; text-align:center;" onclick="sapOnaySelect(3,'uygun_degil')">
+                                                <input type="radio" name="sapOnay3" value="uygun_degil" style="margin-right:6px;">
+                                                <strong style="color:#e74c3c;">Uygun Degil</strong>
+                                                <div style="font-size:11px; color:#6c757d;">Iade edilir</div>
+                                            </div>
+                                        </div>
+                                        <div id="sapOnayIade3" style="display:none;">
+                                            <div class="form-group">
+                                                <label>Iade Nedeni <span class="required">*</span></label>
+                                                <textarea class="form-control" id="sapIadeNeden3" rows="2" placeholder="Iade nedenini belirtiniz (zorunlu)..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -166,18 +272,18 @@
                         <div class="section-title mt-2">Islem Alani</div>
                         <div class="form-group">
                             <label>Iade / Iptal Aciklamasi</label>
-                            <textarea class="form-control" rows="2" placeholder="Iade veya iptal edecekseniz aciklama girmeniz zorunludur..."></textarea>
+                            <textarea class="form-control" id="iadeAciklama" rows="2" placeholder="Iade veya iptal edecekseniz aciklama girmeniz zorunludur..."></textarea>
                         </div>
                     </div>
 
                     <!-- Action Bar -->
                     <div class="action-bar">
-                        <button class="btn btn-outline">&#10006; Kapat</button>
-                        <button class="btn btn-warning">&#128190; Kaydet ve Kapat</button>
-                        <button class="btn btn-danger">&#8617; Iade</button>
-                        <button class="btn btn-danger">&#10060; Iptal</button>
-                        <button class="btn btn-outline">&#128424; Yazdir</button>
-                        <button class="btn btn-success btn-lg" style="margin-left:auto;">&#10004; Aksiyonu Onayla</button>
+                        <button class="btn btn-outline" onclick="window.location.href='index.html'">&#10006; Kapat</button>
+                        <button class="btn btn-warning" onclick="showToast('Kaydedildi','success')">&#128190; Kaydet ve Kapat</button>
+                        <button class="btn btn-danger" onclick="iadeEt()">&#8617; Iade</button>
+                        <button class="btn btn-danger" onclick="iptalEt()">&#10060; Iptal</button>
+                        <button class="btn btn-outline" onclick="window.print()">&#128424; Yazdir</button>
+                        <button class="btn btn-success btn-lg" style="margin-left:auto;" onclick="onaylaAksiyon()">&#10004; Aksiyonu Onayla</button>
                     </div>
                 </div>
 
@@ -185,13 +291,182 @@
                     <span>&#9888;</span>
                     <div>
                         <strong>Onay:</strong> Aksiyon sahibine onaylandigina dair mail gider.<br>
-                        <strong>Iade:</strong> Aciklama zorunludur. Form aksiyon sorumlusuna geri gonderilir.<br>
-                        <strong>Iptal:</strong> Aciklama zorunludur.
+                        <strong>Iade:</strong> Aciklama zorunludur. Form bir onceki adima doner, aksiyon sorumlusuna geri gonderilir.<br>
+                        <strong>Iptal:</strong> Aciklama zorunludur.<br>
+                        <strong>SAP Request:</strong> Uygun degil seciminde iade nedeni zorunludur. Request tanimi duzenlenebilir, belge guncellenebilir.
                     </div>
                 </div>
             </div>
         </main>
     </div>
     <script src="auth.js"></script>
+    <script>
+    function getTimestamp() {
+        var d = new Date();
+        return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    }
+
+    function getCSVUserName() {
+        var u = window.dkitUser;
+        return (u && u.name) ? u.name : 'Mehmet Demir';
+    }
+
+    function addCSVAuditLog(user, action) {
+        var body = document.getElementById('csvAuditLogBody');
+        var row = document.createElement('div');
+        row.className = 'audit-log-row log-immutable';
+        row.innerHTML = '<span class="log-time">' + getTimestamp() + '</span>' +
+            '<span class="log-user">' + user + '</span>' +
+            '<span class="log-action">' + action + '</span>';
+        body.appendChild(row);
+    }
+
+    function kontrolStamp(docId, docName) {
+        var user = getCSVUserName();
+        var ts = getTimestamp();
+
+        // Stamp kaydi olustur
+        var td = document.getElementById(docId + 'KontrolTd');
+        td.innerHTML = '<span class="stamp-badge stamp-kontrol">Kontrol Eden Onayi</span><br><span style="font-size:10px;color:#6c757d;">' + user + ' — ' + ts + '</span>';
+
+        // Islem butonunu tamamlandi ile degistir
+        var row = td.parentElement;
+        var islemTd = row.querySelector('td:last-child');
+        islemTd.innerHTML = '<span class="text-success" style="font-size:12px;">Tamamlandi</span>';
+
+        // Audit log ekle
+        addCSVAuditLog(user, 'Kontrol Eden Onayi (Stamp) — ' + docName);
+    }
+
+    // ========================================
+    // SAP REQUEST ONAY AKISI
+    // ========================================
+    var _sapOnayState = { 1: null, 2: null, 3: null };
+
+    function sapOnaySelect(stage, value) {
+        _sapOnayState[stage] = value;
+        var container = document.querySelector('#sapOnayStage' + stage + ' .card-body');
+        var radios = container.querySelectorAll('.radio-option');
+
+        radios.forEach(function(r) {
+            r.style.borderColor = '#dee2e6';
+            r.style.background = '#fff';
+        });
+
+        if (value === 'uygun') {
+            radios[0].style.borderColor = '#27ae60';
+            radios[0].style.background = '#eafaf1';
+            radios[0].querySelector('input').checked = true;
+            document.getElementById('sapOnayIade' + stage).style.display = 'none';
+        } else {
+            radios[1].style.borderColor = '#e74c3c';
+            radios[1].style.background = '#fde8e8';
+            radios[1].querySelector('input').checked = true;
+            document.getElementById('sapOnayIade' + stage).style.display = 'block';
+        }
+    }
+
+    function showToast(m, t) {
+        t = t || 'success';
+        var c = document.createElement('div');
+        c.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:9999;padding:12px 20px;border-radius:6px;font-size:13px;font-weight:500;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.15);';
+        if (t === 'success') c.style.background = '#27ae60';
+        else if (t === 'error') c.style.background = '#e74c3c';
+        else if (t === 'warning') c.style.background = '#f39c12';
+        else c.style.background = '#3498db';
+        c.textContent = m;
+        document.body.appendChild(c);
+        setTimeout(function() { c.remove(); }, 3000);
+    }
+
+    function simulateMail(a, k) {
+        console.log('[MAIL] ' + a + ' | ' + k);
+        var c = document.createElement('div');
+        c.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:9999;padding:12px 20px;border-radius:6px;font-size:13px;font-weight:500;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.15);background:#3498db;min-width:300px;';
+        c.innerHTML = '<div style="font-size:11px;opacity:0.8;">\u2709 E-posta gonderildi</div><div style="font-size:12px;font-weight:600;">' + a + '</div><div style="font-size:11px;opacity:0.8;">' + (k || '') + '</div>';
+        document.body.appendChild(c);
+        setTimeout(function() { c.remove(); }, 3000);
+    }
+
+    function onaylaAksiyon() {
+        // SAP asamali kontrol
+        for (var s = 1; s <= 3; s++) {
+            if (_sapOnayState[s] === 'uygun_degil') {
+                var neden = document.getElementById('sapIadeNeden' + s);
+                if (!neden.value.trim()) {
+                    showToast('Asama ' + s + ' iade nedeni zorunludur', 'error');
+                    neden.style.borderColor = '#e74c3c';
+                    neden.focus();
+                    return;
+                }
+            }
+        }
+
+        // Uygun olan asamalar icin bir sonraki asamayi ac
+        var allUygun = true;
+        for (var s = 1; s <= 3; s++) {
+            if (_sapOnayState[s] === 'uygun') {
+                var statusEl = document.getElementById('sapOnayStage' + s + 'Status');
+                statusEl.textContent = 'Uygun';
+                statusEl.className = 'status status-csv-havuzunda';
+                addCSVAuditLog(getCSVUserName(), 'SAP Asama ' + s + ' — Uygun');
+
+                // Sonraki asamayi ac
+                var nextStage = document.getElementById('sapOnayStage' + (s + 1));
+                if (nextStage) {
+                    nextStage.style.opacity = '1';
+                    nextStage.style.pointerEvents = 'auto';
+                    var nextStatus = document.getElementById('sapOnayStage' + (s + 1) + 'Status');
+                    nextStatus.textContent = 'Kontrol Bekleniyor';
+                    nextStatus.className = 'status status-bekliyor';
+                }
+            } else if (_sapOnayState[s] === 'uygun_degil') {
+                allUygun = false;
+                var statusEl = document.getElementById('sapOnayStage' + s + 'Status');
+                statusEl.textContent = 'Iade Edildi';
+                statusEl.className = 'status status-iade';
+                var neden = document.getElementById('sapIadeNeden' + s).value.trim();
+                addCSVAuditLog(getCSVUserName(), 'SAP Asama ' + s + ' — Iade: ' + neden);
+                simulateMail('Aksiyon Sorumlusu', 'SAP Asama ' + s + ' iade edildi — ' + neden);
+                showToast('Asama ' + s + ' iade edildi — form onceki adima dondu', 'warning');
+                return;
+            } else {
+                allUygun = false;
+            }
+        }
+
+        if (allUygun) {
+            simulateMail('Aksiyon Sorumlusu (Ali Korkmaz)', 'Aksiyon Onaylandi — Tum SAP asamalari uygun');
+            showToast('Aksiyon onaylandi — tum SAP asamalari uygun', 'success');
+            addCSVAuditLog(getCSVUserName(), 'Aksiyon onaylandi (tum SAP asamalari uygun)');
+        }
+    }
+
+    function iadeEt() {
+        var aciklama = document.getElementById('iadeAciklama').value.trim();
+        if (!aciklama) {
+            showToast('Iade icin aciklama zorunludur', 'error');
+            document.getElementById('iadeAciklama').style.borderColor = '#e74c3c';
+            document.getElementById('iadeAciklama').focus();
+            return;
+        }
+        addCSVAuditLog(getCSVUserName(), 'Aksiyon iade edildi — ' + aciklama);
+        simulateMail('Aksiyon Sorumlusu (Ali Korkmaz)', 'Aksiyon Iade Edildi — ' + aciklama);
+        showToast('Aksiyon iade edildi — form aksiyon sorumlusuna gonderildi', 'warning');
+    }
+
+    function iptalEt() {
+        var aciklama = document.getElementById('iadeAciklama').value.trim();
+        if (!aciklama) {
+            showToast('Iptal icin aciklama zorunludur', 'error');
+            document.getElementById('iadeAciklama').style.borderColor = '#e74c3c';
+            document.getElementById('iadeAciklama').focus();
+            return;
+        }
+        addCSVAuditLog(getCSVUserName(), 'Aksiyon iptal edildi — ' + aciklama);
+        simulateMail('Aksiyon Sorumlusu (Ali Korkmaz)', 'Aksiyon Iptal Edildi — ' + aciklama);
+        showToast('Aksiyon iptal edildi', 'error');
+    }
+    </script>
 </body>
 </html>

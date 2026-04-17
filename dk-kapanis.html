@@ -185,10 +185,9 @@
                 <div class="card" style="margin-bottom:20px;">
                     <div class="card-header">
                         <h3>&#128205; Izleme Bilgileri</h3>
-                        <button class="btn btn-info btn-sm" id="guncelleBtn" onclick="toggleEdit()">&#128260; Guncelle</button>
                     </div>
                     <div class="card-body">
-                        <div class="izleme-section fields-readonly" id="izlemeFields">
+                        <div class="izleme-section" id="izlemeFields">
                             <div class="form-group">
                                 <label>Izleme Gerekli mi? <span class="required">*</span></label>
                                 <select class="form-control" id="izlemeSelect" onchange="selectIzleme(this.value)">
@@ -222,14 +221,8 @@
                         </div>
                     </div>
 
-                    <!-- Aksiyon Bari: Ilk gorunum (readonly) -->
-                    <div class="action-bar" id="barInitial">
-                        <button class="btn btn-outline" onclick="window.location.href='csv-degerlendirme.html'">&#10006; Kapat</button>
-                        <button class="btn btn-outline" onclick="window.print()">&#128424; Yazdir</button>
-                    </div>
-
-                    <!-- Aksiyon Bari: Guncelle sonrasi -->
-                    <div class="action-bar" id="barEdit" style="display:none;">
+                    <!-- Aksiyon Bari -->
+                    <div class="action-bar" id="barEdit">
                         <button class="btn btn-outline" onclick="kapat()">&#10006; Kapat</button>
                         <button class="btn btn-warning" onclick="kaydetKapat()">&#128190; Kaydet ve Kapat</button>
                         <button class="btn btn-success btn-lg" id="btnDegisiklikKapat" onclick="degisiklikKapat()" style="margin-left:auto;">&#128274; Degisikligi Kapat</button>
@@ -288,26 +281,8 @@
     function openDurum() { document.getElementById('drawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('open'); }
     function closeDurum() { document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
 
-    // ========================================
-    // GUNCELLE TOGGLE
-    // ========================================
-    var _editMode = false;
-    function toggleEdit() {
-        _editMode = !_editMode;
-        var btn = document.getElementById('guncelleBtn');
-        var fields = document.getElementById('izlemeFields');
-        if (_editMode) {
-            fields.classList.remove('fields-readonly');
-            document.getElementById('barInitial').style.display = 'none';
-            document.getElementById('barEdit').style.display = 'flex';
-            btn.innerHTML = '&#128274; Kilitle'; btn.classList.remove('btn-info'); btn.classList.add('btn-warning');
-        } else {
-            fields.classList.add('fields-readonly');
-            document.getElementById('barInitial').style.display = 'flex';
-            document.getElementById('barEdit').style.display = 'none';
-            btn.innerHTML = '&#128260; Guncelle'; btn.classList.remove('btn-warning'); btn.classList.add('btn-info');
-        }
-    }
+    // Butterfly: Form dogrudan duzenlenebilir acilir
+    var _editMode = true;
 
     // ========================================
     // IZLEME SECIMI
